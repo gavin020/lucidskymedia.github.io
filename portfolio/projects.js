@@ -550,19 +550,19 @@ window.portfolioProjects = [
         "height": 1166
       },
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_001.gif",
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_001.gif",
         "label": "Animated product detail",
         "width": 520,
         "height": 293
       },
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_002.gif",
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_002.gif",
         "label": "Animated product detail",
         "width": 520,
         "height": 293
       },
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_003.gif",
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_003.gif",
         "label": "Animated product detail",
         "width": 520,
         "height": 293
@@ -581,7 +581,27 @@ window.portfolioProjects = [
         "text": "The film paired the ritual of making coffee with macro product details and a warm, gold palette. I shaped the visual treatment and oversaw how the main film was adapted into shorter social formats."
       }
     ],
-    "sourceFolder": "____Lor"
+    "sourceFolder": "____Lor",
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_001.gif",
+        "label": "L’OR Espresso — animated thumbnail 1",
+        "width": 520,
+        "height": 293
+      },
+      {
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_002.gif",
+        "label": "L’OR Espresso — animated thumbnail 2",
+        "width": 520,
+        "height": 293
+      },
+      {
+        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_003.gif",
+        "label": "L’OR Espresso — animated thumbnail 3",
+        "width": 520,
+        "height": 293
+      }
+    ]
   },
   {
     "id": "babies-club",
@@ -5720,19 +5740,78 @@ window.portfolioProjects = [
     "id": "kempenaar-kraus",
     "title": "Kempenaar & Kraus",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "The Kempenaar & Kraus film.",
+    "disciplines": [
+      "CD",
+      "AD"
+    ],
+    "summary": "I designed a website concept and logo for Kempenaar & Kraus, an installation engineering company. The concept centred on a compact menu that takes visitors straight to the service they need.",
     "cover": {
-      "path": "portfolio-media/covers/kempenaar-kraus-video-still.jpg",
-      "label": "Kempenaar & Kraus — video still",
-      "width": 120,
-      "height": 90
+      "path": "ProjectsVisuals/media-____Kempenaar_Kraus/Kempenaar_en_Kraus_Thumbnail_Visual_002.png",
+      "label": "Kempenaar & Kraus logo on yellow",
+      "width": 560,
+      "height": 292
     },
-    "gallery": [],
+    "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/naar_en_Kraus_Screenshot_ConceptWebsite_Visual_005.png",
+        "label": "Homepage concept with featured projects and service navigation",
+        "width": 2430,
+        "height": 1124
+      },
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/naar_en_Kraus_Screenshot_ConceptWebsite_Visual_006.png",
+        "label": "Installation engineering section",
+        "width": 2434,
+        "height": 1172
+      },
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/naar_en_Kraus_Screenshot_ConceptWebsite_Visual_007.png",
+        "label": "Infrastructure engineering section",
+        "width": 2432,
+        "height": 1244
+      }
+    ],
     "videos": [
       {
         "youtube": "https://youtu.be/pCqtm8r0Y7c",
-        "label": "Kempenaar & Kraus"
+        "label": "Kempenaar & Kraus — website concept"
+      }
+    ],
+    "details": [
+      {
+        "heading": "A shorter route to the right service",
+        "text": "Visitors start by choosing an area such as installation or infrastructure engineering. Compact pages then bring the relevant services and projects into view with minimal scrolling."
+      },
+      {
+        "heading": "A visual identity built into the navigation",
+        "text": "I paired a bold wordmark with a geometric symbol in yellow and blue. Those colours carry through to the service banners, while directional shapes and icons help visitors orient themselves as they move between sections."
+      }
+    ],
+    "sourceFolder": "____Kempenaar_Kraus",
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/Kempenaar_en_Kraus_Thumbnail_Visual_002.png",
+        "label": "Kempenaar & Kraus logo on yellow",
+        "width": 560,
+        "height": 292
+      },
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/Kempenaar_en_Kraus_Thumbnail_Visual_001.png",
+        "label": "Kempenaar & Kraus logo and navigation",
+        "width": 596,
+        "height": 418
+      },
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/Kempenaar_en_Kraus_Thumbnail_Visual_003.png",
+        "label": "Kempenaar & Kraus logo over project imagery",
+        "width": 642,
+        "height": 448
+      },
+      {
+        "path": "ProjectsVisuals/media-____Kempenaar_Kraus/Kempenaar_en_Kraus_Thumbnail_Visual_004.png",
+        "label": "Kempenaar & Kraus visual identity and icons",
+        "width": 666,
+        "height": 416
       }
     ]
   },
