@@ -1090,7 +1090,7 @@ window.portfolioProjects = [
     "routes": [
       {
         "title": "Product tease",
-        "summary": "A narrow line of warm light traces the machine’s shape. Close details and restrained movement build anticipation before the product reveal.",
+        "summary": "A narrow line of warm light traces the machine’s shape. Close details and restrained movement build anticipation before the product reveal. The No Hassle studies build on that product focus by placing the machine in a range of busy workplaces.",
         "gallery": [
           {
             "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_001.png",
