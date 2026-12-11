@@ -477,7 +477,11 @@ window.portfolioProjects = [
         "width": 1476,
         "height": 1006
       }
-    ]
+    ],
+    "skills": {
+      "virtual-reality": "I directed the visual and interactive development of an installation that paired a VR headset with a treadmill.",
+      "interactive-design": "The physical stand and the virtual environments were designed together so the experience continued beyond the headset."
+    }
   },
   {
     "id": "lor-doubleshot",
@@ -919,7 +923,10 @@ window.portfolioProjects = [
         "width": 3024,
         "height": 1358
       }
-    ]
+    ],
+    "skills": {
+      "ai": "AI powered the app’s personalised feedback. I contributed to the creative concept and campaign around that feature."
+    }
   },
   {
     "id": "kpn-spotify",
@@ -1299,7 +1306,11 @@ window.portfolioProjects = [
         ],
         "videoIds": []
       }
-    ]
+    ],
+    "skills": {
+      "storyboarding": "I used storyboards to show how the different campaign routes would play out, including the rhythm of a day at work.",
+      "sound-design": "I developed sound for the product teasers and reveals as part of the pitch."
+    }
   },
   {
     "id": "hyrox",
@@ -1431,7 +1442,10 @@ window.portfolioProjects = [
         "width": 1874,
         "height": 1152
       }
-    ]
+    ],
+    "skills": {
+      "sound-design": "I created the original music and worked on the sound for the campaign films and social edits."
+    }
   },
   {
     "id": "alpenliebe",
@@ -2342,7 +2356,10 @@ window.portfolioProjects = [
         "heading": "The campaign idea",
         "text": "A gorilla became the mascot for TREE11’s introduction to padel. I designed the character-led story and produced and edited the AI-generated visual material for the social film."
       }
-    ]
+    ],
+    "skills": {
+      "ai": "I generated the gorilla and its world for the launch film, then edited the footage into social formats."
+    }
   },
   {
     "id": "dotcontrol",
@@ -3435,6 +3452,9 @@ window.portfolioProjects = [
       "label": "adidas — Nitrocharge — thumbnail",
       "width": 600,
       "height": 524
+    },
+    "skills": {
+      "interactive-design": "I contributed to the visual effects ideas and animated the interfaces for the mobile side of the second-screen experience."
     }
   },
   {
@@ -5101,7 +5121,11 @@ window.portfolioProjects = [
         "heading": "The world in development",
         "text": "Karah and Katsagura’s training draws them into a larger mythology. Character sheets, environments and fight choreography document how the story is being developed visually."
       }
-    ]
+    ],
+    "skills": {
+      "illustration": "I developed character sheets and environments for an original animated world.",
+      "storyboarding": "I worked out motion and fight choreography visually as part of the teaser development."
+    }
   },
   {
     "id": "blood",
@@ -5212,7 +5236,11 @@ window.portfolioProjects = [
         "width": 1551,
         "height": 720
       }
-    ]
+    ],
+    "skills": {
+      "game-design": "I developed the visual world for an original detective-game prototype, combining 2D and 3D environments with interface studies.",
+      "illustration": "I used perspective sketches to develop locations and establish the atmosphere."
+    }
   },
   {
     "id": "painted-views",
@@ -5516,7 +5544,10 @@ window.portfolioProjects = [
     ],
     "videos": [],
     "status": "Sketchbook",
-    "sourceFolder": "______SKETCHES"
+    "sourceFolder": "______SKETCHES",
+    "skills": {
+      "illustration": "Drawing and visual development studies from my sketchbook."
+    }
   },
   {
     "id": "ai-sketches",
@@ -5584,7 +5615,10 @@ window.portfolioProjects = [
     ],
     "videos": [],
     "status": "Visual studies",
-    "sourceFolder": "______AI sketches"
+    "sourceFolder": "______AI sketches",
+    "skills": {
+      "ai": "I use AI-assisted image-making to explore visual directions in these personal studies."
+    }
   },
   {
     "id": "sealy-sleepys",

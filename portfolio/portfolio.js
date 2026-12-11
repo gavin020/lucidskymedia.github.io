@@ -10,6 +10,16 @@ const disciplines = {
   AD: ['art-direction', 'Art Direction'],
 };
 
+const projectSkills = {
+  ai: 'AI',
+  'game-design': 'Game Design',
+  'interactive-design': 'Interactive Design',
+  'virtual-reality': 'Virtual Reality',
+  illustration: 'Illustration',
+  storyboarding: 'Storyboarding',
+  'sound-design': 'Sound Design',
+};
+
 const roles = {
   '': ['All roles', []],
   'creative-director': ['Creative Director / Art Director', ['CD', 'AD']],
@@ -37,6 +47,7 @@ const casePage = document.querySelector('#case-page');
 const filters = document.querySelector('#discipline-filters');
 const search = document.querySelector('#project-search');
 const role = document.querySelector('#role-filter');
+const skill = document.querySelector('#skill-filter');
 const sort = document.querySelector('#project-sort');
 const reset = document.querySelector('#filter-reset');
 const count = document.querySelector('#project-count');
@@ -193,10 +204,12 @@ function readFilters() {
   const params = new URLSearchParams(location.search);
   const discipline = params.get('discipline');
   const currentRole = params.get('role');
+  const currentSkill = params.get('skill');
   const order = params.get('sort');
   selectedDiscipline = filterValues.has(discipline) ? discipline : '';
   search.value = params.get('q') || '';
   role.value = Object.hasOwn(roles, currentRole) ? currentRole : '';
+  skill.value = Object.hasOwn(projectSkills, currentSkill) ? currentSkill : '';
   sort.value = sortValues.has(order) ? order : 'featured';
 }
 
@@ -206,6 +219,7 @@ function storeFilters() {
     discipline: selectedDiscipline,
     q: search.value.trim(),
     role: role.value,
+    skill: skill.value,
     sort: sort.value === 'featured' ? '' : sort.value,
   };
   Object.entries(state).forEach(([key, value]) => {
@@ -228,9 +242,11 @@ function matches(project, query) {
   if (visibility(project) === 'hidden') return false;
   if (selectedDiscipline && !project.disciplines.some(code => disciplines[code][0] === selectedDiscipline)) return false;
   if (role.value === 'creative-tech' && !creativeTech.has(project.id)) return false;
+  if (skill.value && !Object.hasOwn(project.skills || {}, skill.value)) return false;
   const [, selectedRoles] = roles[role.value];
   if (selectedRoles.length && !project.disciplines.some(code => selectedRoles.includes(code))) return false;
-  const haystack = searchText([project.title, project.sourceFolder, project.summary, ...disciplineNames(project)].join(' '));
+  const skills = Object.keys(project.skills || {}).map(key => projectSkills[key]);
+  const haystack = searchText([project.title, project.sourceFolder, project.summary, ...disciplineNames(project), ...skills].join(' '));
   return query.every(word => haystack.includes(word));
 }
 
@@ -255,7 +271,7 @@ function renderProjects() {
   showCollection('personal', visible.filter(project => project.collection === 'personal'));
   count.textContent = visible.length + (visible.length === 1 ? ' project' : ' projects');
   empty.hidden = visible.length > 0;
-  reset.hidden = !query.length && !selectedDiscipline && !role.value && sort.value === 'featured';
+  reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && sort.value === 'featured';
 }
 
 function updateProjects() {
@@ -279,13 +295,20 @@ function setupWork() {
     option.value = value;
     role.append(option);
   });
+  Object.entries(projectSkills).forEach(([value, name]) => {
+    const option = element('option', '', name);
+    option.value = value;
+    skill.append(option);
+  });
   search.addEventListener('input', updateProjects);
   role.addEventListener('change', updateProjects);
+  skill.addEventListener('change', updateProjects);
   sort.addEventListener('change', updateProjects);
   reset.addEventListener('click', () => {
     selectedDiscipline = '';
     search.value = '';
     role.value = '';
+    skill.value = '';
     sort.value = 'featured';
     updateProjects();
     filterButtons.get('').focus();
@@ -825,6 +848,15 @@ function buildCase(project, state) {
     disciplineNames(project).forEach(name => list.append(element('li', '', name)));
     overview.append(list);
   }
+  if (project.skills) {
+    const section = element('section', 'case-skill-section');
+    const list = element('dl', 'case-skills');
+    Object.entries(project.skills).forEach(([key, description]) => {
+      list.append(element('dt', '', projectSkills[key]), element('dd', '', description));
+    });
+    section.append(element('h3', '', 'Skills used'), list);
+    overview.append(section);
+  }
   if (project.details?.length) {
     const notes = element('div', 'case-notes');
     project.details.forEach(detail => {
@@ -975,6 +1007,7 @@ document.addEventListener('click', event => {
     selectedDiscipline = '';
     search.value = '';
     role.value = '';
+    skill.value = '';
     updateProjects();
   }
   if (!isProject && !activeCase) return;
