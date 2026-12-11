@@ -396,10 +396,10 @@ window.portfolioProjects = [
     ],
     "summary": "I directed the visual and interactive development of an installation for de Volkskrant and UAF. Based on Himan Mahmoudi’s journey, it combined VR and a treadmill so visitors could physically move through the story.",
     "cover": {
-      "path": "portfolio-media/covers/runlike.webp",
-      "label": "Audience at the Run Like a Refugee event",
-      "width": 800,
-      "height": 414
+      "path": "ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_Refugee_Thumbnail_001.png",
+      "label": "Run Like a Refugee — Creative Press Challenge installation",
+      "width": 2114,
+      "height": 1078
     },
     "gallery": [
       {
@@ -456,6 +456,26 @@ window.portfolioProjects = [
       {
         "heading": "Visual development",
         "text": "The case shows how the virtual environments and the physical stand were designed together so that the story extended beyond the headset."
+      }
+    ],
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_Refugee_Thumbnail_001.png",
+        "label": "Run Like a Refugee — Creative Press Challenge installation",
+        "width": 2114,
+        "height": 1078
+      },
+      {
+        "path": "ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_refugee_Thumbnail_002.png",
+        "label": "Run Like a Refugee — virtual environment studies",
+        "width": 2670,
+        "height": 1390
+      },
+      {
+        "path": "ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_refugee_Thumbnail_003.png",
+        "label": "Run Like a Refugee — red-lit virtual environment",
+        "width": 1476,
+        "height": 1006
       }
     ]
   },
