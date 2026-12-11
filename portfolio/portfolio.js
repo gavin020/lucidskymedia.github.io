@@ -1,0 +1,999 @@
+'use strict';
+
+const disciplines = {
+  ED: ['editing', 'Editing'],
+  FI: ['filming', 'Filming'],
+  MG: ['motion-graphic-design', 'Motion Graphic Design'],
+  AN: ['animation', 'Animation'],
+  CC: ['content-creation', 'Content Creation'],
+  CD: ['creative-direction', 'Creative Direction'],
+  AD: ['art-direction', 'Art Direction'],
+};
+
+const roles = {
+  '': ['All roles', []],
+  'creative-director': ['Creative Director / Art Director', ['CD', 'AD']],
+  'content-creator': ['Senior Creative / Content Creator', ['CC']],
+  'film-motion': ['Videographer / Editor / Motion Designer', ['FI', 'ED', 'MG']],
+  'design-animation': ['Designer / Illustrator / Animator', ['AD', 'AN']],
+  'creative-tech': ['Creative Tech / Interactive', []],
+};
+
+const creativeTech = new Set([
+  'smint-wordsmint', 'runlike', 'perihelion', 'porsche', 'sparta', 'kia', 'korra',
+  'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker',
+]);
+
+const projects = window.portfolioProjects;
+const byId = new Map(projects.map(project => [project.id, project]));
+const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const visibilityLabels = { visible: 'Zichtbaar', hidden: 'Verborgen', 'coming-soon': 'Coming Soon' };
+const publishedVisibility = window.portfolioVisibility || {};
+const visibilityKey = 'gk-portfolio-visibility:' + location.pathname.replace(/\/index\.html$/, '/');
+const localVisibility = readLocalVisibility();
+
+const homepage = document.querySelector('#homepage');
+const casePage = document.querySelector('#case-page');
+const filters = document.querySelector('#discipline-filters');
+const search = document.querySelector('#project-search');
+const role = document.querySelector('#role-filter');
+const sort = document.querySelector('#project-sort');
+const reset = document.querySelector('#filter-reset');
+const count = document.querySelector('#project-count');
+const empty = document.querySelector('#empty-results');
+const card = document.querySelector('#project-card');
+const siteTitle = document.title;
+const supportsYouTubeEmbed = ['http:', 'https:'].includes(location.protocol);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+const cards = new Map();
+const filterButtons = new Map();
+const filterValues = new Set(Object.values(disciplines).map(([value]) => value));
+const sortValues = new Set([...sort.options].map(option => option.value));
+const collator = new Intl.Collator('en', { sensitivity: 'base' });
+let selectedDiscipline = '';
+let activeCase = '';
+let activeCaseVisibility = '';
+let returnFocus;
+let homeScroll = 0;
+let homePreview;
+let casePreview;
+let youtubeApi;
+let caseMediaCleanup = [];
+const thumbnailCycle = (() => {
+  const first = Math.floor(Math.random() * 10000);
+  try {
+    const key = 'gk-portfolio-thumbnail-cycle';
+    const previous = sessionStorage.getItem(key);
+    const cycle = previous === null ? first : Number(previous) + 1;
+    sessionStorage.setItem(key, String(cycle));
+    return cycle;
+  } catch {
+    return first;
+  }
+})();
+
+function element(tag, className = '', content = '') {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = content;
+  return node;
+}
+
+function assetUrl(path) {
+  return path.split('/').map(encodeURIComponent).join('/');
+}
+
+function link(text, href, className = '') {
+  const node = element('a', className, text);
+  node.href = href;
+  return node;
+}
+
+function image(asset, { alt = asset.label, eager = false } = {}) {
+  const node = element('img');
+  node.alt = alt;
+  node.loading = eager ? 'eager' : 'lazy';
+  node.decoding = 'async';
+  if (asset.width && asset.height) {
+    node.width = asset.width;
+    node.height = asset.height;
+  }
+  node.src = assetUrl(asset.path);
+  return node;
+}
+
+function projectHash(project) {
+  return '#project/' + project.id;
+}
+
+function readLocalVisibility() {
+  if (!localPortfolio) return {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(visibilityKey));
+    return Object.fromEntries(Object.entries(saved || {}).filter(([id, value]) =>
+      byId.has(id) && Object.hasOwn(visibilityLabels, value)));
+  } catch {
+    return {};
+  }
+}
+
+function visibility(project) {
+  const state = localVisibility[project.id] ?? publishedVisibility[project.id];
+  return Object.hasOwn(visibilityLabels, state) ? state : 'visible';
+}
+
+function disciplineNames(project) {
+  return project.disciplines.map(code => disciplines[code][1]);
+}
+
+function createCard(project) {
+  const node = card.content.firstElementChild.cloneNode(true);
+  node.href = projectHash(project);
+  node.dataset.project = project.id;
+  const preview = node.querySelector('.card-media');
+  const comingSoon = visibility(project) === 'coming-soon';
+  const variants = project.thumbnails?.filter(item => !reducedMotion.matches || !item.path.toLowerCase().endsWith('.gif'));
+  const offset = [...project.id].reduce((sum, character) => sum + character.charCodeAt(0), 0);
+  const cover = variants?.length ? variants[(thumbnailCycle + offset) % variants.length] : project.cover;
+  if (cover) {
+    preview.append(image(cover, { alt: '' }));
+  } else {
+    const placeholder = element('span', 'card-placeholder');
+    placeholder.setAttribute('aria-hidden', 'true');
+    preview.append(placeholder);
+  }
+  if (comingSoon) {
+    node.classList.add('is-coming-soon');
+    preview.append(element('span', 'coming-soon-badge', 'Coming Soon'));
+  }
+  node.querySelector('h4').textContent = project.title;
+  const caption = node.querySelector('.card-copy p');
+  caption.textContent = disciplineNames(project).slice(0, 3).join(' · ');
+  caption.hidden = comingSoon || !caption.textContent;
+  return node;
+}
+
+function setupColorClock() {
+  const root = document.documentElement;
+  const button = document.querySelector('#theme-button');
+  const palettes = [
+    [267, 327], [219, 274], [245, 308], [289, 224], [310, 193], [330, 32],
+    [20, 349], [34, 313], [51, 10], [126, 48], [160, 76], [179, 132],
+    [196, 159], [212, 171], [234, 187], [260, 209], [278, 234], [298, 26],
+    [355, 29], [18, 46], [326, 279], [300, 193], [212, 301], [183, 250],
+  ];
+  let offset = 0;
+  let timer;
+  const apply = () => {
+    clearTimeout(timer);
+    const now = new Date();
+    const index = (now.getHours() + offset) % palettes.length;
+    const [main, second] = palettes[index];
+    root.dataset.palette = String(index);
+    root.style.setProperty('--hour-base', `hsl(${main} 30% 11%)`);
+    root.style.setProperty('--hour-tint', `hsl(${main} 39% 27%)`);
+    root.style.setProperty('--hour-accent', `hsl(${main} 76% 79%)`);
+    root.style.setProperty('--hour-contrast', `hsl(${second} 78% 79%)`);
+    const next = new Date(now);
+    next.setMinutes(60, 0, 0);
+    timer = setTimeout(apply, Math.max(100, next - now + 30));
+  };
+  button.addEventListener('click', () => {
+    offset = (offset + 1) % palettes.length;
+    apply();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) apply();
+  });
+  apply();
+}
+
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const discipline = params.get('discipline');
+  const currentRole = params.get('role');
+  const order = params.get('sort');
+  selectedDiscipline = filterValues.has(discipline) ? discipline : '';
+  search.value = params.get('q') || '';
+  role.value = Object.hasOwn(roles, currentRole) ? currentRole : '';
+  sort.value = sortValues.has(order) ? order : 'featured';
+}
+
+function storeFilters() {
+  const url = new URL(location.href);
+  const state = {
+    discipline: selectedDiscipline,
+    q: search.value.trim(),
+    role: role.value,
+    sort: sort.value === 'featured' ? '' : sort.value,
+  };
+  Object.entries(state).forEach(([key, value]) => {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  });
+  if (url.href === location.href) return;
+  try {
+    history.replaceState(history.state, '', url.href);
+  } catch (error) {
+    if (location.protocol !== 'file:' || error.name !== 'SecurityError') throw error;
+  }
+}
+
+function searchText(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[’']/g, '').replace(/[\W_]+/gu, ' ').trim();
+}
+
+function matches(project, query) {
+  if (visibility(project) === 'hidden') return false;
+  if (selectedDiscipline && !project.disciplines.some(code => disciplines[code][0] === selectedDiscipline)) return false;
+  if (role.value === 'creative-tech' && !creativeTech.has(project.id)) return false;
+  const [, selectedRoles] = roles[role.value];
+  if (selectedRoles.length && !project.disciplines.some(code => selectedRoles.includes(code))) return false;
+  const haystack = searchText([project.title, project.sourceFolder, project.summary, ...disciplineNames(project)].join(' '));
+  return query.every(word => haystack.includes(word));
+}
+
+function showCollection(name, results) {
+  const grid = document.querySelector('#' + name + '-projects');
+  grid.replaceChildren(...results.map(project => {
+    if (!cards.has(project.id)) cards.set(project.id, createCard(project));
+    return cards.get(project.id);
+  }));
+  grid.parentElement.hidden = results.length === 0;
+}
+
+function renderProjects() {
+  filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
+  const query = searchText(search.value).split(/\s+/).filter(Boolean);
+  const visible = projects.filter(project => matches(project, query));
+  if (sort.value !== 'featured') {
+    const direction = sort.value === 'title-desc' ? -1 : 1;
+    visible.sort((a, b) => direction * collator.compare(a.title, b.title));
+  }
+  showCollection('commercial', visible.filter(project => project.collection === 'commercial'));
+  showCollection('personal', visible.filter(project => project.collection === 'personal'));
+  count.textContent = visible.length + (visible.length === 1 ? ' project' : ' projects');
+  empty.hidden = visible.length > 0;
+  reset.hidden = !query.length && !selectedDiscipline && !role.value && sort.value === 'featured';
+}
+
+function updateProjects() {
+  storeFilters();
+  renderProjects();
+}
+
+function setupWork() {
+  [['', 'All work'], ...Object.values(disciplines)].forEach(([value, name]) => {
+    const button = element('button', 'discipline-chip', name);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      selectedDiscipline = value === selectedDiscipline ? '' : value;
+      updateProjects();
+    });
+    filterButtons.set(value, button);
+    filters.append(button);
+  });
+  Object.entries(roles).forEach(([value, [name]]) => {
+    const option = element('option', '', name);
+    option.value = value;
+    role.append(option);
+  });
+  search.addEventListener('input', updateProjects);
+  role.addEventListener('change', updateProjects);
+  sort.addEventListener('change', updateProjects);
+  reset.addEventListener('click', () => {
+    selectedDiscipline = '';
+    search.value = '';
+    role.value = '';
+    sort.value = 'featured';
+    updateProjects();
+    filterButtons.get('').focus();
+  });
+}
+
+function renderHero() {
+  const art = document.querySelector('#hero-art');
+  art.querySelectorAll('.photo').forEach(photo => photo.remove());
+  const preferred = ['secret-beauty-case', 'alpenliebe-minions', 'samurai'].map(id => byId.get(id));
+  const featured = [...new Set([...preferred, ...projects])]
+    .filter(project => project.cover && visibility(project) !== 'hidden')
+    .slice(0, 3);
+  featured.forEach((project, index) => {
+    const photo = link('', projectHash(project), 'photo photo-' + ['a', 'b', 'c'][index]);
+    const comingSoon = visibility(project) === 'coming-soon';
+    photo.setAttribute('aria-label', project.title + (comingSoon ? ' — Coming Soon' : ''));
+    photo.append(image(comingSoon ? project.cover : project.keyVisual || project.cover, { alt: '', eager: true }));
+    if (comingSoon) {
+      photo.classList.add('is-coming-soon');
+      photo.append(element('span', 'coming-soon-badge', 'Coming Soon'));
+    }
+    art.append(photo);
+  });
+  art.hidden = !featured.length;
+  renderShowreel();
+}
+
+function renderShowreel() {
+  const project = byId.get('showreel');
+  const showreel = document.querySelector('#showreel-link');
+  const mount = document.querySelector('#home-showreel');
+  const state = visibility(project);
+  const display = !activeCase && state === 'visible' && project.videos.length > 0;
+  showreel.hidden = state === 'hidden';
+  showreel.textContent = state === 'coming-soon' ? 'Showreel · Coming Soon' : 'Showreel';
+  mount.closest('.hero').classList.toggle('has-showreel', display);
+  mount.hidden = !display;
+  if (display && !homePreview) {
+    homePreview = motionStage(project.videos[0], project.cover);
+    mount.replaceChildren(homePreview.node);
+  } else if (!display && homePreview) {
+    homePreview.destroy();
+    homePreview = null;
+    mount.replaceChildren();
+  }
+}
+
+function setupVisibilitySettings() {
+  if (!localPortfolio) return;
+  const triggers = document.querySelectorAll('[data-project-settings]');
+  const dialog = document.querySelector('#project-settings');
+  const settingsSearch = document.querySelector('#project-settings-search');
+  const list = document.querySelector('#project-settings-list');
+  const noResults = document.querySelector('#project-settings-empty');
+  const message = document.querySelector('#project-settings-message');
+  const exportButton = document.querySelector('#project-settings-export');
+  const sortedProjects = [...projects].sort((a, b) => collator.compare(a.title, b.title));
+
+  function setVisibility(project, state) {
+    localVisibility[project.id] = state;
+    try {
+      localStorage.setItem(visibilityKey, JSON.stringify(localVisibility));
+      message.textContent = project.title + ' · ' + visibilityLabels[state] + '. Lokaal opgeslagen.';
+    } catch {
+      message.textContent = 'De browser kan dit niet bewaren. Exporteer om je wijzigingen te behouden.';
+    }
+    cards.delete(project.id);
+    renderProjects();
+    renderHero();
+    renderRoute();
+  }
+
+  function renderSettingsList() {
+    const terms = searchText(settingsSearch.value).split(/\s+/).filter(Boolean);
+    const matching = sortedProjects.filter(project => {
+      const name = searchText([project.title, project.sourceFolder].join(' '));
+      return terms.every(term => name.includes(term));
+    });
+    noResults.hidden = matching.length > 0;
+    list.replaceChildren(...matching.map(project => {
+      const row = element('li', 'settings-row');
+      const label = element('label', 'settings-name', project.title);
+      const select = element('select', 'settings-status');
+      select.id = 'visibility-' + project.id;
+      label.htmlFor = select.id;
+      if (project.sourceFolder) {
+        const folder = element('span', 'settings-folder', project.sourceFolder);
+        folder.id = select.id + '-folder';
+        select.setAttribute('aria-describedby', folder.id);
+        label.append(folder);
+      }
+      for (const [value, name] of Object.entries(visibilityLabels)) {
+        const option = element('option', '', name);
+        option.value = value;
+        select.append(option);
+      }
+      select.value = visibility(project);
+      select.addEventListener('change', () => setVisibility(project, select.value));
+      row.append(label, select);
+      return row;
+    }));
+  }
+
+  triggers.forEach(trigger => {
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => {
+      renderSettingsList();
+      dialog.showModal();
+    });
+  });
+  settingsSearch.addEventListener('input', renderSettingsList);
+  exportButton.addEventListener('click', () => {
+    const states = Object.fromEntries(projects
+      .filter(project => visibility(project) !== 'visible')
+      .map(project => [project.id, visibility(project)]));
+    const file = new Blob(['window.portfolioVisibility = ', JSON.stringify(states, null, 2), ';\n'],
+      { type: 'text/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    const download = link('', url);
+    download.download = 'project-visibility.js';
+    dialog.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    message.textContent = 'Vervang project-visibility.js in de websitemap door het gedownloade bestand.';
+  });
+}
+
+function mediaSection(title) {
+  const section = element('section', 'case-section');
+  const grid = element('div', 'case-media-grid');
+  section.append(element('h2', '', title), grid);
+  return [section, grid];
+}
+
+function youtubeFrame(item, { preview = false, opening = false } = {}) {
+  const id = new URL(item.youtube).pathname.slice(1);
+  const url = new URL('https://www.youtube.com/embed/' + id);
+  url.search = new URLSearchParams({ playsinline: '1', rel: '0' });
+  if (preview) {
+    Object.entries({ enablejsapi: '1', loop: '1', playlist: id, origin: location.origin })
+      .forEach(([key, value]) => url.searchParams.set(key, value));
+  }
+  if (opening && preview) url.searchParams.set('controls', '0');
+  if (opening && item.startSeconds) url.searchParams.set('start', item.startSeconds);
+  const frame = element('iframe', 'youtube-player');
+  frame.title = item.label;
+  frame.src = url.href;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  return frame;
+}
+
+function watchOnYouTube(item) {
+  const watch = link('Watch on YouTube', item.youtube, 'video-file');
+  watch.setAttribute('aria-label', 'Watch ' + item.label + ' on YouTube');
+  watch.target = '_blank';
+  watch.rel = 'noopener';
+  return watch;
+}
+
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  youtubeApi ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const timer = setTimeout(fail, 12000);
+    function fail() {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('YouTube player unavailable'));
+    }
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timer);
+      resolve(window.YT);
+    };
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = fail;
+    document.head.append(script);
+  }).catch(error => {
+    youtubeApi = null;
+    throw error;
+  });
+  return youtubeApi;
+}
+
+const scrollPlayers = new Map();
+let playingStage;
+const playbackMinimum = 0.51;
+const scrollVideoObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const stage = scrollPlayers.get(entry.target);
+    if (!stage) continue;
+    stage.ratio = entry.intersectionRatio;
+    if (stage.ratio < playbackMinimum) stage.pausedByViewer = false;
+  }
+  updateScrollPlayback();
+}, { threshold: [0, playbackMinimum, 0.75, 1] });
+
+function selectScrollStage(stage, manual = false) {
+  if (playingStage !== stage) {
+    const previous = playingStage;
+    playingStage = stage;
+    previous?.pause();
+    stage?.play(manual);
+  } else if (manual) {
+    stage?.play(true);
+  }
+}
+
+function updateScrollPlayback() {
+  if (document.hidden) {
+    selectScrollStage(undefined);
+    return;
+  }
+  if (playingStage?.ratio >= playbackMinimum) return;
+  const next = reducedMotion.matches ? undefined : [...scrollPlayers.values()]
+    .find(stage => stage.ratio >= playbackMinimum && !stage.pausedByViewer);
+  selectScrollStage(next);
+}
+
+function observeScrollVideo(screen, handlers) {
+  const stage = { ratio: 0, pausedByViewer: false, ...handlers };
+  scrollPlayers.set(screen, stage);
+  scrollVideoObserver.observe(screen);
+  return {
+    play() {
+      stage.pausedByViewer = false;
+      selectScrollStage(stage, true);
+    },
+    markPaused() {
+      if (playingStage === stage && stage.ratio >= playbackMinimum) stage.pausedByViewer = true;
+    },
+    isSelected() { return playingStage === stage && !document.hidden; },
+    destroy() {
+      scrollVideoObserver.unobserve(screen);
+      scrollPlayers.delete(screen);
+      if (playingStage === stage) selectScrollStage(undefined);
+    },
+  };
+}
+
+document.addEventListener('visibilitychange', updateScrollPlayback);
+
+function motionStage(item, poster, { opening = true } = {}) {
+  const kind = opening ? 'opening-media' : 'video-figure';
+  const node = element('figure', 'motion-stage ' + kind + (item.portrait && !opening ? ' portrait-film' : ''));
+  const screen = element('div', 'motion-screen');
+  const button = element('button', 'motion-play', opening ? 'Play preview' : 'Play video');
+  const caption = element('figcaption', 'motion-caption');
+  const status = element('span', 'motion-status');
+  const toggle = motionToggle();
+  status.setAttribute('role', 'status');
+  caption.append(element('span', '', item.label), watchOnYouTube(item), status);
+  if (opening) caption.insertBefore(toggle, status);
+  node.append(screen, caption);
+  let frame;
+  let player;
+  let ready = false;
+  let starting = false;
+  let destroyed = false;
+  let played = false;
+  let blocked = false;
+
+  if (poster) screen.append(image(poster, { alt: '', eager: opening }));
+  if (!supportsYouTubeEmbed) {
+    if (!opening) screen.hidden = true;
+    return { node, destroy() {} };
+  }
+
+  button.type = 'button';
+  screen.append(button);
+  const visibility = observeScrollVideo(screen, {
+    play: start,
+    pause: () => player?.pauseVideo?.(),
+  });
+  button.addEventListener('click', visibility.play);
+  toggle.addEventListener('click', () => {
+    if (toggle.dataset.playing === 'true') player.pauseVideo();
+    else visibility.play();
+  });
+
+  function fallback() {
+    if (destroyed) return;
+    player?.destroy();
+    frame?.remove();
+    player = undefined;
+    frame = undefined;
+    ready = false;
+    blocked = true;
+    button.hidden = false;
+    toggle.hidden = true;
+    status.textContent = 'Embed unavailable. You can try the link below.';
+  }
+
+  async function start(manual = false) {
+    if (destroyed || starting || (blocked && !manual)) return;
+    if (ready) {
+      player.playVideo();
+      return;
+    }
+    if (frame) return;
+    starting = true;
+    try {
+      const api = await loadYouTubeApi();
+      if (destroyed || !visibility.isSelected()) return;
+      frame = youtubeFrame(item, { preview: true, opening });
+      screen.append(frame);
+      button.hidden = true;
+      status.textContent = '';
+      player = new api.Player(frame, {
+        events: {
+          onReady({ target }) {
+            if (destroyed) return;
+            ready = true;
+            target.mute();
+            if (opening) {
+              const slow = target.getAvailablePlaybackRates().filter(rate => rate < 1).at(-1);
+              if (slow) target.setPlaybackRate(slow);
+              toggle.hidden = false;
+            }
+            if (visibility.isSelected()) target.playVideo();
+          },
+          onStateChange({ data }) {
+            if (data === api.PlayerState.PLAYING) {
+              played = true;
+              if (opening) updateMotionToggle(toggle, true);
+            }
+            if (data === api.PlayerState.PAUSED || data === api.PlayerState.ENDED) {
+              if (opening) updateMotionToggle(toggle, false);
+              if (played && data === api.PlayerState.PAUSED) visibility.markPaused();
+            }
+          },
+          onError: fallback,
+        },
+      });
+    } catch {
+      if (!destroyed && visibility.isSelected()) {
+        frame = youtubeFrame(item, { opening });
+        screen.append(frame);
+        button.hidden = true;
+      }
+    } finally {
+      starting = false;
+    }
+  }
+
+  return { node, destroy() {
+    destroyed = true;
+    visibility.destroy();
+    player?.destroy();
+    frame?.remove();
+  } };
+}
+
+function motionToggle() {
+  const button = element('button', 'btn outline motion-toggle', 'Play preview');
+  button.type = 'button';
+  button.hidden = true;
+  return button;
+}
+
+function updateMotionToggle(button, playing) {
+  button.dataset.playing = String(playing);
+  button.textContent = playing ? 'Pause preview' : 'Play preview';
+}
+
+function localMotionStage(item, poster, { opening = true } = {}) {
+  const node = element('figure', 'motion-stage ' + (opening ? 'opening-media' : 'video-figure'));
+  const screen = element('div', 'motion-screen');
+  const video = element('video', 'local-project-video');
+  video.controls = !opening;
+  video.playsInline = true;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.loop = true;
+  video.preload = 'metadata';
+  video.setAttribute('aria-label', item.label);
+  if (poster) video.poster = assetUrl(poster.path);
+  video.src = assetUrl(item.path);
+  screen.append(video);
+  const caption = element('figcaption', 'motion-caption');
+  caption.append(element('span', '', item.label));
+  node.append(screen, caption);
+  if (opening) video.addEventListener('loadedmetadata', () => { video.playbackRate = 0.75; });
+  const visibility = observeScrollVideo(screen, {
+    play: () => video.play().catch(() => {}),
+    pause: () => video.pause(),
+  });
+  if (opening) {
+    const toggle = motionToggle();
+    toggle.hidden = false;
+    caption.append(toggle);
+    toggle.addEventListener('click', () => {
+      if (video.paused) visibility.play();
+      else video.pause();
+    });
+    video.addEventListener('play', () => updateMotionToggle(toggle, true));
+    video.addEventListener('pause', () => updateMotionToggle(toggle, false));
+  }
+  video.addEventListener('pause', visibility.markPaused);
+  video.addEventListener('error', () => {
+    visibility.destroy();
+    if (poster) screen.replaceChildren(image(poster, { eager: true }));
+    else video.remove();
+    caption.textContent = 'Local video unavailable';
+  });
+  return { node, destroy() {
+    visibility.destroy();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  } };
+}
+
+function videoFigure(item) {
+  if (!item.externalOnly) {
+    const stage = motionStage(item, null, { opening: false });
+    caseMediaCleanup.push(stage.destroy);
+    return stage.node;
+  }
+  const figure = element('figure', 'video-figure');
+  figure.append(element('figcaption', '', item.label), watchOnYouTube(item));
+  return figure;
+}
+
+function clearCaseMedia() {
+  casePreview?.destroy();
+  casePreview = null;
+  caseMediaCleanup.forEach(cleanup => cleanup());
+  caseMediaCleanup = [];
+}
+
+function addGallery(grid, assets) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-entering');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  caseMediaCleanup.push(() => reveal.disconnect());
+  assets.forEach((item, index) => {
+    const figure = element('figure', item.width / item.height > 1.6 && index % 4 === 0 ? 'wide-visual' : '');
+    const visual = image(item);
+    visual.classList.add('gallery-image');
+    figure.append(visual, element('figcaption', '', item.label));
+    grid.append(figure);
+    reveal.observe(visual);
+  });
+}
+
+function renderPitchRoute(route, index, videos) {
+  const section = element('section', 'case-section pitch-route');
+  if (route.note) section.classList.add('pitch-route-developed');
+  const heading = element('div', 'pitch-route-heading');
+  heading.append(element('p', 'pitch-route-number', 'Route ' + (index + 1)), element('h2', '', route.title));
+  if (route.note) heading.append(element('p', 'pitch-route-note', route.note));
+  section.append(heading, element('p', 'pitch-route-summary', route.summary));
+
+  const [feature, ...studies] = route.gallery;
+  if (feature) {
+    const keyVisual = element('div', 'case-media-grid pitch-route-feature');
+    addGallery(keyVisual, [feature]);
+    section.append(keyVisual);
+  }
+  const films = route.videoIds.map(id => videos.get(id)).filter(Boolean);
+  const localFilms = localPortfolio ? route.localVideos || [] : [];
+  if (films.length || localFilms.length) {
+    const players = element('div', 'case-media-grid pitch-route-films');
+    films.forEach(item => players.append(videoFigure(item)));
+    localFilms.forEach(item => {
+      const stage = localMotionStage(item, feature, { opening: false });
+      caseMediaCleanup.push(stage.destroy);
+      players.append(stage.node);
+    });
+    section.append(players);
+  }
+  if (studies.length) {
+    const grid = element('div', 'case-media-grid pitch-route-studies');
+    addGallery(grid, studies);
+    section.append(grid);
+  }
+  return section;
+}
+
+function buildCase(project, state) {
+  const comingSoon = state === 'coming-soon';
+  const category = project.collection === 'personal' ? 'Personal Universe' : 'Commercial Work';
+  const content = element('article', 'case-article');
+  const hero = element('header', 'case-hero');
+  const back = link('Back to work', '#work', 'case-back');
+  back.dataset.caseBack = '';
+  const categoryLine = element('div', 'case-category');
+  categoryLine.append(element('p', '', category));
+  if (comingSoon) categoryLine.append(element('p', 'coming-soon-label', 'Coming Soon'));
+  else if (project.status) categoryLine.append(element('p', '', project.status));
+  const heading = element('h1', 'case-title', project.title);
+  heading.tabIndex = -1;
+  hero.append(back, categoryLine, heading);
+  const mainImage = comingSoon ? project.cover : project.keyVisual || project.cover;
+  const openingVideo = !comingSoon && project.videos.find(item => !item.externalOnly);
+  const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo;
+  if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
+    casePreview = motionStage(openingVideo, project.cover || mainImage);
+    content.append(casePreview.node);
+  } else if (hasLocalVideo) {
+    casePreview = localMotionStage(project.localOpeningVideo, mainImage);
+    content.append(casePreview.node);
+  } else if (mainImage) {
+    const visual = element('figure', 'case-keyvisual case-lead-image opening-media');
+    if (comingSoon) visual.classList.add('is-coming-soon');
+    visual.append(image(mainImage, { alt: comingSoon ? '' : mainImage.label, eager: true }));
+    content.append(visual);
+  }
+  content.append(hero);
+  if (comingSoon) {
+    content.classList.add('case-teaser');
+    return content;
+  }
+
+  const overview = element('section', 'case-overview');
+  const overviewHeading = element('h2', '', 'About the project');
+  overview.append(overviewHeading, element('p', 'case-description', project.summary));
+  const projectSections = [['About', overview]];
+  if (project.disciplines.length) {
+    const list = element('ul', 'case-roles');
+    list.setAttribute('aria-label', 'Disciplines');
+    disciplineNames(project).forEach(name => list.append(element('li', '', name)));
+    overview.append(list);
+  }
+  if (project.details?.length) {
+    const notes = element('div', 'case-notes');
+    project.details.forEach(detail => {
+      const section = element('section');
+      section.append(element('h3', '', detail.heading), element('p', '', detail.text));
+      notes.append(section);
+    });
+    overview.append(notes);
+  }
+  if (project.projectLinks?.length) {
+    const references = element('div', 'case-project-links');
+    project.projectLinks.forEach(item => {
+      const anchor = link(item.label, item.url);
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
+      references.append(anchor);
+    });
+    overview.append(references);
+  }
+  content.append(overview);
+
+  const videosById = new Map(project.videos.map(item => [new URL(item.youtube).pathname.slice(1), item]));
+  const routedVideoIds = new Set();
+  project.routes?.forEach((route, index) => {
+    const section = renderPitchRoute(route, index, videosById);
+    route.videoIds.forEach(id => routedVideoIds.add(id));
+    content.append(section);
+    projectSections.push(['Route ' + (index + 1), section]);
+  });
+  if (project.routeOutcome) {
+    const outcome = element('section', 'case-section pitch-outcome');
+    outcome.append(element('h2', '', project.routeOutcome.heading), element('p', '', project.routeOutcome.text));
+    content.append(outcome);
+    projectSections.push(['From pitch to motion', outcome]);
+  }
+
+  const gallery = project.gallery.filter(item => project.videos.length || item.path !== mainImage?.path);
+  const otherVideos = [...videosById].filter(([id]) => !routedVideoIds.has(id));
+  const localVideos = localPortfolio ? project.localVideos || [] : [];
+  if (otherVideos.length || localVideos.length) {
+    const [section, grid] = mediaSection('Film & motion');
+    otherVideos.forEach(([, item]) => grid.append(videoFigure(item)));
+    localVideos.forEach(item => {
+      const stage = localMotionStage(item, null, { opening: false });
+      caseMediaCleanup.push(stage.destroy);
+      grid.append(stage.node);
+    });
+    content.append(section);
+    projectSections.push(['Videos', section]);
+  }
+
+  if (gallery.length) {
+    const [section, grid] = mediaSection('Project gallery');
+    addGallery(grid, gallery);
+    content.append(section);
+    projectSections.push(['Visuals', section]);
+  }
+
+  const sectionNav = element('nav', 'case-section-nav');
+  sectionNav.setAttribute('aria-label', 'On this project page');
+  for (const [label, section] of projectSections) {
+    const jump = element('button', 'discipline-chip', label);
+    jump.type = 'button';
+    const sectionHeading = section.querySelector('h2');
+    sectionHeading.tabIndex = -1;
+    jump.addEventListener('click', () => {
+      sectionHeading.focus({ preventScroll: true });
+      sectionHeading.scrollIntoView({ block: 'start' });
+    });
+    sectionNav.append(jump);
+  }
+  heading.after(sectionNav);
+
+  const currentIndex = projects.indexOf(project);
+  const next = [...projects.slice(currentIndex + 1), ...projects.slice(0, currentIndex)]
+    .find(item => item.collection === project.collection && visibility(item) !== 'hidden');
+  const footer = element('nav', 'case-end');
+  footer.setAttribute('aria-label', 'Project navigation');
+  const backBottom = back.cloneNode(true);
+  backBottom.className = '';
+  footer.append(backBottom);
+  if (next) footer.append(link('Next project · ' + next.title, projectHash(next)));
+  content.append(footer);
+  return content;
+}
+
+function renderRoute({ initial = false } = {}) {
+  const fragment = location.hash;
+  const id = fragment.startsWith('#project/') ? fragment.slice(9) : '';
+  const project = byId.get(id);
+  const state = project ? visibility(project) : 'hidden';
+  if (project && state !== 'hidden') {
+    if (activeCase === id && activeCaseVisibility === state) return;
+    if (!activeCase) homeScroll = window.scrollY;
+    activeCase = id;
+    activeCaseVisibility = state;
+    renderShowreel();
+    homepage.hidden = true;
+    clearCaseMedia();
+    casePage.replaceChildren(buildCase(project, state));
+    casePage.hidden = false;
+    document.title = project.title + ' — Gavin Kempenaar';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    casePage.querySelector('h1').focus({ preventScroll: true });
+    return;
+  }
+
+  if (activeCase) {
+    activeCase = '';
+    casePage.hidden = true;
+    clearCaseMedia();
+    casePage.replaceChildren();
+    homepage.hidden = false;
+    renderShowreel();
+    document.title = siteTitle;
+    const target = document.getElementById(id ? 'work' : fragment.slice(1));
+    if ((!fragment || fragment === '#work') && returnFocus?.isConnected && returnFocus.closest('.collection')) {
+      window.scrollTo({ top: homeScroll, behavior: 'instant' });
+      returnFocus.focus({ preventScroll: true });
+    } else {
+      target?.scrollIntoView();
+      if (fragment === '#work') target?.focus({ preventScroll: true });
+    }
+    returnFocus = null;
+  } else if (id) {
+    document.getElementById('work').scrollIntoView();
+  } else if (initial && fragment) {
+    document.getElementById(fragment.slice(1))?.scrollIntoView();
+  }
+}
+
+setupColorClock();
+setupWork();
+document.querySelector('#local-playback-note').hidden = location.protocol !== 'file:';
+setupVisibilitySettings();
+renderHero();
+readFilters();
+renderProjects();
+renderRoute({ initial: true });
+
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a');
+  if (!anchor || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const href = anchor.getAttribute('href');
+  if (!href?.startsWith('#')) return;
+  const isProject = href.startsWith('#project/');
+  if (href === '#personal-universe' && document.querySelector('#personal-universe').hidden) {
+    selectedDiscipline = '';
+    search.value = '';
+    role.value = '';
+    updateProjects();
+  }
+  if (!isProject && !activeCase) return;
+  event.preventDefault();
+  if (isProject && !activeCase) returnFocus = anchor;
+  if (location.hash !== href) history.pushState(null, '', href);
+  renderRoute();
+});
+
+window.addEventListener('popstate', () => {
+  if (location.protocol !== 'file:') {
+    readFilters();
+    renderProjects();
+  }
+  renderRoute();
+});
+window.addEventListener('hashchange', () => renderRoute());
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && activeCase && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
+    casePage.querySelector('[data-case-back]').click();
+  }
+});
+
+document.addEventListener('contextmenu', event => {
+  if (!event.target.closest('img') || document.querySelector('dialog[open]')) return;
+  const dialog = document.querySelector('#image-permission');
+  event.preventDefault();
+  dialog.showModal();
+});

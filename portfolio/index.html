@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f14">
+  <meta name="description" content="The portfolio of Gavin Kempenaar, independent creative director and hands-on maker in the Netherlands.">
+  <title>Gavin Kempenaar — Creative Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css?v=20261211b">
+  <script defer src="projects.js?v=20261211d"></script>
+  <script defer src="project-visibility.js?v=20261211b"></script>
+  <script defer src="portfolio.js?v=20261211b"></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to projects</a>
+  <header class="container topbar" id="top">
+    <a class="mark" aria-label="Gavin Kempenaar homepage" href="#top">GAVIN<span>.</span>KEMPENAAR</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#personal-universe">Personal</a>
+      <a href="#about">About</a>
+      <a class="contact-pill" href="#contact">Contact</a>
+      <button type="button" class="theme-button" id="theme-button"><span class="theme-swatch" aria-hidden="true"></span>Change color</button>
+      <button type="button" class="settings-trigger" data-project-settings hidden>Projectinstellingen</button>
+    </nav>
+  </header>
+  <p class="container local-playback-note" id="local-playback-note" lang="nl" hidden>
+    Dubbelklik in Finder op <strong>Start Portfolio.command</strong> om de ingebouwde videospelers te gebruiken.
+    <a href="http://127.0.0.1:8874/">Open de lokale preview</a> als die al draait.
+  </p>
+
+  <main id="homepage">
+    <section class="hero" aria-labelledby="headline">
+      <div class="home-showreel" id="home-showreel" hidden></div>
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent creative director / Amsterdam, NL</p>
+          <h1 id="headline">I think it.<br>I pitch it.<br><span class="gradient-text">I make it.</span></h1>
+          <p class="hero-sub">I turn ideas into campaigns, visual worlds, films, motion and illustration. From the first spark to the final frame.</p>
+          <div class="actions">
+            <a class="btn primary" href="#work">Explore the work</a>
+            <a class="btn outline" id="showreel-link" href="#project/showreel">Showreel</a>
+          </div>
+        </div>
+        <div class="hero-art" id="hero-art" aria-label="Featured projects">
+          <div class="orb" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work" aria-labelledby="work-heading" tabindex="-1">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="work-heading">Ideas made <span class="serif gradient-text">real.</span></h2>
+          <p>Explore campaigns, film and motion, or step into my own worlds.</p>
+        </div>
+
+        <div class="work-controls">
+          <div id="discipline-filters" class="discipline-filters" role="group" aria-label="Filter by discipline"></div>
+          <div class="work-fields">
+            <label>Search projects<input type="search" id="project-search" placeholder="Project or client"></label>
+            <label>Portfolio view<select id="role-filter"></select></label>
+            <label>Sort projects<select id="project-sort">
+              <option value="featured">Featured first</option>
+              <option value="title-asc">Title A–Z</option>
+              <option value="title-desc">Title Z–A</option>
+            </select></label>
+          </div>
+          <div class="work-results">
+            <p id="project-count" role="status"></p>
+            <button type="button" class="reset-button" id="filter-reset" hidden>Clear filters</button>
+            <button type="button" class="settings-trigger" id="project-settings-open" data-project-settings hidden>Projectinstellingen</button>
+          </div>
+        </div>
+
+        <p id="empty-results" hidden>No projects match these filters.</p>
+        <section class="collection" id="commercial-work" aria-labelledby="commercial-heading">
+          <h3 id="commercial-heading">Commercial Work</h3>
+          <div id="commercial-projects" class="work-grid"></div>
+        </section>
+
+        <section class="collection personal-collection" id="personal-universe" aria-labelledby="personal-heading">
+          <h3 id="personal-heading">Personal Universe</h3>
+          <p>Original stories, characters and experiments as Star Child.</p>
+          <div id="personal-projects" class="work-grid"></div>
+        </section>
+        <noscript><p>Enable JavaScript to explore the project archive.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <figure class="about-portrait">
+          <img src="ProjectsVisuals/media-_______ME/This%20is%20me%202.png" loading="lazy" decoding="async" alt="Gavin Kempenaar">
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow">About Gavin</p>
+          <h2>A creative lead who <span class="serif gradient-text">still makes.</span></h2>
+          <p>I’m Gavin Kempenaar, an independent creative director and multidisciplinary maker based near Amsterdam. I work with agencies, brands and production teams across campaign concepts, art direction, film, motion and illustration.</p>
+          <p>From the first pitch to the final cut, I help shape the idea and make the work that brings it to life.</p>
+          <div class="actions"><a class="btn outline" href="https://canva.link/v73mceky22c70ie">View extended portfolio</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="case-page" hidden></main>
+
+  <dialog id="project-settings" class="settings-dialog" aria-labelledby="project-settings-title" lang="nl">
+    <header class="settings-header">
+      <div>
+        <h2 id="project-settings-title">Projectinstellingen</h2>
+        <p>Wijzigingen zijn meteen zichtbaar in je lokale portfolio.</p>
+      </div>
+      <form method="dialog"><button class="btn outline" type="submit">Sluiten</button></form>
+    </header>
+    <label class="settings-search">Zoek op projectnaam of map
+      <input id="project-settings-search" type="search" autofocus>
+    </label>
+    <ul class="settings-list" id="project-settings-list"></ul>
+    <p id="project-settings-empty" hidden>Geen projecten gevonden.</p>
+    <footer class="settings-footer">
+      <p id="project-settings-message" role="status">Exporteer je instellingen voor de latere GitHub-versie.</p>
+      <button type="button" class="btn primary" id="project-settings-export">Exporteer voor GitHub</button>
+    </footer>
+  </dialog>
+
+  <dialog id="image-permission" class="settings-dialog image-permission" aria-labelledby="image-permission-title" aria-describedby="image-permission-message">
+    <h2 id="image-permission-title">Thanks for visiting!</h2>
+    <p id="image-permission-message">If you’d like to save or reuse this image, please ask me first.</p>
+    <a href="mailto:gavin.kempenaar@gmail.com">gavin.kempenaar@gmail.com</a>
+    <form method="dialog"><button class="btn outline" type="submit" autofocus>Close</button></form>
+  </dialog>
+
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <h2>Have a brief, a pitch,<br> or a <span class="serif">big idea?</span></h2>
+      <a class="btn primary" href="mailto:gavin.kempenaar@gmail.com">Let’s talk</a>
+    </div>
+  </section>
+  <footer class="container footer">
+    <span>© 2026 Gavin Kempenaar</span>
+    <div class="footer-links">
+      <a href="mailto:gavin.kempenaar@gmail.com">Email</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <template id="project-card">
+    <a class="work-card">
+      <div class="card-media"></div>
+      <div class="card-copy"><h4></h4><p></p></div>
+    </a>
+  </template>
+</body>
+</html>
