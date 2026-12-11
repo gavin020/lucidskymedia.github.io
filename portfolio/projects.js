@@ -1115,11 +1115,84 @@ window.portfolioProjects = [
             "label": "Bravilor Bonamat teaser end frame",
             "width": 3350,
             "height": 1916
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_005.png",
+            "label": "Warm light along the brew mechanism",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_006.png",
+            "label": "Profile of the illuminated component",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_007.png",
+            "label": "Close-up of the dispensing head",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_008.png",
+            "label": "Dispensing head seen from below",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_3D_Visual_009.png",
+            "label": "Espresso pouring into the cup",
+            "width": 1672,
+            "height": 941
           }
         ],
         "videoIds": [
           "kAbCD5uCFgo",
           "nrecivxEE8A"
+        ],
+        "galleryGroups": [
+          {
+            "title": "No Hassle — Workplace Studies",
+            "gallery": [
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_00.png",
+                "label": "Fire crew getting ready at the station",
+                "width": 1672,
+                "height": 941
+              },
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_001.png",
+                "label": "Sego X on an office counter",
+                "width": 1672,
+                "height": 941
+              },
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_002.png",
+                "label": "Coffee station on a busy operations floor",
+                "width": 1672,
+                "height": 941
+              },
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_003.png",
+                "label": "Architecture studio at work",
+                "width": 1672,
+                "height": 941
+              },
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_004.png",
+                "label": "Coffee break at a construction site",
+                "width": 1672,
+                "height": 941
+              },
+              {
+                "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_1_NoHassle_Visual_005.png",
+                "label": "Coffee station in an office lobby",
+                "width": 1672,
+                "height": 941
+              }
+            ]
+          }
         ]
       },
       {
@@ -1149,6 +1222,12 @@ window.portfolioProjects = [
             "label": "Day-in-the-life storyboard",
             "width": 1672,
             "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_2_Designed_Around_your_Workday_Visual_05.png",
+            "label": "Coffee station overlooking the city at sunset",
+            "width": 2172,
+            "height": 724
           }
         ],
         "videoIds": []
@@ -1168,6 +1247,54 @@ window.portfolioProjects = [
             "label": "Close-up of the coffee break in the HassleHof story",
             "width": 1792,
             "height": 1008
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_03.png",
+            "label": "Coffee against a stunt-set backdrop",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_04.png",
+            "label": "Behind the scenes of a film stunt",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_05.png",
+            "label": "Coffee at the casino table",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_06.png",
+            "label": "Coffee by the pool at sunset",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_07.png",
+            "label": "Coffee on the red carpet",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_08.png",
+            "label": "Coffee by the lifeguard station",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_09.png",
+            "label": "Coffee in the car at sunset",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Route_3_HassleHof_NoHassle_Visual_10.png",
+            "label": "Coffee on a Hollywood film set",
+            "width": 1671,
+            "height": 941
           }
         ],
         "videoIds": []

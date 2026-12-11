@@ -446,6 +446,7 @@ body { background: radial-gradient(ellipse at 70% 22%, var(--hour-tint), transpa
 .pitch-route-summary { max-width: 62ch; font-size: clamp(1rem, 1.8vw, 1.2rem); margin: 0; }
 .pitch-route-feature { grid-template-columns: minmax(0, 1fr); }
 .pitch-route-films .motion-caption { padding-top: .65rem; }
+.pitch-route-group h3 { margin-bottom: 1rem; }
 .pitch-outcome {
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
   padding: clamp(1.25rem, 4vw, 2.8rem);

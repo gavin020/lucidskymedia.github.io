@@ -770,6 +770,13 @@ function renderPitchRoute(route, index, videos) {
     addGallery(grid, studies);
     section.append(grid);
   }
+  for (const group of route.galleryGroups || []) {
+    const subgroup = element('section', 'pitch-route-group');
+    const grid = element('div', 'case-media-grid pitch-route-studies');
+    addGallery(grid, group.gallery);
+    subgroup.append(element('h3', '', group.title), grid);
+    section.append(subgroup);
+  }
   return section;
 }
 
