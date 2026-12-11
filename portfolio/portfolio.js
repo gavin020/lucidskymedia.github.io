@@ -160,7 +160,9 @@ function createCard(project) {
   }
   node.querySelector('h4').textContent = project.title;
   const caption = node.querySelector('.card-copy p');
-  caption.textContent = disciplineNames(project).slice(0, 3).join(' · ');
+  const labels = disciplineNames(project).slice(0, 3);
+  if (project.skills?.ai) labels.push(projectSkills.ai);
+  caption.textContent = labels.join(' · ');
   caption.hidden = comingSoon || !caption.textContent;
   return node;
 }
