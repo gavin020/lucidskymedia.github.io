@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content Creator — Gavin Kempenaar</title>
+  <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
+  <meta http-equiv="refresh" content="0; url=../portfolio/?profile=content-creator">
+  <script>
+    const target = new URL('../portfolio/?profile=content-creator', location.href);
+    const language = new URLSearchParams(location.search).get('lang');
+    if (['nl', 'es'].includes(language)) target.searchParams.set('lang', language);
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+</head>
+<body>
+  <p><a href="../portfolio/?profile=content-creator">Open the Content Creator portfolio</a></p>
+</body>
+</html>

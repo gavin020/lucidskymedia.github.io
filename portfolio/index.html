@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100f14">
-  <meta name="description" content="Portfolio of Gavin Kempenaar, independent creative director and hands-on maker near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
-  <title>Gavin Kempenaar | Creative Director and Multidisciplinary Portfolio</title>
+  <meta name="description" content="Portfolio of Gavin Kempenaar, an independent creative near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
+  <title>Gavin Kempenaar | Independent Creative Portfolio</title>
   <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
   <link rel="alternate" hreflang="en" href="https://gavinkempenaar.com/portfolio/">
   <link rel="alternate" hreflang="nl" href="https://gavinkempenaar.com/portfolio/?lang=nl">
@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="x-default" href="https://gavinkempenaar.com/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gavin Kempenaar">
-  <meta property="og:title" content="Gavin Kempenaar | Creative Director and Multidisciplinary Portfolio">
-  <meta property="og:description" content="Portfolio of Gavin Kempenaar, independent creative director and hands-on maker near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
+  <meta property="og:title" content="Gavin Kempenaar | Independent Creative Portfolio">
+  <meta property="og:description" content="Portfolio of Gavin Kempenaar, an independent creative near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
   <meta property="og:url" content="https://gavinkempenaar.com/portfolio/">
   <meta property="og:image" content="https://gavinkempenaar.com/portfolio/ProjectsVisuals/media-____Showreel/Showreel_Thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,15 +23,15 @@
     "@context": "https://schema.org",
     "@graph": [
       {"@type": "WebSite", "@id": "https://gavinkempenaar.com/#website", "name": "Gavin Kempenaar", "url": "https://gavinkempenaar.com/portfolio/", "inLanguage": ["en", "nl", "es"], "publisher": {"@id": "https://gavinkempenaar.com/#gavin"}},
-      {"@type": "Person", "@id": "https://gavinkempenaar.com/#gavin", "name": "Gavin Kempenaar", "alternateName": "Star Child", "url": "https://gavinkempenaar.com/portfolio/", "jobTitle": "Independent Creative Director", "knowsAbout": ["Art direction", "Motion graphics", "Animation", "Film editing", "Content creation", "Game design"], "sameAs": ["https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/"]}
+      {"@type": "Person", "@id": "https://gavinkempenaar.com/#gavin", "name": "Gavin Kempenaar", "alternateName": "Star Child", "url": "https://gavinkempenaar.com/portfolio/", "jobTitle": "Independent Creative", "knowsAbout": ["Creative direction", "Art direction", "Motion graphics", "Animation", "Film editing", "Content creation", "Game design"], "sameAs": ["https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/"]}
     ]
   }
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=20261212c">
+  <link rel="stylesheet" href="portfolio.css?v=20261212d">
   <script defer src="projects.js?v=20261212c"></script>
-  <script defer src="portfolio-translations.js?v=20261212c"></script>
+  <script defer src="portfolio-translations.js?v=20261212d"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
-  <script defer src="portfolio.js?v=20261212c"></script>
+  <script defer src="portfolio.js?v=20261212d"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -64,14 +64,15 @@
       <div class="container hero-wrap">
         <div class="hero-copy">
           <p class="eyebrow hero-byline">
-            <span class="byline-accessible">Independent creative director based near Amsterdam</span>
-            <span aria-hidden="true"><span>Independent</span> <span id="rotating-role">Creative Director</span> / Amsterdam, NL</span>
+            <span class="byline-accessible">Independent creative based near Amsterdam</span>
+            <span aria-hidden="true"><span>Independent</span> <span id="rotating-role">Creative</span> / Amsterdam, NL</span>
           </p>
           <h1 id="headline">I think it.<br>I pitch it.<br><span class="gradient-text">I make it.</span></h1>
           <p class="hero-sub">I turn ideas into campaigns, visual worlds, films, motion and illustration. From the first spark to the final frame.</p>
           <div class="actions">
             <a class="btn primary" href="#work">Explore the work</a>
             <a class="btn outline" id="showreel-link" href="#project/showreel">Showreel</a>
+            <a class="btn outline" id="profile-cv-link" href="#cv" hidden>View relevant CV</a>
           </div>
         </div>
         <div class="hero-art" id="hero-art" aria-label="Featured projects">
@@ -94,7 +95,7 @@
           <div id="discipline-filters" class="discipline-filters" role="group" aria-label="Filter by discipline"></div>
           <div class="work-fields">
             <label>Search projects<input type="search" id="project-search" placeholder="Project or client"></label>
-            <label>Portfolio view<select id="role-filter"></select></label>
+            <label>Role filter<select id="role-filter"></select></label>
             <label>Project skill<select id="skill-filter"><option value="">All skills</option></select></label>
             <label>Sort projects<select id="project-sort">
               <option value="featured">Featured first</option>
@@ -104,6 +105,7 @@
           </div>
           <div class="work-results">
             <p id="project-count" role="status"></p>
+            <label class="profile-picker">Portfolio focus<select id="portfolio-focus"></select></label>
             <button type="button" class="reset-button" id="filter-reset" hidden>Clear filters</button>
             <button type="button" class="settings-trigger" id="project-settings-open" data-project-settings hidden>Projectinstellingen</button>
           </div>
@@ -126,13 +128,13 @@
 
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
-        <figure class="about-portrait">
-          <img src="ProjectsVisuals/media-_______ME/This%20is%20me%202.png" loading="lazy" decoding="async" alt="Gavin Kempenaar">
+        <figure class="about-monogram" aria-hidden="true">
+          <span>GK</span>
         </figure>
         <div class="about-copy">
           <p class="eyebrow">About Gavin</p>
           <h2 id="about-heading">I draw ideas. <span class="serif gradient-text">Then I make them.</span></h2>
-          <p>I’m Gavin Kempenaar, an independent creative director based near Amsterdam. I help brands and teams work out what they want to say, show them what it could look like, and make it from the ground up.</p>
+          <p>I’m Gavin Kempenaar, an independent creative based near Amsterdam. I help brands and teams work out what they want to say, show them what it could look like, and make it from the ground up.</p>
           <p>I’ve been drawing since I could hold a pencil. I still sketch when I need to work out how a scene moves, what a character feels, or where somebody might go next. Studying Game Design &amp; Development at HKU added a question I still use in my work. What can someone actually do inside this story?</p>
           <p>I think of myself as a creative Swiss Army knife. I can lead a pitch, draw the storyboard, build a prototype or take a film through the edit. That’s why you’ll find a VR installation, a sports film and a sketchbook in the same portfolio.</p>
           <div class="actions">
@@ -195,7 +197,7 @@
           <p>I’m available for freelance projects and open to joining an in-house team.</p>
         </div>
         <div class="cv-grid">
-          <article class="cv-card cv-card-general">
+          <article class="cv-card cv-card-general" id="cv-creative">
             <div>
               <h3>Multidisciplinary Creative</h3>
               <p>My broad profile, from creative direction and storytelling to making films, visual worlds and interactive experiences.</p>
@@ -203,7 +205,7 @@
             </div>
             <a class="btn primary" href="cv/Gavin-Kempenaar-CV-Multidisciplinary-Creative.pdf" download aria-label="Download Multidisciplinary Creative CV as PDF">Download PDF</a>
           </article>
-          <article class="cv-card">
+          <article class="cv-card" id="cv-direction">
             <h3>Creative Direction &amp; Content</h3>
             <p>For creative director, creative lead, art director and senior creative roles in campaigns and branded content.</p>
             <a class="about-text-link" href="#project/secret-beauty-case">Selected work · Secret Beauty Case ↗</a>

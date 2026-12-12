@@ -113,6 +113,42 @@ const roles = {
   'creative-tech': ['Creative Tech / Interactive', []],
 };
 
+const profiles = {
+  'content-creator': {
+    title: "Content Creator",
+    intro: "Social-first campaigns, short-form video and content built to work across channels. A selection of my work in concept, filming, editing and motion.",
+    projects: ["lor-doubleshot", "hyrox", "babies-club", "localwave", "marathon", "redbull-powerflakes", "albert-heijn", "amazon-kerstwrapper"],
+    cv: 'cv-direction',
+  },
+  'creative-lead': {
+    title: "Creative Lead",
+    intro: "Work where I helped shape the creative direction, bring teams around an idea and carry it through to production.",
+    projects: ["dela", "secret-beauty-case", "bravilor", "alpenliebe-minions", "lor-doubleshot", "dotcontrol", "hyrox-padel", "babies-club"],
+    cv: 'cv-direction',
+  },
+  'senior-creative': {
+    title: "Senior Creative",
+    intro: "Brand ideas made tangible through scripts, storyboards, prototypes and finished work across campaigns, film and interactive experiences.",
+    projects: ["smint-wordsmint", "alpenliebe", "dotcontrol", "goldmedia", "runlike", "rumor-has-it", "hyrox-padel", "amazon-kerstwrapper"],
+    cv: 'cv-creative',
+  },
+  'creative-director': {
+    title: "Creative Director",
+    intro: "Concept-led work where I helped define the direction. From the first pitch and visual world to the decisions that shaped the final campaign or experience.",
+    projects: ["secret-beauty-case", "dela", "porsche", "bravilor", "alpenliebe-minions", "runlike", "miele", "smint-wordsmint"],
+    cv: 'cv-direction',
+  },
+  'art-director': {
+    title: "Art Director",
+    intro: "Visual direction for campaigns, brands and experiences, from early sketches and storyboards to a visual language that holds together in production.",
+    projects: ["quickfilter", "porsche", "loud", "atelier-warisan", "levelv", "desperados", "kornuit", "bushido"],
+    cv: 'cv-direction',
+  },
+};
+
+const profileName = new URLSearchParams(location.search).get('profile');
+const profile = Object.hasOwn(profiles, profileName) ? profiles[profileName] : null;
+
 const creativeTech = new Set([
   'smint-wordsmint', 'runlike', 'perihelion', 'porsche', 'sparta', 'kia', 'korra',
   'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
@@ -120,6 +156,7 @@ const creativeTech = new Set([
 
 const projects = language === 'en' ? window.portfolioProjects : window.portfolioProjects.map(project => localizedProject(project));
 const byId = new Map(projects.map(project => [project.id, project]));
+const workSelection = profile ? profile.projects.map(id => byId.get(id)).filter(Boolean) : projects;
 const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const visibilityLabels = { visible: 'Zichtbaar', hidden: 'Verborgen', 'coming-soon': 'Coming Soon' };
 const publishedVisibility = window.portfolioVisibility || {};
@@ -351,7 +388,7 @@ function showCollection(name, results) {
 function renderProjects() {
   filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
   const query = searchText(search.value).split(/\s+/).filter(Boolean);
-  const visible = projects.filter(project => matches(project, query));
+  const visible = workSelection.filter(project => matches(project, query));
   if (sort.value !== 'featured') {
     const direction = sort.value === 'title-desc' ? -1 : 1;
     visible.sort((a, b) => direction * collator.compare(a.title, b.title));
@@ -369,6 +406,21 @@ function updateProjects() {
 }
 
 function setupWork() {
+  const focus = document.querySelector('#portfolio-focus');
+  const views = [['', 'Creative Studio · All work'], ...Object.entries(profiles).map(([id, view]) => [id, view.title])];
+  for (const [value, name] of views) {
+    const option = element('option', '', name);
+    option.value = value;
+    focus.append(option);
+  }
+  focus.value = profile ? profileName : '';
+  focus.addEventListener('change', () => {
+    const url = new URL(location.pathname, location.href);
+    if (language !== 'en') url.searchParams.set('lang', language);
+    if (focus.value) url.searchParams.set('profile', focus.value);
+    else url.hash = 'work';
+    location.assign(url.href);
+  });
   [['', 'All work'], ...Object.values(disciplines)].forEach(([value, name]) => {
     const button = element('button', 'discipline-chip', name);
     button.type = 'button';
@@ -404,9 +456,28 @@ function setupWork() {
   });
 }
 
+function setupProfile() {
+  if (!profile) {
+    setupRoleRotation();
+    return;
+  }
+  const hero = document.querySelector('.hero');
+  hero.classList.add('profile-hero');
+  hero.querySelector('.hero-byline').hidden = true;
+  hero.querySelector('#headline').textContent = tr(profile.title);
+  hero.querySelector('.hero-sub').textContent = tr(profile.intro);
+  const cvLink = document.querySelector('#profile-cv-link');
+  cvLink.href = '#' + profile.cv;
+  cvLink.hidden = false;
+  const url = new URL(location.pathname, location.href);
+  if (language !== 'en') url.searchParams.set('lang', language);
+  url.hash = 'personal-universe';
+  document.querySelector('.nav a[href="#personal-universe"]').href = url.href;
+}
+
 function setupRoleRotation() {
   const title = document.querySelector('#rotating-role');
-  const labels = ['Creative Director', 'Art Director', 'Creative Lead', 'Content Creator', 'Motion Graphic Designer', 'Animator'].map(tr);
+  const labels = ['Creative', 'Creative Director', 'Art Director', 'Creative Lead', 'Content Creator', 'Motion Graphic Designer', 'Animator'].map(tr);
   if (language === 'es') {
     const qualifier = title.previousElementSibling;
     title.after(' ', qualifier);
@@ -439,6 +510,11 @@ function setupRoleRotation() {
 
 function renderHero() {
   const art = document.querySelector('#hero-art');
+  if (profile) {
+    art.hidden = true;
+    renderShowreel();
+    return;
+  }
   art.querySelectorAll('.photo').forEach(photo => photo.remove());
   const preferred = ['secret-beauty-case', 'alpenliebe-minions', 'samurai'].map(id => byId.get(id));
   const featured = [...new Set([...preferred, ...projects])]
@@ -464,8 +540,8 @@ function renderShowreel() {
   const showreel = document.querySelector('#showreel-link');
   const mount = document.querySelector('#home-showreel');
   const state = visibility(project);
-  const display = !activeCase && state === 'visible' && project.videos.length > 0;
-  showreel.hidden = state === 'hidden';
+  const display = !profile && !activeCase && state === 'visible' && project.videos.length > 0;
+  showreel.hidden = Boolean(profile) || state === 'hidden';
   showreel.textContent = tr(state === 'coming-soon' ? 'Showreel · Coming Soon' : 'Showreel');
   mount.closest('.hero').classList.toggle('has-showreel', display);
   mount.hidden = !display;
@@ -1070,8 +1146,9 @@ function buildCase(project, state) {
   }
   heading.after(sectionNav);
 
-  const currentIndex = projects.indexOf(project);
-  const next = [...projects.slice(currentIndex + 1), ...projects.slice(0, currentIndex)]
+  const caseSequence = workSelection.includes(project) ? workSelection : projects;
+  const currentIndex = caseSequence.indexOf(project);
+  const next = [...caseSequence.slice(currentIndex + 1), ...caseSequence.slice(0, currentIndex)]
     .find(item => item.collection === project.collection && visibility(item) !== 'hidden');
   const footer = element('nav', 'case-end');
   footer.setAttribute('aria-label', tr('Project navigation'));
@@ -1111,7 +1188,7 @@ function renderRoute({ initial = false } = {}) {
     casePage.replaceChildren();
     homepage.hidden = false;
     renderShowreel();
-    document.title = siteTitle;
+    document.title = profile ? tr(profile.title) + ' — Gavin Kempenaar' : siteTitle;
     const target = document.getElementById(id ? 'work' : fragment.slice(1));
     if ((!fragment || fragment === '#work') && returnFocus?.isConnected && returnFocus.closest('.collection')) {
       window.scrollTo({ top: homeScroll, behavior: 'instant' });
@@ -1130,7 +1207,7 @@ function renderRoute({ initial = false } = {}) {
 
 setupColorClock();
 setupWork();
-setupRoleRotation();
+setupProfile();
 document.querySelector('#local-playback-note').hidden = location.protocol !== 'file:';
 setupVisibilitySettings();
 renderHero();

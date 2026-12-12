@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creative Studio — Gavin Kempenaar</title>
+  <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
+  <meta http-equiv="refresh" content="0; url=../portfolio/">
+  <script>
+    const target = new URL('../portfolio/', location.href);
+    const language = new URLSearchParams(location.search).get('lang');
+    if (['nl', 'es'].includes(language)) target.searchParams.set('lang', language);
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+</head>
+<body>
+  <p><a href="../portfolio/">Open the Creative Studio portfolio</a></p>
+</body>
+</html>

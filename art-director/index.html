@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Director — Gavin Kempenaar</title>
+  <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
+  <meta http-equiv="refresh" content="0; url=../portfolio/?profile=art-director">
+  <script>
+    const target = new URL('../portfolio/?profile=art-director', location.href);
+    const language = new URLSearchParams(location.search).get('lang');
+    if (['nl', 'es'].includes(language)) target.searchParams.set('lang', language);
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+</head>
+<body>
+  <p><a href="../portfolio/?profile=art-director">Open the Art Director portfolio</a></p>
+</body>
+</html>
