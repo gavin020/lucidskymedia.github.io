@@ -1,5 +1,71 @@
 'use strict';
 
+const availableLanguages = new Set(['en', 'nl', 'es']);
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+const language = availableLanguages.has(requestedLanguage) ? requestedLanguage : 'en';
+const locale = window.portfolioI18n?.[language] || {};
+const interfaceText = locale.interface || {};
+const catalogText = locale.catalog || {};
+
+function tr(value) {
+  return interfaceText[value] ?? value;
+}
+
+function format(message, values) {
+  return tr(message).replace(/\{(\w+)\}/g, (_, key) => values[key]);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.querySelectorAll('#project-settings, #local-playback-note').forEach(node => { node.lang = language; });
+  document.title = tr(document.title);
+  const description = document.querySelector('meta[name="description"]');
+  description.content = tr(description.content);
+  const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+    const value = node.textContent.trim();
+    if (Object.hasOwn(interfaceText, value)) {
+      node.textContent = node.textContent.replace(value, () => tr(value));
+    }
+  }
+  for (const target of document.querySelectorAll('[aria-label], [placeholder]')) {
+    for (const attribute of ['aria-label', 'placeholder']) {
+      if (target.hasAttribute(attribute)) target.setAttribute(attribute, tr(target.getAttribute(attribute)));
+    }
+  }
+  for (const anchor of document.querySelectorAll('a[href^="?"]')) {
+    const url = new URL(anchor.getAttribute('href'), location.href);
+    if (language !== 'en') url.searchParams.set('lang', language);
+    anchor.href = url.href;
+  }
+  if (language !== 'en') {
+    for (const anchor of document.querySelectorAll('#cv a[download]')) {
+      anchor.href = anchor.getAttribute('href').replace(/\.pdf$/, '-' + language.toUpperCase() + '.pdf');
+    }
+  }
+  const selector = document.querySelector('#language-switch');
+  selector.value = language;
+  selector.addEventListener('change', () => {
+    if (!availableLanguages.has(selector.value)) return;
+    const url = new URL(location.href);
+    if (selector.value === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', selector.value);
+    location.assign(url.href);
+  });
+}
+
+function localizedProject(value, key = '') {
+  if (Array.isArray(value)) return value.map(item => localizedProject(item, key));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([field, item]) =>
+      [field, localizedProject(item, key === 'skills' ? 'skillText' : field)]));
+  }
+  const translatable = ['label', 'summary', 'status', 'text', 'heading', 'note', 'skillText'];
+  return translatable.includes(key) && typeof value === 'string' ? catalogText[value] ?? value : value;
+}
+
+applyLanguage();
+
 const disciplines = {
   ED: ['editing', 'Editing'],
   FI: ['filming', 'Filming'],
@@ -34,7 +100,7 @@ const creativeTech = new Set([
   'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker',
 ]);
 
-const projects = window.portfolioProjects;
+const projects = language === 'en' ? window.portfolioProjects : window.portfolioProjects.map(project => localizedProject(project));
 const byId = new Map(projects.map(project => [project.id, project]));
 const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const visibilityLabels = { visible: 'Zichtbaar', hidden: 'Verborgen', 'coming-soon': 'Coming Soon' };
@@ -61,7 +127,7 @@ const cards = new Map();
 const filterButtons = new Map();
 const filterValues = new Set(Object.values(disciplines).map(([value]) => value));
 const sortValues = new Set([...sort.options].map(option => option.value));
-const collator = new Intl.Collator('en', { sensitivity: 'base' });
+const collator = new Intl.Collator(language, { sensitivity: 'base' });
 let selectedDiscipline = '';
 let activeCase = '';
 let activeCaseVisibility = '';
@@ -87,7 +153,7 @@ const thumbnailCycle = (() => {
 function element(tag, className = '', content = '') {
   const node = document.createElement(tag);
   node.className = className;
-  node.textContent = content;
+  node.textContent = tr(content);
   return node;
 }
 
@@ -135,7 +201,7 @@ function visibility(project) {
 }
 
 function disciplineNames(project) {
-  return project.disciplines.map(code => disciplines[code][1]);
+  return project.disciplines.map(code => tr(disciplines[code][1]));
 }
 
 function createCard(project) {
@@ -148,7 +214,9 @@ function createCard(project) {
   const offset = [...project.id].reduce((sum, character) => sum + character.charCodeAt(0), 0);
   const cover = variants?.length ? variants[(thumbnailCycle + offset) % variants.length] : project.cover;
   if (cover) {
-    preview.append(image(cover, { alt: '' }));
+    const thumbnail = image(cover, { alt: '' });
+    if (cover.thumbnailPosition) thumbnail.style.objectPosition = cover.thumbnailPosition;
+    preview.append(thumbnail);
   } else {
     const placeholder = element('span', 'card-placeholder');
     placeholder.setAttribute('aria-hidden', 'true');
@@ -161,7 +229,7 @@ function createCard(project) {
   node.querySelector('h4').textContent = project.title;
   const caption = node.querySelector('.card-copy p');
   const labels = disciplineNames(project).slice(0, 3);
-  if (project.skills?.ai) labels.push(projectSkills.ai);
+  if (project.skills?.ai) labels.push(tr(projectSkills.ai));
   caption.textContent = labels.join(' · ');
   caption.hidden = comingSoon || !caption.textContent;
   return node;
@@ -247,7 +315,7 @@ function matches(project, query) {
   if (skill.value && !Object.hasOwn(project.skills || {}, skill.value)) return false;
   const [, selectedRoles] = roles[role.value];
   if (selectedRoles.length && !project.disciplines.some(code => selectedRoles.includes(code))) return false;
-  const skills = Object.keys(project.skills || {}).map(key => projectSkills[key]);
+  const skills = Object.keys(project.skills || {}).flatMap(key => [projectSkills[key], tr(projectSkills[key])]);
   const haystack = searchText([project.title, project.sourceFolder, project.summary, ...disciplineNames(project), ...skills].join(' '));
   return query.every(word => haystack.includes(word));
 }
@@ -271,7 +339,7 @@ function renderProjects() {
   }
   showCollection('commercial', visible.filter(project => project.collection === 'commercial'));
   showCollection('personal', visible.filter(project => project.collection === 'personal'));
-  count.textContent = visible.length + (visible.length === 1 ? ' project' : ' projects');
+  count.textContent = format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
   empty.hidden = visible.length > 0;
   reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && sort.value === 'featured';
 }
@@ -327,7 +395,7 @@ function renderHero() {
   featured.forEach((project, index) => {
     const photo = link('', projectHash(project), 'photo photo-' + ['a', 'b', 'c'][index]);
     const comingSoon = visibility(project) === 'coming-soon';
-    photo.setAttribute('aria-label', project.title + (comingSoon ? ' — Coming Soon' : ''));
+    photo.setAttribute('aria-label', project.title + (comingSoon ? ' — ' + tr('Coming Soon') : ''));
     photo.append(image(comingSoon ? project.cover : project.keyVisual || project.cover, { alt: '', eager: true }));
     if (comingSoon) {
       photo.classList.add('is-coming-soon');
@@ -346,7 +414,7 @@ function renderShowreel() {
   const state = visibility(project);
   const display = !activeCase && state === 'visible' && project.videos.length > 0;
   showreel.hidden = state === 'hidden';
-  showreel.textContent = state === 'coming-soon' ? 'Showreel · Coming Soon' : 'Showreel';
+  showreel.textContent = tr(state === 'coming-soon' ? 'Showreel · Coming Soon' : 'Showreel');
   mount.closest('.hero').classList.toggle('has-showreel', display);
   mount.hidden = !display;
   if (display && !homePreview) {
@@ -374,9 +442,9 @@ function setupVisibilitySettings() {
     localVisibility[project.id] = state;
     try {
       localStorage.setItem(visibilityKey, JSON.stringify(localVisibility));
-      message.textContent = project.title + ' · ' + visibilityLabels[state] + '. Lokaal opgeslagen.';
+      message.textContent = format('{project} · {state}. Lokaal opgeslagen.', { project: project.title, state: tr(visibilityLabels[state]) });
     } catch {
-      message.textContent = 'De browser kan dit niet bewaren. Exporteer om je wijzigingen te behouden.';
+      message.textContent = tr('De browser kan dit niet bewaren. Exporteer om je wijzigingen te behouden.');
     }
     cards.delete(project.id);
     renderProjects();
@@ -436,7 +504,7 @@ function setupVisibilitySettings() {
     download.click();
     download.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    message.textContent = 'Vervang project-visibility.js in de websitemap door het gedownloade bestand.';
+    message.textContent = tr('Vervang project-visibility.js in de websitemap door het gedownloade bestand.');
   });
 }
 
@@ -468,7 +536,7 @@ function youtubeFrame(item, { preview = false, opening = false } = {}) {
 
 function watchOnYouTube(item) {
   const watch = link('Watch on YouTube', item.youtube, 'video-file');
-  watch.setAttribute('aria-label', 'Watch ' + item.label + ' on YouTube');
+  watch.setAttribute('aria-label', format('Watch {video} on YouTube', { video: item.label }));
   watch.target = '_blank';
   watch.rel = 'noopener';
   return watch;
@@ -604,7 +672,7 @@ function motionStage(item, poster, { opening = true } = {}) {
     blocked = true;
     button.hidden = false;
     toggle.hidden = true;
-    status.textContent = 'Embed unavailable. You can try the link below.';
+    status.textContent = tr('Embed unavailable. You can try the link below.');
   }
 
   async function start(manual = false) {
@@ -676,7 +744,7 @@ function motionToggle() {
 
 function updateMotionToggle(button, playing) {
   button.dataset.playing = String(playing);
-  button.textContent = playing ? 'Pause preview' : 'Play preview';
+  button.textContent = tr(playing ? 'Pause preview' : 'Play preview');
 }
 
 function localMotionStage(item, poster, { opening = true } = {}) {
@@ -717,7 +785,7 @@ function localMotionStage(item, poster, { opening = true } = {}) {
     visibility.destroy();
     if (poster) screen.replaceChildren(image(poster, { eager: true }));
     else video.remove();
-    caption.textContent = 'Local video unavailable';
+    caption.textContent = tr('Local video unavailable');
   });
   return { node, destroy() {
     visibility.destroy();
@@ -768,7 +836,7 @@ function renderPitchRoute(route, index, videos) {
   const section = element('section', 'case-section pitch-route');
   if (route.note) section.classList.add('pitch-route-developed');
   const heading = element('div', 'pitch-route-heading');
-  heading.append(element('p', 'pitch-route-number', 'Route ' + (index + 1)), element('h2', '', route.title));
+  heading.append(element('p', 'pitch-route-number', format('Route {number}', { number: index + 1 })), element('h2', '', route.title));
   if (route.note) heading.append(element('p', 'pitch-route-note', route.note));
   section.append(heading, element('p', 'pitch-route-summary', route.summary));
 
@@ -831,7 +899,9 @@ function buildCase(project, state) {
   } else if (mainImage) {
     const visual = element('figure', 'case-keyvisual case-lead-image opening-media');
     if (comingSoon) visual.classList.add('is-coming-soon');
-    visual.append(image(mainImage, { alt: comingSoon ? '' : mainImage.label, eager: true }));
+    const lead = image(mainImage, { alt: comingSoon ? '' : mainImage.label, eager: true });
+    if (mainImage.thumbnailPosition) lead.style.objectPosition = mainImage.thumbnailPosition;
+    visual.append(lead);
     content.append(visual);
   }
   content.append(hero);
@@ -846,7 +916,7 @@ function buildCase(project, state) {
   const projectSections = [['About', overview]];
   if (project.disciplines.length) {
     const list = element('ul', 'case-roles');
-    list.setAttribute('aria-label', 'Disciplines');
+    list.setAttribute('aria-label', tr('Disciplines'));
     disciplineNames(project).forEach(name => list.append(element('li', '', name)));
     overview.append(list);
   }
@@ -886,7 +956,7 @@ function buildCase(project, state) {
     const section = renderPitchRoute(route, index, videosById);
     route.videoIds.forEach(id => routedVideoIds.add(id));
     content.append(section);
-    projectSections.push(['Route ' + (index + 1), section]);
+    projectSections.push([format('Route {number}', { number: index + 1 }), section]);
   });
   if (project.routeOutcome) {
     const outcome = element('section', 'case-section pitch-outcome');
@@ -895,7 +965,7 @@ function buildCase(project, state) {
     projectSections.push(['From pitch to motion', outcome]);
   }
 
-  const gallery = project.gallery.filter(item => project.videos.length || item.path !== mainImage?.path);
+  const gallery = project.gallery.filter(item => project.videos.length || mainImage?.thumbnailPosition || item.path !== mainImage?.path);
   const otherVideos = [...videosById].filter(([id]) => !routedVideoIds.has(id));
   const localVideos = localPortfolio ? project.localVideos || [] : [];
   if (otherVideos.length || localVideos.length) {
@@ -918,7 +988,7 @@ function buildCase(project, state) {
   }
 
   const sectionNav = element('nav', 'case-section-nav');
-  sectionNav.setAttribute('aria-label', 'On this project page');
+  sectionNav.setAttribute('aria-label', tr('On this project page'));
   for (const [label, section] of projectSections) {
     const jump = element('button', 'discipline-chip', label);
     jump.type = 'button';
@@ -936,11 +1006,11 @@ function buildCase(project, state) {
   const next = [...projects.slice(currentIndex + 1), ...projects.slice(0, currentIndex)]
     .find(item => item.collection === project.collection && visibility(item) !== 'hidden');
   const footer = element('nav', 'case-end');
-  footer.setAttribute('aria-label', 'Project navigation');
+  footer.setAttribute('aria-label', tr('Project navigation'));
   const backBottom = back.cloneNode(true);
   backBottom.className = '';
   footer.append(backBottom);
-  if (next) footer.append(link('Next project · ' + next.title, projectHash(next)));
+  if (next) footer.append(link(format('Next project · {project}', { project: next.title }), projectHash(next)));
   content.append(footer);
   return content;
 }

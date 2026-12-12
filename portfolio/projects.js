@@ -2683,12 +2683,19 @@ window.portfolioProjects = [
     ],
     "summary": "At StudioM, I helped develop a visual direction that made Porsche more accessible to a broader audience while keeping the brand’s premium character. I also explored AI-assisted asset development.",
     "cover": {
-      "path": "portfolio-media/covers/porsche.webp",
-      "label": "Purple sculptural shape from the Porsche visual direction",
-      "width": 960,
-      "height": 405
+      "path": "ProjectsVisuals/media-____Porsche/Porsche_Elegance_in_Motion_CV_Visual.png",
+      "label": "Porsche campaign artwork and mobile editorial mock-up",
+      "width": 581,
+      "height": 800,
+      "thumbnailPosition": "center bottom"
     },
     "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____Porsche/Porsche_Elegance_in_Motion_CV_Visual.png",
+        "label": "Porsche campaign artwork and mobile editorial mock-up",
+        "width": 581,
+        "height": 800
+      },
       {
         "path": "ProjectsVisuals/media-____Porsche/Scherm­afbeelding 2026-11-23 om 20.58.png",
         "label": "Porsche NL — Elegance in Motion — project visual",
