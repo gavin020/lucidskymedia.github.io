@@ -21,7 +21,7 @@ p { color:var(--muted); }
 .topbar { height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:30; }
 .mark { font-family:'Space Grotesk';font-weight:700;letter-spacing:-.05em;font-size:21px; }
 .mark span { color:var(--pink); }
-.nav { display:flex;gap:36px;align-items:center; }
+.nav { display:flex;gap:clamp(1rem, 2vw, 2rem);align-items:center; }
 .nav a { font-size:.9rem;font-weight:600;transition:color .2s; }
 .nav a:hover { color:var(--violet); }
 .nav .contact-pill { border:1px solid #686170;padding:10px 17px;border-radius:40px; }
@@ -92,6 +92,16 @@ p { color:var(--muted); }
 .hero-art .photo-c { right: 0; bottom: 4%; width: 56%; height: auto; aspect-ratio: 1.62; }
 .work-section { scroll-margin-top: 20px; }
 .work-section .sec-head { align-items: end; }
+.work-intro p { margin-bottom:.45rem; }
+.cv-section { border-top:1px solid var(--line); }
+.cv-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+.cv-card { display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;min-width:0;padding:clamp(1rem,2.4vw,2rem);border:1px solid var(--line);border-radius:.85rem;background:var(--panel); }
+.cv-card-general { grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:1.75rem;background:linear-gradient(115deg,var(--hour-tint,#392344),var(--panel) 72%); }
+.cv-card h3 { margin:0;font-size:clamp(1.3rem,2.3vw,2rem); }
+.cv-card p { margin:0;max-width:54ch; }
+.cv-card-general p { margin:.55rem 0 .65rem; }
+.cv-card .btn { flex:none;margin-top:auto; }
+.cv-card-general .btn { margin-top:0; }
 .work-controls { border-block: 1px solid var(--line); padding: 1.3rem 0 1rem; margin-bottom: 2.5rem; }
 .discipline-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.25rem; }
 .discipline-chip { background: transparent; color: var(--ink); border: 1px solid #62596c; border-radius: 999px; padding: .48rem .91rem; font-size: .9rem; }
@@ -187,6 +197,8 @@ p { color:var(--muted); }
 @media (max-width: 720px) {
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
   .about-record { grid-template-columns: 1fr; }
+  .cv-grid { grid-template-columns:1fr; }
+  .cv-card-general { flex-direction:column;align-items:flex-start;gap:1rem; }
   .section { padding: 4.5rem 0; }
   .sec-head { display: block; }
   .orb { width: 100%; height: auto; aspect-ratio: 1; top: 0; right: 0; }

@@ -2703,7 +2703,10 @@ window.portfolioProjects = [
         "heading": "Visual direction",
         "text": "At StudioM I worked on imagery intended to make Porsche more accessible to a broader audience while preserving the brand’s premium character. AI-assisted asset development formed part of the visual exploration."
       }
-    ]
+    ],
+    "skills": {
+      "ai": "I explored AI-assisted asset development as part of the campaign’s visual direction at StudioM."
+    }
   },
   {
     "id": "unicef",
