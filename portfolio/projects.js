@@ -388,13 +388,13 @@ window.portfolioProjects = [
   },
   {
     "id": "runlike",
-    "title": "Run Like a Refugee",
+    "title": "Run Like a Refugee — Creative Press Challenge",
     "collection": "commercial",
     "disciplines": [
       "CD",
       "AD"
     ],
-    "summary": "I directed the visual and interactive development of an installation for de Volkskrant and UAF. Based on Himan Mahmoudi’s journey, it combined VR and a treadmill so visitors could physically move through the story.",
+    "summary": "For the Creative Press Challenge, I directed the visual and interactive development and designed the levels for a VR installation for de Volkskrant and UAF. Visitors walked on a treadmill linked to the virtual environment through Arduino as they followed Himan Mahmoudi’s journey.",
     "cover": {
       "path": "ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_Refugee_Thumbnail_001.png",
       "label": "Run Like a Refugee — Creative Press Challenge installation",
@@ -480,18 +480,25 @@ window.portfolioProjects = [
     ],
     "skills": {
       "virtual-reality": "I directed the visual and interactive development of an installation that paired a VR headset with a treadmill.",
-      "interactive-design": "The physical stand and the virtual environments were designed together so the experience continued beyond the headset."
-    }
+      "interactive-design": "The physical stand and the virtual environments were designed together so the experience continued beyond the headset.",
+      "level-design": "I designed the levels and how the virtual environments unfolded as visitors moved.",
+      "hardware-prototyping": "I worked with the treadmill and Arduino integration that connected the physical installation to the VR experience."
+    },
+    "cardSkills": [
+      "level-design",
+      "virtual-reality",
+      "hardware-prototyping"
+    ]
   },
   {
     "id": "lor-doubleshot",
     "title": "L’OR Espresso — One Cup Double Shot",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "CD",
       "AD",
-      "MG",
-      "CC"
+      "MG"
     ],
     "summary": "I led the social campaign’s visual direction, developed scripts and storyboards, and directed the film. Macro imagery, polished surfaces and gold highlights carried through to motion and social formats.",
     "cover": {
@@ -629,14 +636,14 @@ window.portfolioProjects = [
   },
   {
     "id": "babies-club",
-    "title": "The Babies Club",
+    "title": "The Babies Club — From Degen to Legend",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "CD",
       "AD",
       "AN",
-      "MG",
-      "CC"
+      "MG"
     ],
     "summary": "An animated character universe built for social storytelling. I developed the creative direction, environments and recurring visual language across scenes, loops and social formats.",
     "cover": {
@@ -1449,7 +1456,7 @@ window.portfolioProjects = [
   },
   {
     "id": "alpenliebe",
-    "title": "Alpenliebe — Sparky & Alpi",
+    "title": "Alpenliebe — Sparky the Sportcoach: Fruit Lollipop (Asia)",
     "collection": "commercial",
     "disciplines": [
       "CD",
@@ -1568,7 +1575,15 @@ window.portfolioProjects = [
         "width": 2516,
         "height": 1414
       }
-    ]
+    ],
+    "cardSkills": [
+      "storyboarding",
+      "scriptwriting"
+    ],
+    "skills": {
+      "storyboarding": "I storyboarded the character action and timing around Sparky’s role as a sports coach.",
+      "scriptwriting": "I helped develop scripts for the character-led Fruit Lollipop campaign for Asia."
+    }
   },
   {
     "id": "quickfilter",
@@ -2140,7 +2155,7 @@ window.portfolioProjects = [
   },
   {
     "id": "marathon",
-    "title": "TCS Amsterdam Marathon — All In For All",
+    "title": "TCS Amsterdam Marathon 2026 — All In For All",
     "collection": "commercial",
     "disciplines": [
       "MG",
@@ -2363,14 +2378,15 @@ window.portfolioProjects = [
   },
   {
     "id": "dotcontrol",
-    "title": "Dotcontrol — We Are What We Create",
+    "title": "Dotcontrol — Companyfilm",
     "collection": "commercial",
     "disciplines": [
       "CD",
       "CC",
-      "ED"
+      "ED",
+      "AN"
     ],
-    "summary": "I worked as Senior Creative and Content Director on the brand film, its shorter edits and the wider social content around it. The film used the team’s own work and energy to express the agency’s identity.",
+    "summary": "I helped make a company film about the people, culture and work at Dotcontrol and RockBoost. My work covered scriptwriting, directing, casting, editing and 3D title animation.",
     "cover": {
       "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_Thumbnail_005.png",
       "label": "Dotcontrol — We Are What We Create — thumbnail 3",
@@ -2976,10 +2992,10 @@ window.portfolioProjects = [
     "title": "LocalWave 020",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "AD",
       "FI",
-      "ED",
-      "CC"
+      "ED"
     ],
     "summary": "I worked on the podcast’s visual identity, filmed and edited content, and created thumbnails and short formats for its social channels.",
     "cover": {
@@ -3036,11 +3052,11 @@ window.portfolioProjects = [
     "title": "Red Bull × Flakes Power — Streamer’s Power Toolkit",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "CD",
       "AD",
       "MG",
-      "AN",
-      "CC"
+      "AN"
     ],
     "summary": "I used Flakes Power’s on-screen energy as the basis for a modular streamer identity. Illustration, animated effects and social formats formed a toolkit that could adapt across the live stream.",
     "cover": {
@@ -3322,8 +3338,11 @@ window.portfolioProjects = [
     "id": "heineken-case",
     "title": "Heineken × James Bond — Crack the Case",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "A digital experience built around Skyfall, with a mission that translated the campaign’s cinematic world into an interactive format.",
+    "disciplines": [
+      "AN",
+      "MG"
+    ],
+    "summary": "For Heineken’s Skyfall campaign, I worked on animation and motion graphics for Crack the Case, an interactive mission set in the film’s world.",
     "cover": {
       "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/Heineken_Crack_the_Case_Thumbnail_001.jpg",
       "label": "Heineken × James Bond — Crack the Case — thumbnail 1",
@@ -3657,10 +3676,11 @@ window.portfolioProjects = [
     "title": "Gold Media Lab — Betja",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "CD",
       "AD"
     ],
-    "summary": "I developed and presented Henry’s Signed Predictions, a pitch that brought sports storytelling and collectible experiences together around Thierry Henry.",
+    "summary": "I developed and presented Henry’s Signed Predictions for Gold Media Lab and Betja. The pitch turned Thierry Henry’s football predictions into a content concept built around crypto collectibles.",
     "cover": {
       "path": "ProjectsVisuals/media-____Betja_Gold_Media_Lab_ThierryHenry/GoldMediaLAB_Visual_ThierryHenry_gold_signature_THUMBNAIL_001.jpg",
       "label": "Gold Media Lab — Betja — thumbnail 1",
@@ -4000,10 +4020,11 @@ window.portfolioProjects = [
     "title": "Albert Heijn — EK van Appie",
     "collection": "commercial",
     "disciplines": [
+      "CC",
       "MG",
       "AN"
     ],
-    "summary": "I designed and animated a key visual for Albert Heijn’s campaign celebrating the European football championship.",
+    "summary": "I designed and animated the campaign key visual and created content for Albert Heijn’s European football championship campaign.",
     "cover": {
       "path": "ProjectsVisuals/media-____AlbertHeijn_EK/EK_Appie_Visual_Thumbnail_.png",
       "label": "Albert Heijn — EK van Appie — thumbnail 1",
@@ -4208,8 +4229,11 @@ window.portfolioProjects = [
     "id": "postnl",
     "title": "PostNL",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "A moving image from the PostNL project archive.",
+    "disciplines": [
+      "AN",
+      "MG"
+    ],
+    "summary": "I worked mainly on animation and motion graphics for PostNL. The case brings together two examples of that work.",
     "cover": {
       "path": "ProjectsVisuals/media-____PostNL/Postnl_video_animated.gif",
       "label": "PostNL — project visual",
@@ -4241,10 +4265,11 @@ window.portfolioProjects = [
     "title": "Amazon Prime — The Christmas Wrapper",
     "collection": "commercial",
     "disciplines": [
+      "CD",
       "ED",
       "CC"
     ],
-    "summary": "I developed scripts and edits that adapted the Christmas Wrapper campaign idea into short-form social videos.",
+    "summary": "I helped lead the creative direction and developed scripts and edits that adapted the Christmas Wrapper campaign into short-form social videos.",
     "cover": {
       "path": "ProjectsVisuals/media-____KerstWrapper/KerstWrapper_Thumbnail_001.png",
       "label": "Amazon Prime — The Christmas Wrapper — thumbnail 1",
@@ -4372,7 +4397,15 @@ window.portfolioProjects = [
         "heading": "Festival installation",
         "text": "Stackable crate shapes informed the installation concept. The visual development explored how the same structure would read across different times of day at a festival."
       }
-    ]
+    ],
+    "cardSkills": [
+      "visual-design",
+      "concept-art"
+    ],
+    "skills": {
+      "visual-design": "I developed a visual direction for a festival installation built around stackable crates.",
+      "concept-art": "I illustrated the space in daylight and after dark to explore its atmosphere."
+    }
   },
   {
     "id": "desperados",
@@ -4463,6 +4496,14 @@ window.portfolioProjects = [
       "label": "Desperados — Christmas Unleashed — project visual",
       "width": 1057,
       "height": 700
+    },
+    "cardSkills": [
+      "sketching",
+      "illustration"
+    ],
+    "skills": {
+      "sketching": "I explored the seasonal world through sketches and made original illustrations for the digital experience.",
+      "illustration": "I explored the seasonal world through sketches and made original illustrations for the digital experience."
     }
   },
   {
@@ -4512,7 +4553,17 @@ window.portfolioProjects = [
         "heading": "A shared graphic language",
         "text": "The two marks were conceived as related identities for Feller Media. The case shows the progression from early logo studies to use on the web."
       }
-    ]
+    ],
+    "cardSkills": [
+      "visual-design",
+      "logo-design",
+      "rebranding"
+    ],
+    "skills": {
+      "visual-design": "I developed two related visual identities and explored their use on the web.",
+      "logo-design": "I developed logo directions from initial studies to finished marks.",
+      "rebranding": "I gave Level V and We Are Live a related identity while keeping each brand recognisable."
+    }
   },
   {
     "id": "yeaz",
@@ -4823,11 +4874,19 @@ window.portfolioProjects = [
       }
     ],
     "videos": [],
-    "sourceFolder": "____Atelier_Warisan"
+    "sourceFolder": "____Atelier_Warisan",
+    "cardSkills": [
+      "sketching",
+      "illustration"
+    ],
+    "skills": {
+      "sketching": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship.",
+      "illustration": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship."
+    }
   },
   {
     "id": "bushido",
-    "title": "Bushido — Maharishi Storyboard",
+    "title": "Bushido — Maharishi Pitch",
     "collection": "commercial",
     "disciplines": [
       "AD"
@@ -4899,7 +4958,13 @@ window.portfolioProjects = [
         "width": 1659,
         "height": 948
       }
-    ]
+    ],
+    "cardSkills": [
+      "storyboarding"
+    ],
+    "skills": {
+      "storyboarding": "I drew the sequence and staging for a short built around a samurai and a ninja."
+    }
   },
   {
     "id": "superfunk",
@@ -5632,10 +5697,12 @@ window.portfolioProjects = [
   },
   {
     "id": "sealy-sleepys",
-    "title": "Sleepy’s × Sealy — Jump",
+    "title": "Sleepy’s × Sealy — Jump (USA)",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "The Sealy Jump television spot and its making-of.",
+    "disciplines": [
+      "ED"
+    ],
+    "summary": "I performed in Jump, a US Super Bowl commercial for Sleepy’s and Sealy. I also worked on VFX editing and colour grading. The case includes the TV spot and its making-of.",
     "cover": {
       "path": "portfolio-media/covers/sealy-sleepys-video-still.jpg",
       "label": "Sleepy’s × Sealy — Jump — video still",
@@ -5652,7 +5719,17 @@ window.portfolioProjects = [
         "youtube": "https://youtu.be/T-eitX57GYA",
         "label": "Making of Sealy Jump"
       }
-    ]
+    ],
+    "cardSkills": [
+      "acting",
+      "visual-effects",
+      "colour-grading"
+    ],
+    "skills": {
+      "acting": "I performed on camera in the commercial.",
+      "visual-effects": "I worked on the visual-effects edit.",
+      "colour-grading": "I contributed to the colour grade."
+    }
   },
   {
     "id": "campina",
@@ -5676,10 +5753,14 @@ window.portfolioProjects = [
   },
   {
     "id": "loud",
-    "title": "LOUD! — Frame-by-Frame Animation",
+    "title": "LOUD! — Scapino Ballet Rotterdam",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "Frame-by-frame animation for LOUD!",
+    "disciplines": [
+      "AD",
+      "AN",
+      "MG"
+    ],
+    "summary": "I art-directed the stage visuals for LOUD! and created most of the imagery that was projected during the performance. Scapino Ballet Rotterdam credits me as Visual Effect Supervisor.",
     "cover": {
       "path": "portfolio-media/covers/loud-video-still.jpg",
       "label": "LOUD! — Frame-by-Frame Animation — video still",
@@ -5692,14 +5773,20 @@ window.portfolioProjects = [
         "youtube": "https://youtu.be/ysnFTvORDMo",
         "label": "Frame-by-frame animation"
       }
+    ],
+    "projectLinks": [
+      {
+        "url": "https://www.scapinoballet.nl/en/shows/loud",
+        "label": "Scapino Ballet Rotterdam · LOUD!"
+      }
     ]
   },
   {
     "id": "rumor-has-it",
-    "title": "Rumor Has It — AR & Loop Sketches",
+    "title": "Samsung Galaxy — Rumor Has It",
     "collection": "commercial",
     "disciplines": [],
-    "summary": "Loop sketches and the augmented reality piece for Rumor Has It.",
+    "summary": "A Samsung Galaxy concept built around fans’ predictions about the next phone. The idea paired a website where a Galaxy model changed in response to rumours with an Instagram AR filter that brought those ideas into the room. This case shows the AR exploration and loop sketches.",
     "cover": {
       "path": "portfolio-media/covers/rumor-has-it-video-still.jpg",
       "label": "Rumor Has It — AR & Loop Sketches — video still",
@@ -5716,6 +5803,12 @@ window.portfolioProjects = [
         "youtube": "https://youtu.be/3_ztCeYCubU",
         "label": "Loop sketches"
       }
+    ],
+    "skills": {
+      "augmented-reality": "The concept explored how an Instagram filter could bring Galaxy rumours into a fan’s own surroundings."
+    },
+    "cardSkills": [
+      "augmented-reality"
     ]
   },
   {
@@ -5807,8 +5900,11 @@ window.portfolioProjects = [
     "id": "tbwa-skull",
     "title": "TBWA — 3D Skull",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "Three versions of the 3D skull animation.",
+    "disciplines": [
+      "MG",
+      "AN"
+    ],
+    "summary": "I modelled the skull in 3D and animated it for TBWA. The case brings together three versions of the motion graphic.",
     "cover": {
       "path": "portfolio-media/covers/tbwa-skull-video-still.jpg",
       "label": "TBWA — 3D Skull — video still",
@@ -5829,7 +5925,13 @@ window.portfolioProjects = [
         "youtube": "https://youtu.be/n5zPoPzgyiE",
         "label": "3D Skull — 03"
       }
-    ]
+    ],
+    "cardSkills": [
+      "3d-modelling"
+    ],
+    "skills": {
+      "3d-modelling": "I built the skull as a 3D model for the animation."
+    }
   },
   {
     "id": "appie-kerst",
@@ -6010,8 +6112,11 @@ window.portfolioProjects = [
     "id": "vattenfall",
     "title": "Vattenfall — Animation",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "Animation for Vattenfall.",
+    "disciplines": [
+      "AN",
+      "MG"
+    ],
+    "summary": "I handled all animation for this Vattenfall film.",
     "cover": {
       "path": "portfolio-media/covers/vattenfall-video-still.jpg",
       "label": "Vattenfall — Animation — video still",
@@ -6030,8 +6135,11 @@ window.portfolioProjects = [
     "id": "heineken-bakery",
     "title": "Heineken — Bakery",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "The short Bakery film for Heineken.",
+    "disciplines": [
+      "AN",
+      "MG"
+    ],
+    "summary": "I animated the supplied designs and adapted elements where the animation needed clearer movement or timing.",
     "cover": {
       "path": "portfolio-media/covers/heineken-bakery-video-still.jpg",
       "label": "Heineken — Bakery — video still",
@@ -6051,8 +6159,11 @@ window.portfolioProjects = [
     "id": "gillette",
     "title": "Gillette — Red Background",
     "collection": "commercial",
-    "disciplines": [],
-    "summary": "Two versions of the red-background film for Gillette.",
+    "disciplines": [
+      "AN",
+      "MG"
+    ],
+    "summary": "I handled all animation for both versions of this Gillette film.",
     "cover": {
       "path": "portfolio-media/covers/gillette-video-still.jpg",
       "label": "Gillette — Red Background — video still",

@@ -21,6 +21,11 @@ function applyLanguage() {
   document.title = tr(document.title);
   const description = document.querySelector('meta[name="description"]');
   description.content = tr(description.content);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (language !== 'en') canonical.href += '?lang=' + language;
+  document.querySelector('meta[property="og:url"]').content = canonical.href;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[property="og:description"]').content = description.content;
   const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
     const value = node.textContent.trim();
@@ -84,6 +89,19 @@ const projectSkills = {
   illustration: 'Illustration',
   storyboarding: 'Storyboarding',
   'sound-design': 'Sound Design',
+  'level-design': 'Level Design',
+  'hardware-prototyping': 'Treadmill & Arduino',
+  scriptwriting: 'Scriptwriting',
+  'visual-design': 'Visual Design',
+  'logo-design': 'Logo Design',
+  rebranding: 'Rebranding',
+  sketching: 'Sketching',
+  acting: 'Acting',
+  'visual-effects': 'Visual Effects',
+  'colour-grading': 'Colour Grading',
+  'augmented-reality': 'Augmented Reality',
+  '3d-modelling': '3D Modelling',
+  'concept-art': 'Concept Art',
 };
 
 const roles = {
@@ -97,7 +115,7 @@ const roles = {
 
 const creativeTech = new Set([
   'smint-wordsmint', 'runlike', 'perihelion', 'porsche', 'sparta', 'kia', 'korra',
-  'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker',
+  'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
 ]);
 
 const projects = language === 'en' ? window.portfolioProjects : window.portfolioProjects.map(project => localizedProject(project));
@@ -230,6 +248,7 @@ function createCard(project) {
   const caption = node.querySelector('.card-copy p');
   const labels = disciplineNames(project).slice(0, 3);
   if (project.skills?.ai) labels.push(tr(projectSkills.ai));
+  for (const key of project.cardSkills || []) labels.push(tr(projectSkills[key]));
   caption.textContent = labels.join(' · ');
   caption.hidden = comingSoon || !caption.textContent;
   return node;
@@ -385,6 +404,39 @@ function setupWork() {
   });
 }
 
+function setupRoleRotation() {
+  const title = document.querySelector('#rotating-role');
+  const labels = ['Creative Director', 'Art Director', 'Creative Lead', 'Content Creator', 'Motion Graphic Designer', 'Animator'].map(tr);
+  if (language === 'es') {
+    const qualifier = title.previousElementSibling;
+    title.after(' ', qualifier);
+  }
+  let index = 0;
+  let rotation;
+  let transition;
+  function schedule() {
+    clearInterval(rotation);
+    transition?.cancel();
+    if (reducedMotion.matches || document.hidden) return;
+    rotation = setInterval(async () => {
+      if (activeCase) return;
+      transition = title.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-.24em)' }], { duration: 200, fill: 'forwards', easing: 'ease-in' });
+      try {
+        await transition.finished;
+      } catch {
+        return;
+      }
+      index = (index + 1) % labels.length;
+      title.textContent = labels[index];
+      transition.cancel();
+      transition = title.animate([{ opacity: 0, transform: 'translateY(.24em)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, easing: 'ease-out' });
+    }, 4200);
+  }
+  reducedMotion.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+}
+
 function renderHero() {
   const art = document.querySelector('#hero-art');
   art.querySelectorAll('.photo').forEach(photo => photo.remove());
@@ -418,7 +470,7 @@ function renderShowreel() {
   mount.closest('.hero').classList.toggle('has-showreel', display);
   mount.hidden = !display;
   if (display && !homePreview) {
-    homePreview = motionStage(project.videos[0], project.cover);
+    homePreview = motionStage(project.videos[0], project.cover, { showreel: true });
     mount.replaceChildren(homePreview.node);
   } else if (!display && homePreview) {
     homePreview.destroy();
@@ -515,7 +567,7 @@ function mediaSection(title) {
   return [section, grid];
 }
 
-function youtubeFrame(item, { preview = false, opening = false } = {}) {
+function youtubeFrame(item, { preview = false, opening = false, showreel = false } = {}) {
   const id = new URL(item.youtube).pathname.slice(1);
   const url = new URL('https://www.youtube.com/embed/' + id);
   url.search = new URLSearchParams({ playsinline: '1', rel: '0' });
@@ -524,6 +576,12 @@ function youtubeFrame(item, { preview = false, opening = false } = {}) {
       .forEach(([key, value]) => url.searchParams.set(key, value));
   }
   if (opening && preview) url.searchParams.set('controls', '0');
+  if (showreel) {
+    url.searchParams.set('controls', '0');
+    url.searchParams.set('disablekb', '1');
+    url.searchParams.set('fs', '0');
+    url.searchParams.set('cc_load_policy', '0');
+  }
   if (opening && item.startSeconds) url.searchParams.set('start', item.startSeconds);
   const frame = element('iframe', 'youtube-player');
   frame.title = item.label;
@@ -531,6 +589,11 @@ function youtubeFrame(item, { preview = false, opening = false } = {}) {
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  if (showreel) {
+    frame.tabIndex = -1;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.allowFullscreen = false;
+  }
   return frame;
 }
 
@@ -624,7 +687,7 @@ function observeScrollVideo(screen, handlers) {
 
 document.addEventListener('visibilitychange', updateScrollPlayback);
 
-function motionStage(item, poster, { opening = true } = {}) {
+function motionStage(item, poster, { opening = true, showreel = false } = {}) {
   const kind = opening ? 'opening-media' : 'video-figure';
   const node = element('figure', 'motion-stage ' + kind + (item.portrait && !opening ? ' portrait-film' : ''));
   const screen = element('div', 'motion-screen');
@@ -633,7 +696,11 @@ function motionStage(item, poster, { opening = true } = {}) {
   const status = element('span', 'motion-status');
   const toggle = motionToggle();
   status.setAttribute('role', 'status');
-  caption.append(element('span', '', item.label), watchOnYouTube(item), status);
+  if (showreel) {
+    node.classList.add('showreel-stage');
+    node.setAttribute('aria-label', tr('Showreel preview'));
+    caption.append(status);
+  } else caption.append(element('span', '', item.label), watchOnYouTube(item), status);
   if (opening) caption.insertBefore(toggle, status);
   node.append(screen, caption);
   let frame;
@@ -651,7 +718,7 @@ function motionStage(item, poster, { opening = true } = {}) {
   }
 
   button.type = 'button';
-  screen.append(button);
+  if (!showreel) screen.append(button);
   const visibility = observeScrollVideo(screen, {
     play: start,
     pause: () => player?.pauseVideo?.(),
@@ -672,7 +739,7 @@ function motionStage(item, poster, { opening = true } = {}) {
     blocked = true;
     button.hidden = false;
     toggle.hidden = true;
-    status.textContent = tr('Embed unavailable. You can try the link below.');
+    status.textContent = showreel ? '' : tr('Embed unavailable. You can try the link below.');
   }
 
   async function start(manual = false) {
@@ -686,7 +753,7 @@ function motionStage(item, poster, { opening = true } = {}) {
     try {
       const api = await loadYouTubeApi();
       if (destroyed || !visibility.isSelected()) return;
-      frame = youtubeFrame(item, { preview: true, opening });
+      frame = youtubeFrame(item, { preview: true, opening, showreel });
       screen.append(frame);
       button.hidden = true;
       status.textContent = '';
@@ -696,11 +763,12 @@ function motionStage(item, poster, { opening = true } = {}) {
             if (destroyed) return;
             ready = true;
             target.mute();
-            if (opening) {
+            if (opening && !showreel) {
               const slow = target.getAvailablePlaybackRates().filter(rate => rate < 1).at(-1);
               if (slow) target.setPlaybackRate(slow);
               toggle.hidden = false;
             }
+            if (showreel) toggle.hidden = false;
             if (visibility.isSelected()) target.playVideo();
           },
           onStateChange({ data }) {
@@ -717,7 +785,7 @@ function motionStage(item, poster, { opening = true } = {}) {
         },
       });
     } catch {
-      if (!destroyed && visibility.isSelected()) {
+      if (!showreel && !destroyed && visibility.isSelected()) {
         frame = youtubeFrame(item, { opening });
         screen.append(frame);
         button.hidden = true;
@@ -891,7 +959,7 @@ function buildCase(project, state) {
   const openingVideo = !comingSoon && project.videos.find(item => !item.externalOnly);
   const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo;
   if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
-    casePreview = motionStage(openingVideo, project.cover || mainImage);
+    casePreview = motionStage(openingVideo, project.cover || mainImage, { showreel: project.id === 'showreel' });
     content.append(casePreview.node);
   } else if (hasLocalVideo) {
     casePreview = localMotionStage(project.localOpeningVideo, mainImage);
@@ -966,7 +1034,7 @@ function buildCase(project, state) {
   }
 
   const gallery = project.gallery.filter(item => project.videos.length || mainImage?.thumbnailPosition || item.path !== mainImage?.path);
-  const otherVideos = [...videosById].filter(([id]) => !routedVideoIds.has(id));
+  const otherVideos = [...videosById].filter(([id, item]) => !routedVideoIds.has(id) && !(project.id === 'showreel' && item === openingVideo));
   const localVideos = localPortfolio ? project.localVideos || [] : [];
   if (otherVideos.length || localVideos.length) {
     const [section, grid] = mediaSection('Film & motion');
@@ -1062,6 +1130,7 @@ function renderRoute({ initial = false } = {}) {
 
 setupColorClock();
 setupWork();
+setupRoleRotation();
 document.querySelector('#local-playback-note').hidden = location.protocol !== 'file:';
 setupVisibilitySettings();
 renderHero();
