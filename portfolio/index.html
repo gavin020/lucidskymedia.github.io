@@ -27,13 +27,13 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=20261213gk">
-  <script defer src="projects.js?v=20261213gk"></script>
-  <script defer src="portfolio-translations.js?v=20261213gk"></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261213b">
+  <script defer src="projects.js?v=20261213b"></script>
+  <script defer src="portfolio-translations.js?v=20261213b"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
-  <script defer src="youtube-gif-maker/delivery-config.js?v=20261213gk"></script>
-  <script defer src="project-delivery.js?v=20261213gk"></script>
-  <script defer src="portfolio.js?v=20261213gk"></script>
+  <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
+  <script defer src="project-delivery.js?v=20261213a"></script>
+  <script defer src="portfolio.js?v=20261213b"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -41,11 +41,9 @@
     <a class="mark" aria-label="Gavin Kempenaar homepage" href="#top">GAVIN<span>.</span>KEMPENAAR</a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#work">Work</a>
-      <a href="?skill=ai#work">AI projects</a>
-      <a href="#personal-universe">Personal</a>
-      <a href="#about">About</a>
-      <a href="#cv">CVs</a>
-      <a class="contact-pill" href="#contact">Contact</a>
+      <a href="#personal-universe">Personal Work</a>
+      <a href="?role=experiments-ai#work">Experiments &amp; AI</a>
+      <a href="#about">About &amp; CVs</a>
       <select class="language-switch" id="language-switch" aria-label="Website language">
         <option value="en" lang="en">English</option>
         <option value="nl" lang="nl">Nederlands</option>
@@ -159,7 +157,7 @@
           <h3 id="practice-heading">How an idea takes shape</h3>
           <div class="about-examples">
             <a class="about-example" href="#project/sketches">
-              <img src="ProjectsVisuals/media-______SKETCHES/09ac6ae6-b03f-4fb3-a628-053151bce0ab.jpg" loading="lazy" decoding="async" alt="">
+              <span class="about-sketch-placeholder" aria-hidden="true">✦</span>
               <div><h4>Draw it</h4><p>My sketchbook is where I work through characters, compositions and stories.</p><span>Sketchbook ↗</span></div>
             </a>
             <a class="about-example" href="#project/runlike">
@@ -167,7 +165,7 @@
               <div><h4>Build the experience</h4><p>For a VR installation, I directed how the virtual environments and the physical stand worked together.</p><span>Run Like a Refugee ↗</span></div>
             </a>
             <a class="about-example" href="#project/hyrox-padel">
-              <img src="ProjectsVisuals/media-____Tree11_Gorilla_padel/TREE11_Gorilla_Padel_VideoFrameVisual_001.png" loading="lazy" decoding="async" alt="">
+              <img src="ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" loading="lazy" decoding="async" alt="">
               <div><h4>Use AI in production</h4><p>I used AI-generated visuals to bring a gorilla mascot to life, then edited the film for the launch.</p><span>TREE11 Gorilla Padel ↗</span></div>
             </a>
           </div>
@@ -253,6 +251,7 @@
     <p id="project-settings-empty" hidden>Geen projecten gevonden.</p>
     <footer class="settings-footer">
       <p id="project-settings-message" role="status">Exporteer je instellingen voor de latere GitHub-versie.</p>
+      <button type="button" class="btn outline" id="save-requests-export">Export this browser’s save requests (CSV)</button>
       <button type="button" class="btn primary" id="project-settings-export">Exporteer voor GitHub</button>
     </footer>
   </dialog>

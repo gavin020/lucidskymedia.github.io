@@ -111,6 +111,7 @@ const roles = {
   'film-motion': ['Videographer / Editor / Motion Designer', ['FI', 'ED', 'MG']],
   'design-animation': ['Designer / Illustrator / Animator', ['AD', 'AN']],
   'creative-tech': ['Creative Tech / Interactive', []],
+  'experiments-ai': ['Experiments & AI', []],
 };
 
 const profiles = {
@@ -223,6 +224,7 @@ function link(text, href, className = '') {
 }
 
 function image(asset, { alt = asset.label, eager = false } = {}) {
+  if (reducedMotion.matches && asset.poster) asset = asset.poster;
   const node = element('img');
   node.alt = alt;
   node.loading = eager ? 'eager' : 'lazy';
@@ -265,7 +267,8 @@ function createCard(project) {
   node.dataset.project = project.id;
   const preview = node.querySelector('.card-media');
   const comingSoon = visibility(project) === 'coming-soon';
-  const variants = project.thumbnails?.filter(item => !reducedMotion.matches || !item.path.toLowerCase().endsWith('.gif'));
+  const variants = project.thumbnails?.filter(item =>
+    !reducedMotion.matches || !(item.animated || /\.gif$/i.test(item.path)));
   const offset = [...project.id].reduce((sum, character) => sum + character.charCodeAt(0), 0);
   const cover = variants?.length ? variants[(thumbnailCycle + offset) % variants.length] : project.cover;
   if (cover) {
@@ -368,6 +371,7 @@ function matches(project, query) {
   if (visibility(project) === 'hidden') return false;
   if (selectedDiscipline && !project.disciplines.some(code => disciplines[code][0] === selectedDiscipline)) return false;
   if (role.value === 'creative-tech' && !creativeTech.has(project.id)) return false;
+  if (role.value === 'experiments-ai' && !creativeTech.has(project.id) && !project.skills?.ai) return false;
   if (skill.value && !Object.hasOwn(project.skills || {}, skill.value)) return false;
   const [, selectedRoles] = roles[role.value];
   if (selectedRoles.length && !project.disciplines.some(code => selectedRoles.includes(code))) return false;
@@ -564,6 +568,7 @@ function setupVisibilitySettings() {
   const noResults = document.querySelector('#project-settings-empty');
   const message = document.querySelector('#project-settings-message');
   const exportButton = document.querySelector('#project-settings-export');
+  document.querySelector('#save-requests-export').addEventListener('click', exportSaveRequests);
   const sortedProjects = [...projects].sort((a, b) => collator.compare(a.title, b.title));
 
   function setVisibility(project, state) {
@@ -1017,6 +1022,237 @@ function renderPitchRoute(route, index, videos) {
   return section;
 }
 
+const sketchGroups = [
+  ['monochrome', 'Black & white'],
+  ['partial', 'Touches of colour'],
+  ['colour', 'Full colour'],
+];
+
+function readPortfolioData(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem('gk-' + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writePortfolioData(key, data) {
+  try {
+    localStorage.setItem('gk-' + key, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function sketchFeedback(sketch) {
+  const details = element('details', 'sketch-feedback');
+  details.append(element('summary', '', 'Rating & comments'));
+  details.addEventListener('toggle', () => {
+    if (!details.open || details.children.length > 1) return;
+    const key = 'feedback-' + sketch.sketchId;
+    const feedback = readPortfolioData(key, { rating: '', comments: [] });
+    const form = element('form');
+    const rating = element('select');
+    const ratingLabel = element('label', '', 'Your rating');
+    for (let stars = 0; stars <= 5; stars++) {
+      const option = element('option', '', stars ? format('{count} / 5 stars', { count: stars }) : 'Choose a rating');
+      option.value = stars || '';
+      rating.append(option);
+    }
+    rating.value = feedback.rating;
+    ratingLabel.append(rating);
+    const commentLabel = element('label', '', 'Your comment');
+    const comment = element('textarea');
+    comment.rows = 3;
+    comment.maxLength = 500;
+    commentLabel.append(comment);
+    const submit = element('button', 'btn outline', 'Save feedback on this device');
+    submit.type = 'submit';
+    const status = element('p', 'sketch-feedback-status');
+    status.setAttribute('role', 'status');
+    const comments = element('ol', 'sketch-comments');
+    const empty = element('p', '', 'No comments on this device yet.');
+    const more = element('button', 'discipline-chip', 'Show more comments');
+    more.type = 'button';
+    let visibleComments = 4;
+    function renderComments() {
+      comments.replaceChildren(...feedback.comments.slice(0, visibleComments).map(text => {
+        const row = element('li');
+        row.textContent = text;
+        return row;
+      }));
+      empty.hidden = feedback.comments.length > 0;
+      more.hidden = feedback.comments.length <= visibleComments;
+    }
+    more.addEventListener('click', () => {
+      const firstAdded = visibleComments;
+      visibleComments += 4;
+      renderComments();
+      comments.children[firstAdded]?.setAttribute('tabindex', '-1');
+      comments.children[firstAdded]?.focus();
+    });
+    form.append(ratingLabel, commentLabel, submit, status);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = comment.value.trim();
+      const next = { rating: rating.value, comments: text ? [text, ...feedback.comments] : feedback.comments };
+      if (!writePortfolioData(key, next)) {
+        status.textContent = tr('Your browser could not save this feedback.');
+        return;
+      }
+      Object.assign(feedback, next);
+      status.textContent = tr('Saved on this device.');
+      comment.value = '';
+      renderComments();
+    });
+    details.append(form, empty, comments, more);
+    renderComments();
+  });
+  return details;
+}
+
+function renderSketchbook(project) {
+  const section = element('section', 'case-section sketchbook');
+  section.append(element('h2', '', 'Sketches'));
+  const sketches = project.gallery.filter(item => item.sketchId && item.title?.trim());
+  if (!sketches.length) {
+    section.append(element('p', '', 'Sketches from my notebooks and digital pages will appear here over time.'));
+    return section;
+  }
+  section.append(element('p', '', 'Ratings and comments are saved in this browser.'));
+  for (const [kind, label] of sketchGroups) {
+    const items = sketches.filter(item => item.kind === kind);
+    if (!items.length) continue;
+    const group = element('section', 'sketch-group');
+    const grid = element('div', 'sketch-grid');
+    group.append(element('h3', '', label), grid);
+    for (const item of items) {
+      const figure = element('figure', 'sketch-card');
+      const photo = image(item, { alt: item.title });
+      photo.draggable = false;
+      photo.dataset.sketchTitle = item.title;
+      photo.dataset.sketchId = item.sketchId;
+      const caption = element('figcaption', '', item.title);
+      if (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+        const date = new Date(item.date + 'T12:00:00Z');
+        if (!Number.isNaN(date.valueOf())) {
+          const time = element('time', '', new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' }).format(date));
+          time.dateTime = item.date;
+          caption.append(time);
+        }
+      }
+      const ask = element('button', 'discipline-chip', 'Ask about this sketch');
+      ask.type = 'button';
+      ask.addEventListener('click', () => showImagePermission(photo));
+      caption.append(ask, sketchFeedback(item));
+      figure.append(photo, caption);
+      grid.append(figure);
+    }
+    section.append(group);
+  }
+  return section;
+}
+
+const worldChapters = [
+  [0, 'High above the jungle lies Memeland, the world of the Babies. Follow the landscape down to see where their story begins.'],
+  [50, 'Further down, the jungle takes over. The paths through the trees lead towards a quieter part of their world.'],
+  [100, 'At the very bottom, the Babies are asleep. This is where they’ll wake up and where their adventures begin.'],
+];
+
+function renderBabiesWorld(art) {
+  const section = element('section', 'case-section babies-world');
+  const windowFrame = element('div', 'babies-world-window');
+  const visual = image(art);
+  windowFrame.append(visual);
+  const controls = element('div', 'babies-world-controls');
+  const positionLabel = element('label', '', 'Position in the illustration');
+  const position = element('input');
+  position.type = 'range';
+  position.min = '0';
+  position.max = '100';
+  positionLabel.append(position);
+  const play = element('button', 'btn outline', 'Play narration');
+  play.type = 'button';
+  const captions = element('p', 'babies-world-caption');
+  const transcript = element('details', 'babies-world-transcript');
+  const synth = window.speechSynthesis;
+  const localeCode = { en: 'en-US', nl: 'nl-NL', es: 'es-ES' }[language];
+  let running = false;
+  let sequence = 0;
+  let frame = 0;
+  function pan(value) {
+    position.value = value;
+    windowFrame.style.setProperty('--world-position', value + '%');
+  }
+  function stop() {
+    sequence++;
+    cancelAnimationFrame(frame);
+    if (running) synth.cancel();
+    running = false;
+    play.textContent = tr('Play narration');
+  }
+  function glide(target) {
+    cancelAnimationFrame(frame);
+    if (reducedMotion.matches) {
+      pan(target);
+      return;
+    }
+    const from = Number(position.value);
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min(1, (now - start) / 4200);
+      const ease = progress * progress * (3 - 2 * progress);
+      pan(from + (target - from) * ease);
+      if (progress < 1) frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  }
+  function narrate(index, run) {
+    if (index >= worldChapters.length) {
+      pan(100);
+      running = false;
+      play.textContent = tr('Play narration');
+      return;
+    }
+    const [target, text] = worldChapters[index];
+    captions.textContent = tr(text);
+    const utterance = new SpeechSynthesisUtterance(tr(text));
+    utterance.lang = localeCode;
+    utterance.rate = 0.9;
+    utterance.onstart = () => { if (sequence === run) glide(target); };
+    utterance.onend = () => { if (sequence === run) narrate(index + 1, run); };
+    utterance.onerror = () => {
+      if (sequence !== run) return;
+      stop();
+      captions.textContent = tr('Narration is unavailable. You can explore with the slider and read the story below.');
+    };
+    synth.speak(utterance);
+  }
+  play.hidden = !synth || !window.SpeechSynthesisUtterance;
+  play.addEventListener('click', () => {
+    if (running) {
+      stop();
+      return;
+    }
+    pan(0);
+    running = true;
+    play.textContent = tr('Stop narration');
+    narrate(0, ++sequence);
+  });
+  position.addEventListener('input', () => {
+    stop();
+    pan(Number(position.value));
+    captions.textContent = '';
+  });
+  caseMediaCleanup.push(stop);
+  pan(0);
+  controls.append(play, positionLabel);
+  transcript.append(element('summary', '', 'Read the story'), ...worldChapters.map(([, text]) => element('p', '', text)));
+  section.append(element('h2', '', 'From Memeland to the jungle'), element('p', '', 'Follow the illustration from the world above to the nursery where the Babies’ adventures begin.'), windowFrame, controls, captions, transcript);
+  return section;
+}
+
 function buildCase(project, state) {
   const comingSoon = state === 'coming-soon';
   const category = project.collection === 'personal' ? 'Personal Universe' : 'Commercial Work';
@@ -1093,6 +1329,11 @@ function buildCase(project, state) {
     overview.append(references);
   }
   content.append(overview);
+  if (project.worldVisual) {
+    const world = renderBabiesWorld(project.worldVisual);
+    content.append(world);
+    projectSections.push(['Explore the world', world]);
+  }
   if (project.interactive) {
     const tool = element('section', 'case-section case-interactive');
     const toolHeading = element('h2', '', project.interactive.label);
@@ -1150,7 +1391,11 @@ function buildCase(project, state) {
     projectSections.push(['Videos', section]);
   }
 
-  if (gallery.length) {
+  if (project.id === 'sketches') {
+    const section = renderSketchbook(project);
+    content.append(section);
+    projectSections.push(['Sketches', section]);
+  } else if (gallery.length) {
     const [section, grid] = mediaSection('Project gallery');
     addGallery(grid, gallery);
     content.append(section);
@@ -1275,9 +1520,67 @@ document.addEventListener('keydown', event => {
   }
 });
 
-document.addEventListener('contextmenu', event => {
-  if (!event.target.closest('img') || document.querySelector('dialog[open]')) return;
+function showImagePermission(photo, track = false) {
+  if (document.querySelector('dialog[open]')) return;
   const dialog = document.querySelector('#image-permission');
-  event.preventDefault();
+  const project = byId.get(activeCase)?.title || byId.get(photo.closest('[data-project]')?.dataset.project)?.title || 'Portfolio';
+  const title = photo.dataset.sketchTitle;
+  const asset = title || photo.getAttribute('src')?.split('/').pop() || photo.alt;
+  if (track) {
+    const counts = readPortfolioData('save-requests', {});
+    const key = JSON.stringify([project, photo.dataset.sketchId || asset]);
+    counts[key] = { project, asset, count: (counts[key]?.count || 0) + 1 };
+    writePortfolioData('save-requests', counts);
+  }
+  dialog.querySelector('#image-permission-message').textContent = tr(title
+    ? 'If you’d like to save or reuse this sketch, please email me about it.'
+    : 'If you’d like to save or reuse this image, please ask me first.');
+  dialog.querySelector('a').href = 'mailto:Gavin.kempenaar@gmail.com' + (title ? '?subject=' + encodeURIComponent(title) : '');
   dialog.showModal();
+}
+
+function exportSaveRequests() {
+  const rows = Object.values(readPortfolioData('save-requests', {})).map(({ project, asset, count }) => {
+    let filename = asset;
+    try { filename = decodeURIComponent(asset); } catch { /* Keep filename as stored. */ }
+    return [project, filename, count];
+  });
+  const csv = [['Project', 'Afbeelding', 'Aantal meldingen'], ...rows].map(row => row.map(value => {
+    const field = String(value).replace(/^[\s]*[=+@-]/, match => "'" + match);
+    return '"' + field.replaceAll('"', '""') + '"';
+  }).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  const download = link('', url);
+  download.download = 'bewaarmeldingen.csv';
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.addEventListener('contextmenu', event => {
+  const photo = event.target.closest('img');
+  if (!photo) return;
+  event.preventDefault();
+  showImagePermission(photo, true);
 });
+
+let sketchPress;
+function clearSketchPress(event) {
+  if (!sketchPress || sketchPress.id !== event.pointerId) return;
+  clearTimeout(sketchPress.timer);
+  sketchPress = null;
+}
+document.addEventListener('pointerdown', event => {
+  const photo = event.target.closest('img[data-sketch-id]');
+  if (!photo || event.pointerType !== 'touch' || !event.isPrimary) return;
+  sketchPress = {
+    id: event.pointerId, x: event.clientX, y: event.clientY,
+    timer: setTimeout(() => {
+      sketchPress = null;
+      if (photo.isConnected) showImagePermission(photo, true);
+    }, 600),
+  };
+});
+document.addEventListener('pointermove', event => {
+  if (sketchPress && Math.hypot(event.clientX - sketchPress.x, event.clientY - sketchPress.y) > 10) clearSketchPress(event);
+});
+for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, clearSketchPress);

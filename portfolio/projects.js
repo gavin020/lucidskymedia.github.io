@@ -11,7 +11,7 @@ window.portfolioProjects = [
     ],
     "summary": "I turned a beauty retail promotion into a treasure hunt. I developed and pitched the idea and directed the visual world, from the iridescent case and pink clouds to the motion, prize reveals and online experience.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Ici_paris_xl_secretbeautycase/ICI_Secret_Beauty_Case_Visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Ici_paris_xl_secretbeautycase/enhanced_images/ICI_Secret_Beauty_Case_Visual_Thumbnail_001.webp",
       "label": "ICI PARIS XL — Secret Beauty Case — thumbnail 1",
       "width": 862,
       "height": 626
@@ -74,7 +74,7 @@ window.portfolioProjects = [
     "sourceFolder": "____Ici_paris_xl_secretbeautycase",
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Ici_paris_xl_secretbeautycase/ICI_Secret_Beauty_Case_Visual_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Ici_paris_xl_secretbeautycase/enhanced_images/ICI_Secret_Beauty_Case_Visual_Thumbnail_001.webp",
         "label": "ICI PARIS XL — Secret Beauty Case — thumbnail 1",
         "width": 862,
         "height": 626
@@ -97,10 +97,10 @@ window.portfolioProjects = [
     ],
     "summary": "I created and pitched the launch concept, wrote the script and led creative approvals with Alpenliebe and Illumination. Moo Moo’s and Minions had to stay in separate shots, so the two animation styles needed to feel at home in the same film.",
     "cover": {
-      "path": "Gavin_Portfolio_V11_Updated/assets/alpenliebe-minions-thumb-v2.png",
+      "path": "Gavin_Portfolio_V11_Updated/assets/enhanced_images/alpenliebe-minions-thumb-v2.webp",
       "label": "Moo Moo’s × Minions campaign cover",
-      "width": 2048,
-      "height": 1067
+      "width": 1600,
+      "height": 834
     },
     "gallery": [
       {
@@ -256,10 +256,10 @@ window.portfolioProjects = [
     ],
     "summary": "I developed and pitched scripts centred on people’s lives, aligned the creative with stakeholders in Canada and Japan, and oversaw production across Albania and the Netherlands.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Omron/Omron_Thumbnail_VideoScreen_Visual_01.png",
+      "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_01.webp",
       "label": "Omron — Life Beyond the Condition — thumbnail 1",
-      "width": 2750,
-      "height": 1546
+      "width": 1800,
+      "height": 1012
     },
     "gallery": [
       {
@@ -287,10 +287,10 @@ window.portfolioProjects = [
         "height": 1548
       },
       {
-        "path": "ProjectsVisuals/media-____Omron/Omron_VideoScreen_Visual_06.png",
+        "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_06.webp",
         "label": "Film still from the healthcare campaign",
-        "width": 2742,
-        "height": 1546
+        "width": 1800,
+        "height": 1015
       },
       {
         "path": "ProjectsVisuals/media-____Omron/Omron_VideoScreen_Visual_07.png",
@@ -323,10 +323,10 @@ window.portfolioProjects = [
         "height": 1550
       },
       {
-        "path": "ProjectsVisuals/media-____Omron/Omron_VideoScreen_Visual_12.png",
+        "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_12.webp",
         "label": "Film still from the healthcare campaign",
-        "width": 2752,
-        "height": 1548
+        "width": 1800,
+        "height": 1013
       },
       {
         "path": "ProjectsVisuals/media-____Omron/Omron_VideoScreen_Visual_13.png",
@@ -367,22 +367,22 @@ window.portfolioProjects = [
     "sourceFolder": "____Omron",
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Omron/Omron_Thumbnail_VideoScreen_Visual_01.png",
+        "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_01.webp",
         "label": "Omron — Life Beyond the Condition — thumbnail 1",
-        "width": 2750,
-        "height": 1546
+        "width": 1800,
+        "height": 1012
       },
       {
-        "path": "ProjectsVisuals/media-____Omron/Omron_Thumbnail_VideoScreen_Visual_06.png",
+        "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_06.webp",
         "label": "Omron — Life Beyond the Condition — thumbnail 2",
-        "width": 2742,
-        "height": 1546
+        "width": 1800,
+        "height": 1015
       },
       {
-        "path": "ProjectsVisuals/media-____Omron/Omron_Thumbnail_VideoScreen_Visual_12.png",
+        "path": "ProjectsVisuals/media-____Omron/enhanced_images/Omron_Thumbnail_VideoScreen_Visual_12.webp",
         "label": "Omron — Life Beyond the Condition — thumbnail 3",
-        "width": 2752,
-        "height": 1548
+        "width": 1800,
+        "height": 1013
       }
     ]
   },
@@ -615,22 +615,25 @@ window.portfolioProjects = [
     "sourceFolder": "____Lor",
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_001.gif",
+        "path": "ProjectsVisuals/media-____Lor/enhanced_images/Lor_VideoGifLoop_Animated_Thumbnail_001.webp",
         "label": "L’OR Espresso — animated thumbnail 1",
         "width": 520,
-        "height": 293
+        "height": 293,
+        "animated": true
       },
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_002.gif",
+        "path": "ProjectsVisuals/media-____Lor/enhanced_images/Lor_VideoGifLoop_Animated_Thumbnail_002.webp",
         "label": "L’OR Espresso — animated thumbnail 2",
         "width": 520,
-        "height": 293
+        "height": 293,
+        "animated": true
       },
       {
-        "path": "ProjectsVisuals/media-____Lor/media-_Lor_VideoGifLoop_Animated_Thumbnail_003.gif",
+        "path": "ProjectsVisuals/media-____Lor/enhanced_images/Lor_VideoGifLoop_Animated_Thumbnail_003.webp",
         "label": "L’OR Espresso — animated thumbnail 3",
         "width": 520,
-        "height": 293
+        "height": 293,
+        "animated": true
       }
     ]
   },
@@ -653,6 +656,30 @@ window.portfolioProjects = [
       "height": 2160
     },
     "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_NewBabies_Pepe_GodFather_Gangster_Chibies_001.webp",
+        "label": "Pepe and the new Babies",
+        "width": 1550,
+        "height": 872
+      },
+      {
+        "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_Xmas_Brett__0001.webp",
+        "label": "Brett at Christmas — alternate artwork",
+        "width": 1550,
+        "height": 1550
+      },
+      {
+        "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_Xmas_Brett__0003.webp",
+        "label": "Brett at Christmas",
+        "width": 1550,
+        "height": 1550
+      },
+      {
+        "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_All_Fart_Wisdoms_Landwolf_Andy_Pepe_Brett_001.webp",
+        "label": "Landwolf, Andy, Pepe and Brett",
+        "width": 1550,
+        "height": 872
+      },
       {
         "path": "ProjectsVisuals/media-____BabiesClub/BabiesClub_Visual_X_Profile_Thumbnail_001.png",
         "label": "The Babies Club — project visual",
@@ -763,7 +790,7 @@ window.portfolioProjects = [
         "height": 1527
       },
       {
-        "path": "ProjectsVisuals/media-____BabiesClub/BabiesClub_Visual_Landscape_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_Landscape_Thumbnail_001.webp",
         "label": "The Babies Club — thumbnail 3",
         "width": 1500,
         "height": 500
@@ -780,7 +807,13 @@ window.portfolioProjects = [
         "width": 7500,
         "height": 6000
       }
-    ]
+    ],
+    "worldVisual": {
+      "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/BabiesClub_Visual_00_Memeland-To-Jungle-001.webp",
+      "label": "The Babies Club — From Memeland to the jungle",
+      "width": 1150,
+      "height": 3588
+    }
   },
   {
     "id": "smint-wordsmint",
@@ -794,10 +827,10 @@ window.portfolioProjects = [
     ],
     "summary": "WordSmint gave young people a space to perform rap, singing or spoken word over a beat and receive personalised feedback. I contributed to the concept, pitch, art direction, motion direction and social content.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Wordsmint/WordSmint_visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Wordsmint/enhanced_images/WordSmint_visual_Thumbnail_001.webp",
       "label": "WordSmint! — Smint — thumbnail 1",
-      "width": 1628,
-      "height": 1646
+      "width": 1583,
+      "height": 1600
     },
     "gallery": [
       {
@@ -913,22 +946,22 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Wordsmint/WordSmint_visual_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Wordsmint/enhanced_images/WordSmint_visual_Thumbnail_001.webp",
         "label": "WordSmint! — Smint — thumbnail 1",
-        "width": 1628,
-        "height": 1646
+        "width": 1583,
+        "height": 1600
       },
       {
-        "path": "ProjectsVisuals/media-____Wordsmint/Wordsmint_UsedByUsers_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____Wordsmint/enhanced_images/Wordsmint_UsedByUsers_Thumbnail_002.webp",
         "label": "WordSmint! — Smint — thumbnail 2",
-        "width": 3024,
-        "height": 1700
+        "width": 1600,
+        "height": 899
       },
       {
-        "path": "ProjectsVisuals/media-____Wordsmint/Wordsmint_videoframe_Thumbnail_003.png",
+        "path": "ProjectsVisuals/media-____Wordsmint/enhanced_images/Wordsmint_videoframe_Thumbnail_003.webp",
         "label": "WordSmint! — Smint — thumbnail 3",
-        "width": 3024,
-        "height": 1358
+        "width": 1600,
+        "height": 719
       }
     ],
     "skills": {
@@ -1053,10 +1086,10 @@ window.portfolioProjects = [
     ],
     "summary": "For the Sego X workplace coffee machine, I worked with Unframed on three campaign directions. We explored a product-first teaser, a day-in-the-life story and a contrast between a chaotic workplace and a straightforward coffee break.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_Thumbnail_01.png",
+      "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Route1_Thumbnail_01.webp",
       "label": "Bravilor Bonamat — Sego X — thumbnail 1",
-      "width": 2518,
-      "height": 1430
+      "width": 1800,
+      "height": 1022
     },
     "gallery": [],
     "videos": [
@@ -1083,22 +1116,41 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_Thumbnail_01.png",
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Route_3_Thumbnail_002.webp",
+        "width": 1672,
+        "height": 941,
+        "label": "Bravilor Bonamat — Sego X — thumbnail"
+      },
+      {
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Route1_Thumbnail_01.webp",
         "label": "Bravilor Bonamat — Sego X — thumbnail 1",
-        "width": 2518,
-        "height": 1430
+        "width": 1800,
+        "height": 1022
       },
       {
-        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_Thumbnail_02.png",
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Route1_Thumbnail_02.webp",
         "label": "Bravilor Bonamat — Sego X — thumbnail 2",
-        "width": 2514,
-        "height": 1424
+        "width": 1800,
+        "height": 1020
       },
       {
-        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SEGO_X_Tease_Route1_Thumbnail_03.png",
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Route1_Thumbnail_03.webp",
         "label": "Bravilor Bonamat — Sego X — thumbnail 3",
-        "width": 2514,
-        "height": 1428
+        "width": 1800,
+        "height": 1022
+      },
+      {
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Thumbnail_001.webp",
+        "label": "Bravilor Bonamat — Sego X — animated teaser",
+        "width": 360,
+        "height": 205,
+        "animated": true
+      },
+      {
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Thumbnail_002.webp",
+        "width": 1672,
+        "height": 941,
+        "label": "Bravilor Bonamat — Sego X — thumbnail"
       }
     ],
     "routes": [
@@ -1464,10 +1516,10 @@ window.portfolioProjects = [
     ],
     "summary": "As Senior Creative and Art Director, I helped develop the character-led story for the Fruit Lollipop, with scripts, storyboards and 3D direction built around Sparky’s role as a sports coach.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Shot_FromMasterAd_THUMBNAIL.png",
+      "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/enhanced_images/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Shot_FromMasterAd_THUMBNAIL.webp",
       "label": "Alpenliebe — Sparky & Alpi — thumbnail 3",
-      "width": 2270,
-      "height": 1184
+      "width": 1600,
+      "height": 835
     },
     "gallery": [
       {
@@ -1552,28 +1604,30 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/AlpenLiepe_Sparky_Loop_1op1_Thumbnail.gif",
+        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/enhanced_images/AlpenLiepe_Sparky_Loop_1op1_Thumbnail.webp",
         "label": "Alpenliebe — Sparky & Alpi — thumbnail 1",
         "width": 600,
-        "height": 494
+        "height": 494,
+        "animated": true
       },
       {
-        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/Alpenliebe_Animation_Thumbnail_01.gif",
+        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/enhanced_images/Alpenliebe_Animation_Thumbnail_01.webp",
         "label": "Alpenliebe — Sparky & Alpi — thumbnail 2",
         "width": 400,
-        "height": 224
+        "height": 224,
+        "animated": true
       },
       {
-        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Shot_FromMasterAd_THUMBNAIL.png",
+        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/enhanced_images/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Shot_FromMasterAd_THUMBNAIL.webp",
         "label": "Alpenliebe — Sparky & Alpi — thumbnail 3",
-        "width": 2270,
-        "height": 1184
+        "width": 1600,
+        "height": 835
       },
       {
-        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Thumbnail_02.png",
+        "path": "ProjectsVisuals/media-____Alpenliebe_FruitLollipop_Sparky_and_Alpi/enhanced_images/Alpenliebe_FruitLollipop_Sparky_and_Alpi_Visual_Thumbnail_02.webp",
         "label": "Alpenliebe — Sparky & Alpi — thumbnail 4",
-        "width": 2516,
-        "height": 1414
+        "width": 1600,
+        "height": 899
       }
     ],
     "cardSkills": [
@@ -1889,7 +1943,7 @@ window.portfolioProjects = [
     ],
     "summary": "I filmed the Amsterdam shop and its visitors, then used music, typography and editing to develop three moods for the same location: upbeat, hip-hop and cinematic.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Tyson20/enhanced_images/Tyson20_VideoFrame_Thumbnail_001.webp",
       "label": "Tyson 2.0 — Inside the Experience — thumbnail 1",
       "width": 768,
       "height": 905
@@ -1936,7 +1990,7 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Tyson20/enhanced_images/Tyson20_VideoFrame_Thumbnail_001.webp",
         "label": "Tyson 2.0 — Inside the Experience — thumbnail 1",
         "width": 768,
         "height": 905
@@ -2165,10 +2219,10 @@ window.portfolioProjects = [
     ],
     "summary": "Working through Unframed, I developed the motion language for the existing marathon identity, from logo animation to graphic loops, social assets and video edits.",
     "cover": {
-      "path": "ProjectsVisuals/media-____TCS_Amsterdam_2026/TCS_Amsterdam_thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____TCS_Amsterdam_2026/enhanced_images/TCS_Amsterdam_thumbnail_001.webp",
       "label": "TCS Amsterdam Marathon — All In For All — thumbnail 1",
-      "width": 2364,
-      "height": 1524
+      "width": 1600,
+      "height": 1031
     },
     "gallery": [
       {
@@ -2221,10 +2275,10 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____TCS_Amsterdam_2026/TCS_Amsterdam_thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____TCS_Amsterdam_2026/enhanced_images/TCS_Amsterdam_thumbnail_001.webp",
         "label": "TCS Amsterdam Marathon — All In For All — thumbnail 1",
-        "width": 2364,
-        "height": 1524
+        "width": 1600,
+        "height": 1031
       },
       {
         "path": "ProjectsVisuals/media-____TCS_Amsterdam_2026/TCS_Amsterdam_thumbnail_002.png",
@@ -2289,10 +2343,16 @@ window.portfolioProjects = [
     ],
     "summary": "For this Monta Sport short with Soufiane Bencok, I directed, filmed and edited the action and prepared versions for social media.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Montasport_BruceLee_Day/MontaSport_BruceLeeDay_Visual_Animated_01.gif",
+      "path": "ProjectsVisuals/media-____Montasport_BruceLee_Day/enhanced_images/MontaSport_BruceLeeDay_Visual_Animated_01.webp",
       "label": "Monta Sport — Bruce Lee Day — project visual",
       "width": 400,
-      "height": 167
+      "height": 167,
+      "animated": true,
+      "poster": {
+        "path": "ProjectsVisuals/media-____Montasport_BruceLee_Day/enhanced_images/MontaSport_BruceLeeDay_Visual_Animated_01_Still.webp",
+        "width": 400,
+        "height": 167
+      }
     },
     "gallery": [
       {
@@ -2327,10 +2387,10 @@ window.portfolioProjects = [
     ],
     "summary": "I introduced padel to TREE11’s community with a gorilla mascot. I developed the concept and character-driven story, produced the AI-generated visual material and edited the social film.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Tree11_Gorilla_padel/TREE11_Gorilla_Padel_VideoFrameVisual_001.png",
+      "path": "ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp",
       "label": "TREE11 — Gorilla Padel — project visual",
-      "width": 2758,
-      "height": 1550
+      "width": 1600,
+      "height": 899
     },
     "gallery": [
       {
@@ -2388,10 +2448,10 @@ window.portfolioProjects = [
     ],
     "summary": "I helped make a company film about the people, culture and work at Dotcontrol and RockBoost. My work covered scriptwriting, directing, casting, editing and 3D title animation.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_Thumbnail_005.png",
-      "label": "Dotcontrol — We Are What We Create — thumbnail 3",
-      "width": 2416,
-      "height": 1266
+      "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/enhanced_images/Dotcontrol_BrandFrame_Visual_Thumbnail_005.webp",
+      "label": "Dotcontrol — Companyfilm — thumbnail 1",
+      "width": 1800,
+      "height": 943
     },
     "gallery": [
       {
@@ -2407,10 +2467,10 @@ window.portfolioProjects = [
         "height": 1272
       },
       {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_003.png",
+        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/enhanced_images/Dotcontrol_BrandFrame_Visual_Thumbnail_005.webp",
         "label": "Dotcontrol Brand Frame Visual 003",
-        "width": 2416,
-        "height": 1266
+        "width": 1800,
+        "height": 943
       },
       {
         "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_004.png",
@@ -2431,10 +2491,10 @@ window.portfolioProjects = [
         "height": 1572
       },
       {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_007.png",
+        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/enhanced_images/Dotcontrol_BrandFrame_Visual_Thumbnail_007.webp",
         "label": "Dotcontrol Brand Frame Visual 007",
-        "width": 2712,
-        "height": 1580
+        "width": 1800,
+        "height": 1049
       },
       {
         "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_008.png",
@@ -2486,28 +2546,16 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Animated_Thumbnail_001.gif",
-        "label": "Dotcontrol — We Are What We Create — thumbnail 1",
-        "width": 400,
-        "height": 214
+        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/enhanced_images/Dotcontrol_BrandFrame_Visual_Thumbnail_005.webp",
+        "label": "Dotcontrol — Companyfilm — thumbnail 1",
+        "width": 1800,
+        "height": 943
       },
       {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Animated_Thumbnail_003.gif",
-        "label": "Dotcontrol — We Are What We Create — thumbnail 2",
-        "width": 400,
-        "height": 214
-      },
-      {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_Thumbnail_005.png",
-        "label": "Dotcontrol — We Are What We Create — thumbnail 3",
-        "width": 2416,
-        "height": 1266
-      },
-      {
-        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/Dotcontrol_BrandFrame_Visual_Thumbnail_007.png",
-        "label": "Dotcontrol — We Are What We Create — thumbnail 4",
-        "width": 2712,
-        "height": 1580
+        "path": "ProjectsVisuals/media-____Dotcontrol_Brandmovie/enhanced_images/Dotcontrol_BrandFrame_Visual_Thumbnail_007.webp",
+        "label": "Dotcontrol — Companyfilm — thumbnail 2",
+        "width": 1800,
+        "height": 1049
       }
     ]
   },
@@ -2699,13 +2747,30 @@ window.portfolioProjects = [
     ],
     "summary": "At StudioM, I helped develop a visual direction that made Porsche more accessible to a broader audience while keeping the brand’s premium character. I also explored AI-assisted asset development.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Porsche/Porsche_Elegance_in_Motion_CV_Visual.png",
-      "label": "Porsche campaign artwork and mobile editorial mock-up",
-      "width": 581,
-      "height": 800,
-      "thumbnailPosition": "center bottom"
+      "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_Thumbnail_01.webp",
+      "label": "Porsche NL — Elegance in Motion — campaign visual",
+      "width": 1550,
+      "height": 927
     },
     "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_Thumbnail_01.webp",
+        "label": "Porsche NL — Elegance in Motion — campaign visual",
+        "width": 1550,
+        "height": 927
+      },
+      {
+        "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_Thumbnail_02.webp",
+        "label": "Porsche NL — Elegance in Motion — campaign visual",
+        "width": 1140,
+        "height": 800
+      },
+      {
+        "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_03.webp",
+        "label": "Porsche NL — Elegance in Motion — campaign visual",
+        "width": 1140,
+        "height": 1400
+      },
       {
         "path": "ProjectsVisuals/media-____Porsche/Porsche_Elegance_in_Motion_CV_Visual.png",
         "label": "Porsche campaign artwork and mobile editorial mock-up",
@@ -2729,7 +2794,21 @@ window.portfolioProjects = [
     ],
     "skills": {
       "ai": "I explored AI-assisted asset development as part of the campaign’s visual direction at StudioM."
-    }
+    },
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_Thumbnail_01.webp",
+        "label": "Porsche NL — Elegance in Motion — campaign visual",
+        "width": 1550,
+        "height": 927
+      },
+      {
+        "path": "ProjectsVisuals/media-____Porsche/enhanced_images/Porsche_Elegance_Visual_Thumbnail_02.webp",
+        "label": "Porsche NL — Elegance in Motion — campaign visual",
+        "width": 1140,
+        "height": 800
+      }
+    ]
   },
   {
     "id": "unicef",
@@ -2741,7 +2820,7 @@ window.portfolioProjects = [
     ],
     "summary": "I developed social ads during India’s COVID-19 emergency. I adapted the messaging and edit for audiences seeking practical information and for the Indian diaspora looking to support relief efforts.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Unicef/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Unicef/enhanced_images/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_001.webp",
       "label": "UNICEF — Let India Breathe Again — thumbnail 1",
       "width": 1556,
       "height": 1562
@@ -2754,13 +2833,13 @@ window.portfolioProjects = [
         "height": 6117
       },
       {
-        "path": "ProjectsVisuals/media-____Unicef/Unicef_DontCloseYourEyesToIndia_Visual_001.png",
+        "path": "ProjectsVisuals/media-____Unicef/enhanced_images/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_001.webp",
         "label": "UNICEF — campaign visual 1",
         "width": 1556,
         "height": 1562
       },
       {
-        "path": "ProjectsVisuals/media-____Unicef/Unicef_DontCloseYourEyesToIndia_Visual_002.png",
+        "path": "ProjectsVisuals/media-____Unicef/enhanced_images/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_002.webp",
         "label": "UNICEF — campaign visual 2",
         "width": 1552,
         "height": 1560
@@ -2776,13 +2855,13 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Unicef/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Unicef/enhanced_images/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_001.webp",
         "label": "UNICEF — Let India Breathe Again — thumbnail 1",
         "width": 1556,
         "height": 1562
       },
       {
-        "path": "ProjectsVisuals/media-____Unicef/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____Unicef/enhanced_images/Unicef_DontCloseYourEyesToIndia_Visual_Thumbnail_002.webp",
         "label": "UNICEF — Let India Breathe Again — thumbnail 2",
         "width": 1552,
         "height": 1560
@@ -2935,14 +3014,14 @@ window.portfolioProjects = [
     ],
     "summary": "I developed an interactive ad approach that let people try elements of Kia’s conversational service journey, including finding a dealer and exploring service options.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Kia/Kia_CarServices_Visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Kia/enhanced_images/Kia_CarServices_Visual_Thumbnail_001.webp",
       "label": "Kia — Car Voice Service — thumbnail 1",
       "width": 1156,
       "height": 1448
     },
     "gallery": [
       {
-        "path": "ProjectsVisuals/media-____Kia/Kia_CarServices_Visual_001.png",
+        "path": "ProjectsVisuals/media-____Kia/enhanced_images/Kia_CarServices_Visual_Thumbnail_001.webp",
         "label": "Kia — Car Voice Service — project visual",
         "width": 1156,
         "height": 1448
@@ -2999,7 +3078,7 @@ window.portfolioProjects = [
     ],
     "summary": "I worked on the podcast’s visual identity, filmed and edited content, and created thumbnails and short formats for its social channels.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Localwave/LocalWave_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Localwave/enhanced_images/LocalWave_Thumbnail_001.webp",
       "label": "LocalWave 020 — thumbnail 1",
       "width": 884,
       "height": 646
@@ -3034,13 +3113,13 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Localwave/LocalWave_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Localwave/enhanced_images/LocalWave_Thumbnail_001.webp",
         "label": "LocalWave 020 — thumbnail 1",
         "width": 884,
         "height": 646
       },
       {
-        "path": "ProjectsVisuals/media-____Localwave/LocalWave_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____Localwave/enhanced_images/LocalWave_Thumbnail_002.webp",
         "label": "LocalWave 020 — thumbnail 2",
         "width": 884,
         "height": 636
@@ -3060,7 +3139,7 @@ window.portfolioProjects = [
     ],
     "summary": "I used Flakes Power’s on-screen energy as the basis for a modular streamer identity. Illustration, animated effects and social formats formed a toolkit that could adapt across the live stream.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Redbull_x_Flakes/RedBull_X_PowerFlakes_Thumbnail_003.png",
+      "path": "ProjectsVisuals/media-____Redbull_x_Flakes/enhanced_images/RedBull_X_PowerFlakes_Thumbnail_003.webp",
       "label": "Red Bull × Flakes Power — Streamer’s Power Toolkit — thumbnail 1",
       "width": 1140,
       "height": 638
@@ -3131,7 +3210,7 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Redbull_x_Flakes/RedBull_X_PowerFlakes_Thumbnail_003.png",
+        "path": "ProjectsVisuals/media-____Redbull_x_Flakes/enhanced_images/RedBull_X_PowerFlakes_Thumbnail_003.webp",
         "label": "Red Bull × Flakes Power — Streamer’s Power Toolkit — thumbnail 1",
         "width": 1140,
         "height": 638
@@ -3274,7 +3353,7 @@ window.portfolioProjects = [
     ],
     "summary": "I animated environments, characters, animals and interface elements for the Republic City web experience, based on Nickelodeon’s animated series.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Legend_of_Korra/Legend_of_Korra_Visual_THUMBNAIL_001.png",
+      "path": "ProjectsVisuals/media-____Legend_of_Korra/enhanced_images/Legend_of_Korra_Visual_THUMBNAIL_001.webp",
       "label": "Nickelodeon — The Legend of Korra — thumbnail 1",
       "width": 1066,
       "height": 718
@@ -3321,13 +3400,13 @@ window.portfolioProjects = [
     },
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Legend_of_Korra/Legend_of_Korra_Visual_THUMBNAIL_001.png",
+        "path": "ProjectsVisuals/media-____Legend_of_Korra/enhanced_images/Legend_of_Korra_Visual_THUMBNAIL_001.webp",
         "label": "Nickelodeon — The Legend of Korra — thumbnail 1",
         "width": 1066,
         "height": 718
       },
       {
-        "path": "ProjectsVisuals/media-____Legend_of_Korra/Legend_of_Korra_Visual_THUMBNAIL_002.png",
+        "path": "ProjectsVisuals/media-____Legend_of_Korra/enhanced_images/Legend_of_Korra_Visual_THUMBNAIL_002.webp",
         "label": "Nickelodeon — The Legend of Korra — thumbnail 2",
         "width": 904,
         "height": 696
@@ -3344,10 +3423,11 @@ window.portfolioProjects = [
     ],
     "summary": "For Heineken’s Skyfall campaign, I worked on animation and motion graphics for Crack the Case, an interactive mission set in the film’s world.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/Heineken_Crack_the_Case_Thumbnail_001.jpg",
-      "label": "Heineken × James Bond — Crack the Case — thumbnail 1",
-      "width": 720,
-      "height": 359
+      "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/enhanced_images/Heineken_Crack_the_Case_Thumbnail_003.webp",
+      "label": "Heineken × James Bond — Crack the Case — thumbnail 3",
+      "width": 1528,
+      "height": 1438,
+      "thumbnailPosition": "center 28%"
     },
     "gallery": [
       {
@@ -3390,26 +3470,6 @@ window.portfolioProjects = [
       {
         "url": "https://www.imdb.com/title/tt11885600/",
         "label": "Crack the Case on IMDb"
-      }
-    ],
-    "thumbnails": [
-      {
-        "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/Heineken_Crack_the_Case_Thumbnail_001.jpg",
-        "label": "Heineken × James Bond — Crack the Case — thumbnail 1",
-        "width": 720,
-        "height": 359
-      },
-      {
-        "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/Heineken_Crack_the_Case_Thumbnail_002.jpg",
-        "label": "Heineken × James Bond — Crack the Case — thumbnail 2",
-        "width": 720,
-        "height": 480
-      },
-      {
-        "path": "ProjectsVisuals/media-____Heineken_Crack_The_Case_JamesBond/Heineken_Crack_the_Case_Thumbnail_003.png",
-        "label": "Heineken × James Bond — Crack the Case — thumbnail 3",
-        "width": 1528,
-        "height": 1438
       }
     ]
   },
@@ -3496,7 +3556,7 @@ window.portfolioProjects = [
     ],
     "summary": "I curated, directed and graded photography for Amstel’s Dutch and Chinese social channels. The work focused on the connection between people and the warm atmosphere of shared moments.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Amstelbier/AmstelBier_photography_Thumbnail_01.png",
+      "path": "ProjectsVisuals/media-____Amstelbier/enhanced_images/AmstelBier_photography_Thumbnail_01.webp",
       "label": "Amstel Bier — Social Photography — thumbnail 1",
       "width": 1232,
       "height": 816
@@ -3531,13 +3591,13 @@ window.portfolioProjects = [
     "sourceFolder": "____Amstelbier",
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Amstelbier/AmstelBier_photography_Thumbnail_01.png",
+        "path": "ProjectsVisuals/media-____Amstelbier/enhanced_images/AmstelBier_photography_Thumbnail_01.webp",
         "label": "Amstel Bier — Social Photography — thumbnail 1",
         "width": 1232,
         "height": 816
       },
       {
-        "path": "ProjectsVisuals/media-____Amstelbier/AmstelBier_photography_Thumbnail_02.png",
+        "path": "ProjectsVisuals/media-____Amstelbier/enhanced_images/AmstelBier_photography_Thumbnail_02.webp",
         "label": "Amstel Bier — Social Photography — thumbnail 2",
         "width": 1246,
         "height": 980
@@ -3611,7 +3671,7 @@ window.portfolioProjects = [
     ],
     "summary": "An interactive campaign that turned film trivia into a brand experience. I contributed animation to its digital execution.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Xs4All/Xs4all_Visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Xs4All/enhanced_images/Xs4all_Visual_Thumbnail_001.webp",
       "label": "XS4ALL — MovieMatch — thumbnail 1",
       "width": 776,
       "height": 496
@@ -3652,22 +3712,22 @@ window.portfolioProjects = [
     },
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Xs4All/Xs4all_Visual_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____Xs4All/enhanced_images/Xs4all_Visual_Thumbnail_001.webp",
         "label": "XS4ALL — MovieMatch — thumbnail 1",
         "width": 776,
         "height": 496
       },
       {
-        "path": "ProjectsVisuals/media-____Xs4All/Xs4all_Visual_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____Xs4All/enhanced_images/Xs4all_Visual_Thumbnail_002.webp",
         "label": "XS4ALL — MovieMatch — thumbnail 2",
         "width": 1438,
         "height": 896
       },
       {
-        "path": "ProjectsVisuals/media-____Xs4All/Xs4all_Visual_Thumbnail_003.png",
+        "path": "ProjectsVisuals/media-____Xs4All/enhanced_images/Xs4all_Visual_Thumbnail_003.webp",
         "label": "XS4ALL — MovieMatch — thumbnail 3",
-        "width": 1842,
-        "height": 1070
+        "width": 1600,
+        "height": 929
       }
     ]
   },
@@ -3733,10 +3793,10 @@ window.portfolioProjects = [
     ],
     "summary": "Commissioned by Unframed, I translated Eurocol’s sustainability story into motion for a corporate brand film covering materials, reuse and circularity.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Eurocal/Eurocal_Visual_Videoframe_Thumbnail.png",
+      "path": "ProjectsVisuals/media-____Eurocal/enhanced_images/Eurocal_Visual_Videoframe_Thumbnail.webp",
       "label": "Eurocol — Strength in Sustainability — thumbnail 1",
-      "width": 2326,
-      "height": 1296
+      "width": 1600,
+      "height": 891
     },
     "gallery": [
       {
@@ -3830,19 +3890,19 @@ window.portfolioProjects = [
         "height": 1306
       },
       {
-        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/Dela_Keyvisual_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/enhanced_images/Dela_Keyvisual_Thumbnail_002.webp",
         "label": "DELA — Because Every Life Deserves Infinite Care — thumbnail 2",
         "width": 1552,
         "height": 926
       },
       {
-        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/Dela_Keyvisual_Thumbnail_003.png",
+        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/enhanced_images/Dela_Keyvisual_Thumbnail_003.webp",
         "label": "DELA — Because Every Life Deserves Infinite Care — thumbnail 3",
         "width": 1414,
         "height": 862
       },
       {
-        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/Dela_Keyvisual_Thumbnail_004.png",
+        "path": "ProjectsVisuals/media-____Dela_oneindig_aandacht/enhanced_images/Dela_Keyvisual_Thumbnail_004.webp",
         "label": "DELA — Because Every Life Deserves Infinite Care — thumbnail 4",
         "width": 1392,
         "height": 924
@@ -3905,7 +3965,7 @@ window.portfolioProjects = [
     ],
     "summary": "Working through MediaMonks, I created game assets, digital design and animation for the interactive PUMA and Foot Locker experience.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Footlocker/Footlocker_Sergio_Aquero_Visual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Footlocker/enhanced_images/Footlocker_Sergio_Aquero_Visual_Thumbnail_001.webp",
       "label": "PUMA × Foot Locker — The Unexpected Pro — thumbnail 1",
       "width": 1238,
       "height": 1004
@@ -3960,7 +4020,7 @@ window.portfolioProjects = [
     ],
     "summary": "I developed a campaign approach that connected the idea of chance with the visual language of mobile games, then translated it into graphic concepts for digital and outdoor use.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Een_uit_een_Miljoen/EenUitEenMiljoen_KeyVisual_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____Een_uit_een_Miljoen/enhanced_images/EenUitEenMiljoen_KeyVisual_Thumbnail_001.webp",
       "label": "Lucky Day — Turning Luck Into Play — thumbnail 1",
       "width": 1172,
       "height": 880
@@ -4026,10 +4086,10 @@ window.portfolioProjects = [
     ],
     "summary": "I designed and animated the campaign key visual and created content for Albert Heijn’s European football championship campaign.",
     "cover": {
-      "path": "ProjectsVisuals/media-____AlbertHeijn_EK/EK_Appie_Visual_Thumbnail_.png",
+      "path": "ProjectsVisuals/media-____AlbertHeijn_EK/enhanced_images/EK_Appie_Visual_Thumbnail_.webp",
       "label": "Albert Heijn — EK van Appie — thumbnail 1",
-      "width": 3024,
-      "height": 1702
+      "width": 1600,
+      "height": 901
     },
     "gallery": [
       {
@@ -4212,13 +4272,13 @@ window.portfolioProjects = [
         "height": 834
       },
       {
-        "path": "ProjectsVisuals/media-____ABNAMRO/ABN_AMRO_Thumbnail_02.png",
+        "path": "ProjectsVisuals/media-____ABNAMRO/enhanced_images/ABN_AMRO_Thumbnail_02.webp",
         "label": "ABN AMRO — Interface Study — thumbnail 2",
         "width": 1192,
         "height": 830
       },
       {
-        "path": "ProjectsVisuals/media-____ABNAMRO/ABN_AMRO_Thumbnail_03.png",
+        "path": "ProjectsVisuals/media-____ABNAMRO/enhanced_images/ABN_AMRO_Thumbnail_03.webp",
         "label": "ABN AMRO — Interface Study — thumbnail 3",
         "width": 950,
         "height": 724
@@ -4238,7 +4298,12 @@ window.portfolioProjects = [
       "path": "ProjectsVisuals/media-____PostNL/Postnl_video_animated.gif",
       "label": "PostNL — project visual",
       "width": 400,
-      "height": 224
+      "height": 224,
+      "poster": {
+        "path": "ProjectsVisuals/media-____PostNL/enhanced_images/Postnl_video_animated_Still.webp",
+        "width": 400,
+        "height": 224
+      }
     },
     "gallery": [
       {
@@ -4271,7 +4336,7 @@ window.portfolioProjects = [
     ],
     "summary": "I helped lead the creative direction and developed scripts and edits that adapted the Christmas Wrapper campaign into short-form social videos.",
     "cover": {
-      "path": "ProjectsVisuals/media-____KerstWrapper/KerstWrapper_Thumbnail_001.png",
+      "path": "ProjectsVisuals/media-____KerstWrapper/enhanced_images/KerstWrapper_Thumbnail_001.webp",
       "label": "Amazon Prime — The Christmas Wrapper — thumbnail 1",
       "width": 1064,
       "height": 1192
@@ -4324,19 +4389,19 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____KerstWrapper/KerstWrapper_Thumbnail_001.png",
+        "path": "ProjectsVisuals/media-____KerstWrapper/enhanced_images/KerstWrapper_Thumbnail_001.webp",
         "label": "Amazon Prime — The Christmas Wrapper — thumbnail 1",
         "width": 1064,
         "height": 1192
       },
       {
-        "path": "ProjectsVisuals/media-____KerstWrapper/KerstWrapper_Thumbnail_002.png",
+        "path": "ProjectsVisuals/media-____KerstWrapper/enhanced_images/KerstWrapper_Thumbnail_002.webp",
         "label": "Amazon Prime — The Christmas Wrapper — thumbnail 2",
         "width": 1064,
         "height": 954
       },
       {
-        "path": "ProjectsVisuals/media-____KerstWrapper/KerstWrapper_Thumbnail_003.png",
+        "path": "ProjectsVisuals/media-____KerstWrapper/enhanced_images/KerstWrapper_Thumbnail_003.webp",
         "label": "Amazon Prime — The Christmas Wrapper — thumbnail 3",
         "width": 1066,
         "height": 1202
@@ -4353,7 +4418,7 @@ window.portfolioProjects = [
     ],
     "summary": "I developed a branded festival installation around stackable crate shapes. The illustrations explored how the space could feel across different times of day.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Kornuit_illustratie/Kornuit_CreatieveKrattenOpHetFestival_Visual_Overdag_001.png",
+      "path": "ProjectsVisuals/media-____Kornuit_illustratie/enhanced_images/Kornuit_CreatieveKrattenOpHetFestival_Visual_Overdag_001.webp",
       "label": "Kornuit — Creative Crates — project visual",
       "width": 1448,
       "height": 1086
@@ -4726,7 +4791,12 @@ window.portfolioProjects = [
       "path": "ProjectsVisuals/media-____Jetix/Video_Jetix_Thumbnailgif.gif",
       "label": "Jetix — Beyond the Screen — thumbnail 1",
       "width": 400,
-      "height": 224
+      "height": 224,
+      "poster": {
+        "path": "ProjectsVisuals/media-____Jetix/enhanced_images/Video_Jetix_Thumbnailgif_Still.webp",
+        "width": 400,
+        "height": 224
+      }
     },
     "gallery": [],
     "videos": [],
@@ -4751,7 +4821,12 @@ window.portfolioProjects = [
       "path": "ProjectsVisuals/media-____McDonalds/McDonalds_Mcbreak_Animated_loop.gif",
       "label": "McDonald’s — McBreak — project visual",
       "width": 400,
-      "height": 224
+      "height": 224,
+      "poster": {
+        "path": "ProjectsVisuals/media-____McDonalds/enhanced_images/McDonalds_Mcbreak_Animated_loop_Still.webp",
+        "width": 400,
+        "height": 224
+      }
     },
     "gallery": [
       {
@@ -4790,7 +4865,12 @@ window.portfolioProjects = [
       "path": "ProjectsVisuals/media-____Vichy/Vichy_SunFun_Products_Animated_001.gif",
       "label": "Vichy — Sun Fun — project visual",
       "width": 400,
-      "height": 225
+      "height": 225,
+      "poster": {
+        "path": "ProjectsVisuals/media-____Vichy/enhanced_images/Vichy_SunFun_Products_Animated_001_Still.webp",
+        "width": 400,
+        "height": 225
+      }
     },
     "gallery": [
       {
@@ -4817,7 +4897,12 @@ window.portfolioProjects = [
         "path": "ProjectsVisuals/media-____Vichy/Vichy_SunFun_Products_Animated_001.gif",
         "label": "Vichy — Sun Fun — project visual",
         "width": 400,
-        "height": 225
+        "height": 225,
+        "poster": {
+          "path": "ProjectsVisuals/media-____Vichy/enhanced_images/Vichy_SunFun_Products_Animated_001_Still.webp",
+          "width": 400,
+          "height": 225
+        }
       },
       {
         "path": "ProjectsVisuals/media-____Vichy/Vichy_SunFun_Products_Animated_002.gif",
@@ -5139,13 +5224,13 @@ window.portfolioProjects = [
     ],
     "summary": "I built GK Motion Tool to make GIFs and short video clips for my motion work. I can quickly test a different speed, crop or colour treatment, and work to a specific pixel size or GIF file-size limit.",
     "cover": {
-      "path": "youtube-gif-maker/key-visual.webp",
+      "path": "ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or Link_to_Gif/GK Motion Tool - Key Visual.webp",
       "label": "A translucent film strip with yellow-green light",
       "width": 1536,
       "height": 1024
     },
     "keyVisual": {
-      "path": "youtube-gif-maker/key-visual.webp",
+      "path": "ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or Link_to_Gif/GK Motion Tool - Key Visual.webp",
       "label": "A translucent film strip with yellow-green light",
       "width": 1536,
       "height": 1024
@@ -5176,7 +5261,8 @@ window.portfolioProjects = [
     },
     "cardSkills": [
       "interactive-design"
-    ]
+    ],
+    "sourceFolder": "_____GK_MotionTool_Any_Vide_or Link_to_Gif"
   },
   {
     "id": "samurai",
@@ -5410,7 +5496,7 @@ window.portfolioProjects = [
     ],
     "summary": "I built Gamaju as my own fashion label, developing the identity, garment graphics, campaign art direction and social content.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Gamaju/Gamaju_photography_THUMBNAIL_002.png",
+      "path": "ProjectsVisuals/media-____Gamaju/enhanced_images/Gamaju_photography_THUMBNAIL_002.webp",
       "label": "Gamaju — Beauty in Diversity — thumbnail 2",
       "width": 1310,
       "height": 1348
@@ -5484,13 +5570,14 @@ window.portfolioProjects = [
     ],
     "thumbnails": [
       {
-        "path": "ProjectsVisuals/media-____Gamaju/Gamaju_IceCream_motiongraphic_video THUMBNAIL_001.gif",
+        "path": "ProjectsVisuals/media-____Gamaju/enhanced_images/Gamaju_IceCream_motiongraphic_video_THUMBNAIL_001.webp",
         "label": "Gamaju — Beauty in Diversity — thumbnail 1",
         "width": 400,
-        "height": 226
+        "height": 226,
+        "animated": true
       },
       {
-        "path": "ProjectsVisuals/media-____Gamaju/Gamaju_photography_THUMBNAIL_002.png",
+        "path": "ProjectsVisuals/media-____Gamaju/enhanced_images/Gamaju_photography_THUMBNAIL_002.webp",
         "label": "Gamaju — Beauty in Diversity — thumbnail 2",
         "width": 1310,
         "height": 1348
@@ -5502,7 +5589,7 @@ window.portfolioProjects = [
         "height": 894
       },
       {
-        "path": "ProjectsVisuals/media-____Gamaju/Gamaju_photography_THUMBNAIL_004.png",
+        "path": "ProjectsVisuals/media-____Gamaju/enhanced_images/Gamaju_photography_THUMBNAIL_004.webp",
         "label": "Gamaju — Beauty in Diversity — thumbnail 4",
         "width": 1520,
         "height": 1352
@@ -5586,87 +5673,8 @@ window.portfolioProjects = [
     "disciplines": [
       "AD"
     ],
-    "summary": "A collection of drawing and visual development studies.",
-    "cover": {
-      "path": "ProjectsVisuals/media-______SKETCHES/09ac6ae6-b03f-4fb3-a628-053151bce0ab.jpg",
-      "label": "Sketchbook — project visual",
-      "width": 1536,
-      "height": 2048
-    },
-    "gallery": [
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/0d26ea46328509.5607cd7677f8b.jpg",
-        "label": "Sketchbook study",
-        "width": 569,
-        "height": 420
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/15f70d62-fe6d-4592-ac46-da3f0ee8541f.jpg",
-        "label": "Sketchbook study",
-        "width": 1536,
-        "height": 2048
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/19aae646328505.5607d0b460dbf.jpg",
-        "label": "Sketchbook study",
-        "width": 569,
-        "height": 420
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/24ec56ca-32fe-44af-ab3b-a5e779e60fd8.jpg",
-        "label": "Sketchbook study",
-        "width": 2048,
-        "height": 1536
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/33c80846328511.5607cd75b676a.jpg",
-        "label": "Sketchbook study",
-        "width": 569,
-        "height": 420
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/3e30807c-83a5-4b2c-b040-56372267cbdd.jpg",
-        "label": "Sketchbook study",
-        "width": 1536,
-        "height": 2048
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/43d67146-8859-4e4a-97b4-fa696e8c57db.jpg",
-        "label": "Sketchbook study",
-        "width": 2048,
-        "height": 1536
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/4452d616880789.562b28c6c09d0.jpg",
-        "label": "Sketchbook study",
-        "width": 600,
-        "height": 374
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/55fbdc46328501.5607ccd168e7d.jpg",
-        "label": "Sketchbook study",
-        "width": 569,
-        "height": 420
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/5a75b653-865d-47d1-997b-3f51330d1029.jpg",
-        "label": "Sketchbook study",
-        "width": 1536,
-        "height": 2048
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/5e4abedc-2adc-426f-9f8b-11fb88b8f9ac.jpg",
-        "label": "Sketchbook study",
-        "width": 1536,
-        "height": 2048
-      },
-      {
-        "path": "ProjectsVisuals/media-______SKETCHES/86796f16880789.562b29cc6d564.jpg",
-        "label": "Sketchbook study",
-        "width": 600,
-        "height": 374
-      }
-    ],
+    "summary": "This is where ideas start for me. I draw in the Notes app, in sketchbooks and on a tablet. Sometimes it’s a face or a gesture. Sometimes a few lines turn into a character, a world or the first idea for a future commission. Drawing keeps my eye sharp and gives me a way to think out loud. I’ll add older pages and new work as I go.",
+    "gallery": [],
     "videos": [],
     "status": "Sketchbook",
     "sourceFolder": "______SKETCHES",
@@ -5683,10 +5691,10 @@ window.portfolioProjects = [
     ],
     "summary": "Visual development studies exploring AI-assisted image-making.",
     "cover": {
-      "path": "ProjectsVisuals/media-______AI sketches/Screenshot 2025-07-03 at 04.31.40.png",
+      "path": "ProjectsVisuals/media-______AI sketches/enhanced_images/Screenshot_2025-07-03_at_04.31.40.webp",
       "label": "AI Sketches — project visual",
-      "width": 2384,
-      "height": 1056
+      "width": 1600,
+      "height": 709
     },
     "gallery": [
       {
@@ -5750,16 +5758,78 @@ window.portfolioProjects = [
     "title": "Sleepy’s × Sealy — Jump (USA)",
     "collection": "commercial",
     "disciplines": [
-      "ED"
+      "ED",
+      "FI"
     ],
-    "summary": "I performed in Jump, a US Super Bowl commercial for Sleepy’s and Sealy. I also worked on VFX editing and colour grading. The case includes the TV spot and its making-of.",
+    "summary": "For Jump, a Sleepy’s × Sealy commercial shown during the Super Bowl in the United States, I worked both behind and in front of the camera. I helped shoot the spot and performed flips and somersaults on the mattress. I also contributed to editing, visual effects and colour grading.",
     "cover": {
-      "path": "portfolio-media/covers/sealy-sleepys-video-still.jpg",
-      "label": "Sleepy’s × Sealy — Jump — video still",
-      "width": 480,
-      "height": 360
+      "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Thumbnail_003.webp",
+      "label": "Sleepy’s × Sealy — Jump — campaign still",
+      "width": 1550,
+      "height": 868
     },
-    "gallery": [],
+    "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_ThisIsMe_GK_001.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 873
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_ThisIsMe_GK__010.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 872
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_002.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 872
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_003.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 868
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_004.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 871
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_005.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 871
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_006.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 870
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_007.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 871
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Sealy_Logo_009.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 702
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Slogan_008.webp",
+        "label": "Sleepy’s × Sealy — Jump — commercial frame",
+        "width": 1550,
+        "height": 794
+      }
+    ],
     "videos": [
       {
         "youtube": "https://youtu.be/wCiVFU8p7lg",
@@ -5779,7 +5849,28 @@ window.portfolioProjects = [
       "acting": "I performed on camera in the commercial.",
       "visual-effects": "I worked on the visual-effects edit.",
       "colour-grading": "I contributed to the colour grade."
-    }
+    },
+    "sourceFolder": "____Sealy_Jump_Superbowl",
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Thumbnail_003.webp",
+        "label": "Sleepy’s × Sealy — Jump — campaign still",
+        "width": 1550,
+        "height": 868
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Thumbnail_004.webp",
+        "label": "Sleepy’s × Sealy — Jump — campaign still",
+        "width": 1550,
+        "height": 1079
+      },
+      {
+        "path": "ProjectsVisuals/media-____Sealy_Jump_Superbowl/enhanced_images/Sealy_SuperbowlAd_VideoScreen_Thumbnail_005.webp",
+        "label": "Sleepy’s × Sealy — Jump — campaign still",
+        "width": 1550,
+        "height": 1063
+      }
+    ]
   },
   {
     "id": "campina",
@@ -5788,10 +5879,10 @@ window.portfolioProjects = [
     "disciplines": [],
     "summary": "Animation for Campina.",
     "cover": {
-      "path": "portfolio-media/covers/campina-video-still.jpg",
+      "path": "portfolio-media/covers/campina-video-still-hd.jpg",
       "label": "Campina — Animation — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
@@ -5812,10 +5903,10 @@ window.portfolioProjects = [
     ],
     "summary": "I art-directed the stage visuals for LOUD! and created most of the imagery that was projected during the performance. Scapino Ballet Rotterdam credits me as Visual Effect Supervisor.",
     "cover": {
-      "path": "portfolio-media/covers/loud-video-still.jpg",
+      "path": "portfolio-media/covers/loud-video-still-hd.jpg",
       "label": "LOUD! — Frame-by-Frame Animation — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
@@ -5838,10 +5929,10 @@ window.portfolioProjects = [
     "disciplines": [],
     "summary": "A Samsung Galaxy concept built around fans’ predictions about the next phone. The idea paired a website where a Galaxy model changed in response to rumours with an Instagram AR filter that brought those ideas into the room. This case shows the AR exploration and loop sketches.",
     "cover": {
-      "path": "portfolio-media/covers/rumor-has-it-video-still.jpg",
+      "path": "portfolio-media/covers/rumor-has-it-video-still-hd.jpg",
       "label": "Rumor Has It — AR & Loop Sketches — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
@@ -5868,10 +5959,10 @@ window.portfolioProjects = [
     "disciplines": [],
     "summary": "The McDonald’s Backstage film.",
     "cover": {
-      "path": "portfolio-media/covers/mcdonalds-backstage-video-still.jpg",
+      "path": "portfolio-media/covers/mcdonalds-backstage-video-still-hd.jpg",
       "label": "McDonald’s — Backstage — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
@@ -5888,10 +5979,10 @@ window.portfolioProjects = [
     "disciplines": [],
     "summary": "An animated fish sequence for Postcode Loterij.",
     "cover": {
-      "path": "portfolio-media/covers/postcodeloterij-video-still.jpg",
+      "path": "portfolio-media/covers/postcodeloterij-video-still-hd.jpg",
       "label": "Postcode Loterij — Fish Animation — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
@@ -5990,10 +6081,10 @@ window.portfolioProjects = [
     "disciplines": [],
     "summary": "Two versions of the Appie Today Christmas animation.",
     "cover": {
-      "path": "portfolio-media/covers/appie-kerst-video-still.jpg",
+      "path": "portfolio-media/covers/appie-kerst-video-still-hd.jpg",
       "label": "Appie Today — Kerst Doe Je Zo — video still",
-      "width": 480,
-      "height": 360
+      "width": 640,
+      "height": 480
     },
     "gallery": [],
     "videos": [
