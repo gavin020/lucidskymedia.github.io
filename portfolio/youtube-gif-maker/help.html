@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141512"><title>Handleiding — GK Motion Tool</title>
+  <link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+  <script src="delivery-config.js" defer></script><script src="app-support.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner"><a class="wordmark" href="index.html"><img src="logo.png" width="36" height="36" alt=""> GK Motion Tool</a></div>
+    <nav class="tool-nav" aria-label="GK Motion gereedschap">
+      <a href="index.html">Converter</a><a href="edit.html#montage">Montage</a><a href="edit.html#afbeelding">Afbeelding</a>
+      <a href="edit.html#uitsnijden">Uitsnijden</a><a href="edit.html#particles">Particles</a>
+    </nav>
+  </header>
+  <main class="gk-help">
+    <h1>Handleiding</h1>
+    <section>
+      <h2>Starten op je Mac</h2>
+      <ol>
+        <li>Pak de ZIP uit en open <strong>Start GK Motion Tool.command</strong>.</li>
+        <li>Installeer zo nodig <a href="https://nodejs.org/">Node.js 22 of nieuwer</a>. De starter gebruikt ook Python 3.9 of nieuwer.</li>
+        <li>De eerste start haalt de lokale video-engine op en opent de tool in je browser. Laat Terminal open. Stop de app met Ctrl+C.</li>
+      </ol>
+      <p>De editor kan op de portfoliopagina ook met je eigen bestanden werken. Platformlinks en bron-downloads werken via de lokale engine.</p>
+    </section>
+    <section>
+      <h2>Converter</h2>
+      <p>Importeer een bestand of plak een link en klik op <strong>Zoek video’s</strong>. Kies de bron en stel het begin, de duur, snelheid, richting, kleur en uitvoer in. Voor een GIF kun je een maximale bestandsgrootte in KB opgeven. Gebruik <strong>Download alleen audio</strong> voor MP3, WAV of M4A. <strong>Open in montage</strong> zet de gekozen bron op de tijdlijn.</p>
+    </section>
+    <section>
+      <h2>Montage en keyframes</h2>
+      <p>Voeg bestanden toe, sleep clips over de sporen en gebruik de randen om te trimmen. Zoom in en gebruik de frameknoppen en <strong>Knip bij afspeelkop</strong> voor een precieze knip. Demp de bron en zet vervangend geluid op een audiospoor. Je kunt ook titels en een fade naar zwart toevoegen.</p>
+      <p>Open <strong>Motion en effecten</strong> bij een beeldclip. Zet de afspeelkop op het begin, stel X, Y en dekking in en leg een keyframe vast. Zet de kop verderop en leg nieuwe waarden vast. De overgang naar het volgende punt kan lineair, vloeiend of stapsgewijs verlopen. Klik op een ruitje om naar een keyframe te springen. Met <strong>Pas clip aan</strong> bevestig je het beeldeffect en de basisinstellingen.</p>
+      <p>Je lokale concept heropent op hetzelfde browseradres. <strong>Bewaar project</strong> downloadt een .gkmotion-bestand met alle bronmedia. Montage gebruikt maximaal 60 seconden, 36 clips, 24 mediabestanden, 75 MB bronmateriaal en zes sporen per type.</p>
+    </section>
+    <section>
+      <h2>Afbeelding en uitsnijden</h2>
+      <p>Open een basisafbeelding en voeg tot vier losse beeldlagen toe. Stel de volgorde, positie, schaal, dekking en overvloeimodus in. Kies <strong>Verberg pixels</strong> of <strong>Toon pixels</strong> om met het maskerpenseel op de geselecteerde laag te schilderen. Via <strong>Uit · bijsnijden</strong> ga je terug naar het uitsnedekader. De export maakt één samengesteld beeld.</p>
+      <p>In <strong>Uitsnijden</strong> kun je met een klik een object kiezen of een persoon van de achtergrond scheiden. Kies voor video een fragment van maximaal vijf seconden. Exporteer met transparantie of stuur de uitsnede naar de tijdlijn.</p>
+    </section>
+    <section>
+      <h2>Particles</h2>
+      <p>Kies een PNG of geanimeerde GIF als deeltje. Stel richting, zwaartekracht en spreiding in en klik in het voorbeeld om de emitter te verplaatsen. Exporteer een PNG-frame, transparante GIF of WebM.</p>
+    </section>
+    <section>
+      <h2>Gebruiksstatistieken en feedback</h2>
+      <p>In de lokale app staat gebruik delen standaard uit. Als je het inschakelt, deelt de app na een geslaagde export een willekeurige installatiecode en het type bewerking. Bij de portfoliocase kun je Gavin een tip of review sturen.</p>
+    </section>
+  </main>
+</body>
+</html>

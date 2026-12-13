@@ -1,6 +1,9 @@
 window.portfolioI18n = {
   "nl": {
     "interface": {
+      "Open in a separate tab ↗": "Open in een apart tabblad ↗",
+      "Tool": "Tool",
+      "Download": "Download",
       "AI projects": "AI-projecten",
       "About": "Over mij",
       "About Gavin": "Over Gavin",
@@ -215,6 +218,17 @@ window.portfolioI18n = {
       "Visual direction for campaigns, brands and experiences, from early sketches and storyboards to a visual language that holds together in production.": "Visuele richting voor campagnes, merken en ervaringen, van de eerste schetsen en storyboards tot een beeldtaal die in productie overeind blijft."
     },
     "catalog": {
+      "A translucent film strip with yellow-green light": "Een doorschijnende filmstrook met geelgroen licht",
+      "I built GK Motion Tool to make GIFs and short video clips for my motion work. I can quickly test a different speed, crop or colour treatment, and work to a specific pixel size or GIF file-size limit.": "Ik bouwde GK Motion Tool om GIF’s en korte videoclips te maken voor mijn motionwerk. Ik kan snel een andere snelheid, uitsnede of kleurcorrectie testen en een exacte resolutie of maximale bestandsgrootte instellen.",
+      "Try GK Motion Tool": "Probeer GK Motion Tool",
+      "Why I made it": "Waarom ik dit maakte",
+      "I wanted one place to go from a source video to a loop I could use in my portfolio. I often need several versions of the same moment, from a small GIF to a full-size clip.": "Ik wilde op één plek van een bronvideo naar een loop voor mijn portfolio. Van hetzelfde moment heb ik vaak meerdere versies nodig, van een lichte GIF tot een clip op volle resolutie.",
+      "Use it on this page": "Probeer het op deze pagina",
+      "Try the included clip or bring your own file. Trim it, change its speed or direction, adjust the colour and export a GIF, MP4, WebM or MOV. The local version can also search public video pages and download a selected source.": "Probeer de voorbeeldclip of gebruik je eigen bestand. Knip een fragment, wijzig de snelheid of speelrichting, corrigeer de kleur en exporteer als GIF, MP4, WebM of MOV. De lokale versie kan ook openbare videopagina’s doorzoeken en een gekozen bron downloaden.",
+      "From conversion to editing": "Van converter naar montage",
+      "I built separate workspaces for multitrack editing, image editing, cutouts and particles. The timeline mixes video, titles and audio, while a portable project file includes the original media so I can resume the edit later.": "Ik maakte aparte werkruimtes voor montage, beeldbewerking, uitsnijden en particles. De tijdlijn combineert video, titels en audio. Het overdraagbare projectbestand bewaart ook de bronmedia, zodat ik de montage later weer kan openen.",
+      "I designed the editing flow around the source, preview and export so each version is quick to test.": "Ik richtte de montage in rond de bron, het voorbeeld en de export, zodat ik elke versie snel kan testen.",
+      "I developed a play-and-reverse mark and a film-strip key visual for the tool.": "Ik ontwikkelde een beeldmerk voor vooruit en achteruit afspelen en een key visual met een filmstrook.",
       "13-second vertical edit — 1": "13-seconde verticale bewerking 1",
       "13-second vertical edit — 2": "13-seconde verticale bewerking .2",
       "2+ +U+weet+wat+u+kunt+lenen": "2++U+weet+wat+u+kunt+lenen",
@@ -1158,6 +1172,9 @@ window.portfolioI18n = {
   },
   "es": {
     "interface": {
+      "Open in a separate tab ↗": "Abrir en otra pestaña ↗",
+      "Tool": "Herramienta",
+      "Download": "Descargar",
       "AI projects": "Proyectos con IA",
       "About": "Sobre mí",
       "About Gavin": "Sobre Gavin",
@@ -1372,6 +1389,17 @@ window.portfolioI18n = {
       "Visual direction for campaigns, brands and experiences, from early sketches and storyboards to a visual language that holds together in production.": "Dirección visual para campañas, marcas y experiencias, desde los primeros bocetos y storyboards hasta un lenguaje visual coherente en producción."
     },
     "catalog": {
+      "A translucent film strip with yellow-green light": "Una tira de película translúcida con luz verde amarillenta",
+      "I built GK Motion Tool to make GIFs and short video clips for my motion work. I can quickly test a different speed, crop or colour treatment, and work to a specific pixel size or GIF file-size limit.": "Creé GK Motion Tool para preparar GIF y clips cortos para mis proyectos de motion. Puedo probar rápidamente otra velocidad, otro recorte o tratamiento de color, y fijar una resolución o un tamaño máximo para el GIF.",
+      "Try GK Motion Tool": "Prueba GK Motion Tool",
+      "Why I made it": "Por qué la hice",
+      "I wanted one place to go from a source video to a loop I could use in my portfolio. I often need several versions of the same moment, from a small GIF to a full-size clip.": "Quería pasar de un vídeo fuente a un bucle para mi portfolio en una sola herramienta. A menudo necesito varias versiones del mismo momento, desde un GIF ligero hasta un clip a tamaño completo.",
+      "Use it on this page": "Pruébala en esta página",
+      "Try the included clip or bring your own file. Trim it, change its speed or direction, adjust the colour and export a GIF, MP4, WebM or MOV. The local version can also search public video pages and download a selected source.": "Prueba el clip de muestra o importa tu propio archivo. Recorta, cambia la velocidad o invierte la reproducción, ajusta el color y exporta en GIF, MP4, WebM o MOV. La versión local también puede buscar vídeos en páginas públicas y descargar la fuente elegida.",
+      "From conversion to editing": "De conversión a edición",
+      "I built separate workspaces for multitrack editing, image editing, cutouts and particles. The timeline mixes video, titles and audio, while a portable project file includes the original media so I can resume the edit later.": "Creé espacios separados para la edición multipista, la edición de imágenes, los recortes y las partículas. La línea de tiempo combina vídeo, títulos y audio. El archivo de proyecto también incluye los medios originales para poder retomar la edición.",
+      "I designed the editing flow around the source, preview and export so each version is quick to test.": "Diseñé el flujo de edición en torno a la fuente, la vista previa y la exportación para probar cada versión con rapidez.",
+      "I developed a play-and-reverse mark and a film-strip key visual for the tool.": "Desarrollé un símbolo que combina reproducción y retroceso, y una imagen principal basada en una tira de película.",
       "13-second vertical edit — 1": "Edición vertical de 13 segundos — 1",
       "13-second vertical edit — 2": "Edición vertical de 13 segundos — 2",
       "2+ +U+weet+wat+u+kunt+lenen": "2+ +U+weet+wat+u+kunt+lenen",

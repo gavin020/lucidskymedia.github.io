@@ -151,7 +151,7 @@ const profile = Object.hasOwn(profiles, profileName) ? profiles[profileName] : n
 
 const creativeTech = new Set([
   'smint-wordsmint', 'runlike', 'perihelion', 'porsche', 'sparta', 'kia', 'korra',
-  'heineken-case', 'adidas-nitrocharge', 'moviematch', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
+  'heineken-case', 'adidas-nitrocharge', 'moviematch', 'gk-motion-tool', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
 ]);
 
 const projects = language === 'en' ? window.portfolioProjects : window.portfolioProjects.map(project => localizedProject(project));
@@ -1093,6 +1093,32 @@ function buildCase(project, state) {
     overview.append(references);
   }
   content.append(overview);
+  if (project.interactive) {
+    const tool = element('section', 'case-section case-interactive');
+    const toolHeading = element('h2', '', project.interactive.label);
+    const frame = element('iframe', 'case-tool');
+    frame.title = project.title;
+    frame.src = project.interactive.path;
+    frame.loading = 'lazy';
+    const resize = event => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow ||
+          event.data?.type !== 'gk-motion-size' || !Number.isFinite(event.data.height)) return;
+      frame.style.height = Math.min(3000, Math.max(450, event.data.height)) + 'px';
+    };
+    window.addEventListener('message', resize);
+    caseMediaCleanup.push(() => window.removeEventListener('message', resize));
+    tool.append(toolHeading, frame, link('Open in a separate tab ↗', project.interactive.path, 'case-tool-open'));
+    tool.lastElementChild.target = '_blank';
+    tool.lastElementChild.rel = 'noopener';
+    overview.before(tool);
+    projectSections[0][0] = 'About the project';
+    projectSections.unshift(['Tool', tool]);
+    if (project.id === 'gk-motion-tool' && window.mountGKDelivery) {
+      const delivery = window.mountGKDelivery(tool, language);
+      projectSections.unshift(['Download', delivery.section || delivery]);
+      if (delivery.cleanup) caseMediaCleanup.push(delivery.cleanup);
+    }
+  }
 
   const videosById = new Map(project.videos.map(item => [new URL(item.youtube).pathname.slice(1), item]));
   const routedVideoIds = new Set();

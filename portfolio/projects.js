@@ -5129,6 +5129,56 @@ window.portfolioProjects = [
     "videos": []
   },
   {
+    "id": "gk-motion-tool",
+    "title": "GK Motion Tool",
+    "collection": "personal",
+    "disciplines": [
+      "ED",
+      "MG",
+      "AD"
+    ],
+    "summary": "I built GK Motion Tool to make GIFs and short video clips for my motion work. I can quickly test a different speed, crop or colour treatment, and work to a specific pixel size or GIF file-size limit.",
+    "cover": {
+      "path": "youtube-gif-maker/key-visual.webp",
+      "label": "A translucent film strip with yellow-green light",
+      "width": 1536,
+      "height": 1024
+    },
+    "keyVisual": {
+      "path": "youtube-gif-maker/key-visual.webp",
+      "label": "A translucent film strip with yellow-green light",
+      "width": 1536,
+      "height": 1024
+    },
+    "gallery": [],
+    "videos": [],
+    "interactive": {
+      "path": "youtube-gif-maker/index.html",
+      "label": "Try GK Motion Tool"
+    },
+    "details": [
+      {
+        "heading": "Why I made it",
+        "text": "I wanted one place to go from a source video to a loop I could use in my portfolio. I often need several versions of the same moment, from a small GIF to a full-size clip."
+      },
+      {
+        "heading": "Use it on this page",
+        "text": "Try the included clip or bring your own file. Trim it, change its speed or direction, adjust the colour and export a GIF, MP4, WebM or MOV. The local version can also search public video pages and download a selected source."
+      },
+      {
+        "heading": "From conversion to editing",
+        "text": "I built separate workspaces for multitrack editing, image editing, cutouts and particles. The timeline mixes video, titles and audio, while a portable project file includes the original media so I can resume the edit later."
+      }
+    ],
+    "skills": {
+      "interactive-design": "I designed the editing flow around the source, preview and export so each version is quick to test.",
+      "visual-design": "I developed a play-and-reverse mark and a film-strip key visual for the tool."
+    },
+    "cardSkills": [
+      "interactive-design"
+    ]
+  },
+  {
     "id": "samurai",
     "title": "Samurai’s Oath",
     "collection": "personal",

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141512">
+  <meta name="description" content="Probeer GK Motion Tool. Zoek video’s, snijd een fragment uit en exporteer het als GIF, MP4, WebM of MOV.">
+  <title>GK Motion Tool</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="delivery-config.js" defer></script>
+  <script src="app-support.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="index.html"><img src="logo.png" width="36" height="36" alt=""> GK Motion Tool</a>
+      <span class="engine" id="engine">Engine laden…</span>
+    </div>
+    <nav class="tool-nav" aria-label="GK Motion gereedschap">
+      <a href="index.html" aria-current="page">Converter</a>
+      <a href="edit.html#montage">Montage</a>
+      <a href="edit.html#afbeelding">Afbeelding</a>
+      <a href="edit.html#uitsnijden">Uitsnijden</a>
+      <a href="edit.html#particles">Particles</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Maak de clip <em>die je nodig hebt.</em></h1>
+      <p>Zoek een video, stel je fragment in en exporteer het als GIF of video.</p>
+    </div>
+    <div class="workspace">
+      <form class="settings" id="studio">
+        <fieldset id="controls">
+          <section class="section">
+            <h2>Bronvideo</h2>
+            <div class="switch" aria-label="Bron kiezen" role="group">
+              <button type="button" class="selected" data-source="link" aria-pressed="true">Video-URL</button>
+              <button type="button" data-source="file" aria-pressed="false">Bestand</button>
+            </div>
+            <div id="link-source">
+              <label for="url">Platform, webpagina of directe videolink</label>
+              <div class="inline">
+                <input id="url" type="url" placeholder="https://…" autocomplete="off" spellcheck="false">
+                <button type="button" class="secondary" id="detect">Zoek video’s</button>
+              </div>
+              <p class="hint" id="source-hint">YouTube, Vimeo, X en andere openbare videobronnen.</p>
+              <div id="matches" hidden>
+                <label for="sources" id="match-count">Gevonden video’s</label>
+                <select id="sources"></select>
+                <div class="actions">
+                  <button type="button" id="preview-source" class="text-button">Bekijk bron</button>
+                  <button type="button" id="source-download" class="text-button">Download bronvideo ↓</button>
+                  <button type="button" class="text-button" id="link-edit">Open in montage ↗</button>
+                </div>
+              </div>
+              <details id="capture">
+                <summary>Video’s vinden op een geopende pagina</summary>
+                <p class="hint">Sleep de knop naar je bladwijzerbalk. Open de pagina, speel de video kort af en klik op de bladwijzer. De tool toont links die de pagina heeft geladen.</p>
+                <a class="text-button bookmark" id="bookmark" href="#">Zoek videobronnen ↗</a>
+              </details>
+            </div>
+            <div id="file-source" hidden>
+              <label for="file">Kies een videobestand</label>
+              <input id="file" type="file" accept="video/*,image/gif,.mkv,.avi,.m4v,.mxf,.mov,.webm">
+              <p class="hint">MP4, MOV, WebM, GIF en meer.</p>
+              <button type="button" class="text-button" id="file-edit">Open in montage ↗</button>
+            </div>
+            <div class="actions audio-export">
+              <select id="audio-format" aria-label="Audioformaat"><option>MP3</option><option>WAV</option><option>M4A</option></select>
+              <button type="button" class="text-button" id="extract-audio">Download alleen audio ↓</button>
+            </div>
+            <button type="button" class="text-button demo" id="demo">Probeer met een voorbeeldclip</button>
+          </section>
+          <section class="section">
+            <h2>Montage</h2>
+            <div class="fields">
+              <div>
+                <label for="start">Starttijd</label>
+                <input id="start" type="text" inputmode="decimal" value="0:00" aria-describedby="start-hint">
+                <p class="hint" id="start-hint">Bijv. 1:24 of 84,5 sec.</p>
+              </div>
+              <div>
+                <label for="duration">Duur van het fragment</label>
+                <div class="input-unit"><input id="duration" type="number" value="3" min="0.25" max="60" step="0.01" required><span>sec</span></div>
+              </div>
+              <div>
+                <label for="speed">Snelheid</label>
+                <div class="input-unit"><input id="speed" type="number" value="1" min="0.125" max="8" step="any" list="speeds" required><span>×</span></div>
+                <datalist id="speeds"><option value="0.25"><option value="0.5"><option value="1"><option value="1.5"><option value="2"><option value="4"><option value="8"></datalist>
+              </div>
+              <label class="check"><input id="reverse" type="checkbox"> Achteruit</label>
+            </div>
+            <p class="hint" id="output-length"></p>
+          </section>
+          <section class="section">
+            <h2>Export</h2>
+            <div class="fields">
+              <div>
+                <label for="format">Formaat</label>
+                <select id="format"><option>GIF</option><option>MP4</option><option>WebM</option><option>MOV</option></select>
+              </div>
+              <div>
+                <label for="fps">Frames per seconde</label>
+                <div class="input-unit"><input id="fps" type="number" value="12" min="1" max="50" required><span>fps</span></div>
+              </div>
+            </div>
+            <div id="gif-options" class="options">
+              <label for="kb">Maximale bestandsgrootte</label>
+              <div class="inline size-row">
+                <div class="input-unit"><input id="kb" type="number" value="800" min="10" max="50000" required><span>KB</span></div>
+                <div class="presets" role="group" aria-label="GIF-groottes">
+                  <button type="button" data-kb="250">250 KB</button>
+                  <button type="button" data-kb="800">800 KB</button>
+                  <button type="button" data-kb="2000">2 MB</button>
+                </div>
+              </div>
+              <p class="hint">De tool verlaagt zo nodig de framerate, het kleurdetail en de automatische resolutie.</p>
+            </div>
+            <div id="video-options" class="video-options options" hidden>
+              <label class="check"><input id="audio" type="checkbox" checked> Geluid behouden</label>
+              <label class="check"><input id="full" type="checkbox"> Hele video</label>
+            </div>
+            <details class="options">
+              <summary>Resolutie en uitsnede</summary>
+              <div class="fields detail-fields">
+                <div>
+                  <label for="canvas">Beeldverhouding</label>
+                  <select id="canvas">
+                    <option value="source">Bronverhouding</option><option value="1080x1080">Vierkant · 1:1</option>
+                    <option value="1080x1920">Verticaal · 9:16</option><option value="1920x1080">Breed · 16:9</option>
+                    <option value="1080x1350">Portret · 4:5</option><option value="custom">Eigen afmetingen</option>
+                  </select>
+                </div>
+                <div id="side-wrap">
+                  <label for="side">Max. langste zijde</label>
+                  <div class="input-unit"><input id="side" type="number" value="480" min="32" max="3840" required><span>px</span></div>
+                </div>
+                <div id="fit-wrap" hidden>
+                  <label for="fit">Plaatsing</label>
+                  <select id="fit"><option value="contain">Volledig beeld</option><option value="cover">Bijsnijden tot kader</option></select>
+                </div>
+                <div id="width-wrap" hidden>
+                  <label for="width">Breedte</label>
+                  <div class="input-unit"><input id="width" type="number" value="480" min="32" max="3840" required><span>px</span></div>
+                </div>
+                <div id="height-wrap" hidden>
+                  <label for="height">Hoogte</label>
+                  <div class="input-unit"><input id="height" type="number" value="480" min="32" max="3840" required><span>px</span></div>
+                </div>
+              </div>
+            </details>
+            <details class="options">
+              <summary>Kleurcorrectie</summary>
+              <div class="fields detail-fields">
+                <label class="range" for="brightness">Helderheid <output for="brightness" id="brightness-value">0</output><input id="brightness" type="range" min="-.5" max=".5" step=".01" value="0"></label>
+                <label class="range" for="contrast">Contrast <output for="contrast" id="contrast-value">1</output><input id="contrast" type="range" min=".25" max="2" step=".01" value="1"></label>
+                <label class="range" for="saturation">Verzadiging <output for="saturation" id="saturation-value">1</output><input id="saturation" type="range" min="0" max="3" step=".01" value="1"></label>
+                <label class="range" for="hue">Tint <output for="hue" id="hue-value">0°</output><input id="hue" type="range" min="-180" max="180" step="1" value="0"></label>
+              </div>
+              <button type="button" class="text-button" id="reset-color">Zet kleurcorrectie terug</button>
+            </details>
+          </section>
+          <button type="submit" class="create" id="create">Exporteer GIF</button>
+        </fieldset>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+      <section class="preview" aria-labelledby="preview-title" id="preview">
+        <div class="preview-head">
+          <h2 id="preview-title">Voorbeeld</h2>
+          <div class="switch preview-switch" role="group" aria-label="Voorbeeld kiezen">
+            <button type="button" data-preview="source" disabled>Bron</button>
+            <button type="button" data-preview="result" class="selected" aria-pressed="true">Export</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div id="source-panel" class="stage-panel" hidden>
+            <video id="video-preview" controls playsinline preload="metadata" hidden></video>
+            <img id="image-preview" alt="GIF-bron" hidden>
+            <iframe id="embed" title="Videovoorbeeld" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+            <div id="source-empty" class="empty" hidden><strong>Open de bronvideo</strong><p>Deze bron wordt op het oorspronkelijke platform afgespeeld.</p></div>
+          </div>
+          <div id="result-panel" class="stage-panel">
+            <div id="empty" class="empty hero-empty">
+              <div>
+                <strong>Je export verschijnt hier</strong>
+                <p>Kies een video en stel je fragment in.</p>
+              </div>
+            </div>
+            <div id="pending" class="empty" hidden><span class="spinner" aria-hidden="true"></span><strong id="pending-label"></strong></div>
+            <img id="result-image" alt="Voorbeeld van geëxporteerde GIF" hidden>
+            <video id="result-video" controls playsinline loop hidden></video>
+            <div id="result-empty" class="empty" hidden><strong>Je bestand staat klaar</strong><p>Download het om het in je videospeler te bekijken.</p></div>
+          </div>
+        </div>
+        <div class="preview-foot">
+          <div id="result-info" class="result-info" hidden>
+            <dl class="stats">
+              <div><dt>Grootte</dt><dd id="out-size"></dd></div>
+              <div><dt>Duur</dt><dd id="out-duration"></dd></div>
+              <div><dt>Resolutie</dt><dd id="out-resolution"></dd></div>
+              <div><dt>Framerate</dt><dd id="out-fps"></dd></div>
+            </dl>
+            <a class="download" id="download" download>↓ Download</a>
+          </div>
+          <div id="source-tools" class="actions" hidden>
+            <a id="open-source" target="_blank" rel="noopener" class="text-button" hidden>Open bron ↗</a>
+            <button id="use-position" type="button" class="text-button" hidden>Gebruik afspeelpositie als starttijd</button>
+          </div>
+        </div>
+        <p id="status" class="sr-only" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
