@@ -1262,7 +1262,7 @@ window.portfolioProjects = [
         "height": 1022
       },
       {
-        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/enhanced_images/Bravilor_SEGO_X_Tease_Thumbnail_001.webp",
+        "path": "ProjectsVisuals/media-____Bravilor_SEGO_X_/Bravilor_SegoX_Thumbnail_Animated_001.gif",
         "label": "Bravilor Bonamat — Sego X — animated teaser",
         "width": 360,
         "height": 205,
