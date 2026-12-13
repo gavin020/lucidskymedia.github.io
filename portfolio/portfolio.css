@@ -24,8 +24,8 @@ p { color:var(--muted); }
 .nav { display:flex;gap:clamp(1rem, 2vw, 2rem);align-items:center; }
 .nav a { font-size:.9rem;font-weight:600;transition:color .2s; }
 .nav a:hover { color:var(--violet); }
-.nav .sketchbook-link { color:var(--violet); border:1px solid currentColor; border-radius:999px; padding:.22rem .7rem; }
-.nav .sketchbook-link:hover { color:var(--ink); }
+.nav .sketchbook-link { color:#171121; background:var(--violet); border-radius:999px; padding:.27rem .78rem; }
+.nav .sketchbook-link:hover { color:#171121; background:var(--ink); }
 img { -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; }
 .artwork-suspended img, .artwork-suspended video[data-artwork-poster] { visibility:hidden; }
 .artwork-print-contact { display:none; }

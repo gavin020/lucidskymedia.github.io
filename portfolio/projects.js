@@ -785,6 +785,12 @@ window.portfolioProjects = [
             "label": "The bear confrontation in a moonlit forest.",
             "width": 5000,
             "height": 3054
+          },
+          {
+            "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/The_BabiesClub_MapMovesMID.webp",
+            "label": "A parchment map marks the route from base camp through Memeland.",
+            "width": 1750,
+            "height": 1750
           }
         ]
       },
@@ -845,6 +851,12 @@ window.portfolioProjects = [
             "label": "The Babies gather around Brett in a scene from the prank film.",
             "width": 1850,
             "height": 1130
+          },
+          {
+            "path": "ProjectsVisuals/media-____BabiesClub/enhanced_images/The_BabiesClub_SUperSaiyan0001.webp",
+            "label": "Brett powers up against a green backdrop in this alternate colour treatment.",
+            "width": 1500,
+            "height": 1500
           }
         ]
       },
@@ -5253,6 +5265,42 @@ window.portfolioProjects = [
             "height": 265
           }
         ]
+      },
+      {
+        "heading": "SuperFunk at Bitterzoet",
+        "text": "For this edition I built the poster around a dancing figure and the musicians below her. Warm stage lighting and scattered sparks carry the eye through the scene.",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____Superfunk/SupeFunk_Flyer_3_Visual_final_005.webp",
+            "label": "The complete SuperFunk poster for Bitterzoet.",
+            "width": 2480,
+            "height": 3508
+          },
+          {
+            "path": "ProjectsVisuals/media-____Superfunk/SupeFunk_Flyer_3_Visual_004.webp",
+            "label": "The full illustration with a dancer above the musicians.",
+            "width": 600,
+            "height": 374
+          },
+          {
+            "path": "ProjectsVisuals/media-____Superfunk/SupeFunk_Flyer_3_Visual_002.webp",
+            "label": "Close-up of the central figure, with raised arms and a sparkling sleeve.",
+            "width": 600,
+            "height": 374
+          },
+          {
+            "path": "ProjectsVisuals/media-____Superfunk/SupeFunk_Flyer_3_Visual_003.webp",
+            "label": "Two musicians picked out in warm stage light.",
+            "width": 600,
+            "height": 374
+          },
+          {
+            "path": "ProjectsVisuals/media-____Superfunk/SupeFunk_Flyer_3_Visual_001.webp",
+            "label": "A detail with silhouettes, scattered lights and a ribbon of colour.",
+            "width": 600,
+            "height": 374
+          }
+        ]
       }
     ]
   },
@@ -7308,6 +7356,132 @@ window.portfolioProjects = [
         "youtube": "https://youtu.be/3NHukiwjkIY",
         "label": "Red background — version 2",
         "portrait": true
+      }
+    ]
+  },
+  {
+    "id": "a-creative-monk-story",
+    "title": "A Creative Monk Story",
+    "collection": "personal",
+    "disciplines": [
+      "AD"
+    ],
+    "summary": "A monk discovers he can turn his ideas into worlds. Through pencil sketches and finished storyboard panels, I explore how that discovery unfolds, from a spark in the dark to a landscape shaped by his imagination.",
+    "cover": {
+      "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_Visual_0004 Thumbnail.card.webp",
+      "label": "The monk races through converging lines.",
+      "width": 776,
+      "height": 380
+    },
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_Visual_0004 Thumbnail.card.webp",
+        "label": "The monk races through converging lines.",
+        "width": 776,
+        "height": 380
+      },
+      {
+        "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_WithPencil_Thumbnail_00.card.webp",
+        "label": "The monk reaches towards a glow.",
+        "width": 776,
+        "height": 378
+      }
+    ],
+    "gallery": [],
+    "videos": [],
+    "sourceFolder": "____A_Creative_Monk_Story",
+    "cardSkills": [
+      "storyboarding",
+      "concept-art"
+    ],
+    "skills": {
+      "storyboarding": "I used the storyboard to pace the monk’s discovery and build the shift from close gestures to a wider world.",
+      "concept-art": "I explored the look of the world through pencil studies, lighting and colour."
+    },
+    "visualSections": [
+      {
+        "heading": "The storyboard",
+        "text": "Follow the story from the first flicker of light to the world the monk begins to make.",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_0001.webp",
+            "label": "A face emerges slowly from the dark.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_WithPencil_Thumbnail_00.webp",
+            "label": "A burst of light interrupts the stillness and draws the monk forward.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_0003.webp",
+            "label": "The monk reaches for a small light that spills across his hands.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_0004.webp",
+            "label": "As the scene opens up, lines and shapes begin taking form around him.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_0005.webp",
+            "label": "Floating fragments and wide gestures give the act of creation momentum.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_00A_Creative_Monk - Storyboard_Visual_006.webp",
+            "label": "Drawn marks give way to a dark landscape punctuated by light.",
+            "width": 1000,
+            "height": 2000
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/A_Creative_Monk - Storyboard_Visual_0007.webp",
+            "label": "The monk stands above the landscape before a final close-up of his hands.",
+            "width": 1000,
+            "height": 2000
+          }
+        ]
+      },
+      {
+        "heading": "Pencil studies",
+        "text": "The original pencil pages show how I explored the framing, movement and expressions.",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_WithPencil_01.webp",
+            "label": "Pencil frames test how long to hold on the monk’s first expression.",
+            "width": 1680,
+            "height": 1120
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_WithPencil_02.webp",
+            "label": "Dark hatching and directional lines map the action between frames.",
+            "width": 1267,
+            "height": 1900
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_WithPencil_03.webp",
+            "label": "Loose frames explore the monk’s approach and reach.",
+            "width": 1680,
+            "height": 1120
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/A_Creative_Monk - Storyboard_WithPencil_04.webp",
+            "label": "An early layout alternates wide action with close gestures.",
+            "width": 1680,
+            "height": 1120
+          },
+          {
+            "path": "ProjectsVisuals/media-____A_Creative_Monk_Story/enhanced_images/95907416474825.562ac732068ee.webp",
+            "label": "A close pencil study of two open hands pushing into the frame.",
+            "width": 1680,
+            "height": 1120
+          }
+        ]
       }
     ]
   }
