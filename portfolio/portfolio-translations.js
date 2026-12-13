@@ -1,6 +1,9 @@
 window.portfolioI18n = {
   "nl": {
     "interface": {
+      "Sketchbook": "Schetsboek",
+      "Portfolio artwork": "Beelden uit het portfolio",
+      "Please email me to request an image or permission to reuse it.": "Wil je graag een afbeelding gebruiken of ontvangen? Stuur me dan een e-mail.",
       "Browse sketches": "Blader door schetsen",
       "Previous sketch": "Vorige schets",
       "Next sketch": "Volgende schets",
@@ -1581,6 +1584,9 @@ window.portfolioI18n = {
   },
   "es": {
     "interface": {
+      "Sketchbook": "Cuaderno de bocetos",
+      "Portfolio artwork": "Imágenes del portafolio",
+      "Please email me to request an image or permission to reuse it.": "Escríbeme por correo para pedir una imagen o solicitar permiso para usarla.",
       "Browse sketches": "Explorar bocetos",
       "Previous sketch": "Boceto anterior",
       "Next sketch": "Boceto siguiente",

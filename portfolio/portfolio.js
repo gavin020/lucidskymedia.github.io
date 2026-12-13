@@ -213,8 +213,35 @@ function element(tag, className = '', content = '') {
   return node;
 }
 
+const suspendedArtworkSources = new WeakMap();
+const artworkSelector = 'img, video[poster], video[data-artwork-poster]';
+
 function assetUrl(path) {
-  return path.split('/').map(encodeURIComponent).join('/');
+  const url = path.split('/').map(encodeURIComponent).join('/');
+  return /(?:^|\/)(?:media-)?______SKETCHES\//.test(path) ? url + '?art=20261213e' : url;
+}
+
+function suspendArtwork(node) {
+  if (suspendedArtworkSources.has(node)) return;
+  const attributes = node.matches('video') ? ['poster'] : ['srcset', 'src'];
+  const sources = attributes.filter(name => node.hasAttribute(name)).map(name => [name, node.getAttribute(name)]);
+  if (!sources.length) return;
+  suspendedArtworkSources.set(node, sources);
+  sources.forEach(([name]) => node.removeAttribute(name));
+}
+
+function syncArtworkVisibility(hidden = document.hidden) {
+  for (const node of document.querySelectorAll(artworkSelector)) {
+    if (hidden) {
+      suspendArtwork(node);
+      continue;
+    }
+    const sources = suspendedArtworkSources.get(node);
+    if (!sources) continue;
+    sources.forEach(([name, value]) => node.setAttribute(name, value));
+    suspendedArtworkSources.delete(node);
+  }
+  document.documentElement.classList.toggle('artwork-suspended', hidden);
 }
 
 function link(text, href, className = '') {
@@ -227,6 +254,7 @@ function image(asset, { alt = asset.label, eager = false } = {}) {
   if (reducedMotion.matches && asset.poster) asset = asset.poster;
   const node = element('img');
   node.alt = alt;
+  node.draggable = false;
   node.loading = eager ? 'eager' : 'lazy';
   node.decoding = 'async';
   if (asset.width && asset.height) {
@@ -234,6 +262,7 @@ function image(asset, { alt = asset.label, eager = false } = {}) {
     node.height = asset.height;
   }
   node.src = assetUrl(asset.path);
+  if (document.hidden) suspendArtwork(node);
   return node;
 }
 
@@ -907,7 +936,11 @@ function localMotionStage(item, poster, { opening = true } = {}) {
   video.loop = true;
   video.preload = 'metadata';
   video.setAttribute('aria-label', item.label);
-  if (poster) video.poster = assetUrl(poster.path);
+  if (poster) {
+    video.poster = assetUrl(poster.path);
+    video.dataset.artworkPoster = '';
+    if (document.hidden) suspendArtwork(video);
+  }
   video.src = assetUrl(item.path);
   screen.append(video);
   const caption = element('figcaption', 'motion-caption');
@@ -1638,10 +1671,10 @@ document.addEventListener('keydown', event => {
 function showImagePermission(photo, track = false) {
   if (document.querySelector('dialog[open]:not(.sketch-viewer)')) return;
   const dialog = document.querySelector('#image-permission');
-  const project = byId.get(activeCase)?.title || byId.get(photo.closest('[data-project]')?.dataset.project)?.title || 'Portfolio';
-  const title = photo.dataset.sketchTitle;
-  const asset = title || photo.getAttribute('src')?.split('/').pop() || photo.alt;
-  if (track) {
+  const title = photo?.dataset.sketchTitle;
+  if (track && photo) {
+    const project = byId.get(activeCase)?.title || byId.get(photo.closest('[data-project]')?.dataset.project)?.title || 'Portfolio';
+    const asset = title || photo.getAttribute('src')?.split('/').pop()?.split('?')[0] || photo.alt;
     const counts = readPortfolioData('save-requests', {});
     const key = JSON.stringify([project, photo.dataset.sketchId || asset]);
     counts[key] = { project, asset, count: (counts[key]?.count || 0) + 1 };
@@ -1649,7 +1682,7 @@ function showImagePermission(photo, track = false) {
   }
   dialog.querySelector('#image-permission-message').textContent = tr(title
     ? 'If you’d like to save or reuse this sketch, please email me about it.'
-    : 'If you’d like to save or reuse this image, please ask me first.');
+    : 'Please email me to request an image or permission to reuse it.');
   dialog.querySelector('a').href = 'mailto:Gavin.kempenaar@gmail.com' + (title ? '?subject=' + encodeURIComponent(title) : '');
   dialog.showModal();
 }
@@ -1678,24 +1711,53 @@ document.addEventListener('contextmenu', event => {
   showImagePermission(photo, true);
 });
 
-let sketchPress;
-function clearSketchPress(event) {
-  if (!sketchPress || sketchPress.id !== event.pointerId) return;
-  clearTimeout(sketchPress.timer);
-  sketchPress = null;
+document.addEventListener('dragstart', event => {
+  if (event.target.closest('img')) event.preventDefault();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey ||
+      !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 's' ||
+      event.target.closest('input, textarea, select, [contenteditable]') || !document.querySelector('img[src]')) return;
+  event.preventDefault();
+  if (!event.repeat) showImagePermission(document.querySelector('.sketch-viewer[open] img'));
+});
+
+document.addEventListener('keyup', event => {
+  if (event.key === 'PrintScreen' && !document.hidden && document.querySelector('img[src]')) {
+    showImagePermission(document.querySelector('.sketch-viewer[open] img'));
+  }
+});
+
+let artworkPress;
+function clearArtworkPress(event) {
+  if (!artworkPress || (event && artworkPress.id !== event.pointerId)) return;
+  clearTimeout(artworkPress.timer);
+  artworkPress = null;
 }
 document.addEventListener('pointerdown', event => {
-  const photo = event.target.closest('img[data-sketch-id]');
+  const photo = event.target.closest('img');
   if (!photo || event.pointerType !== 'touch' || !event.isPrimary) return;
-  sketchPress = {
+  clearArtworkPress();
+  artworkPress = {
     id: event.pointerId, x: event.clientX, y: event.clientY,
     timer: setTimeout(() => {
-      sketchPress = null;
-      if (photo.isConnected) showImagePermission(photo, true);
+      artworkPress = null;
+      if (photo.isConnected && !document.hidden) showImagePermission(photo, true);
     }, 600),
   };
 });
 document.addEventListener('pointermove', event => {
-  if (sketchPress && Math.hypot(event.clientX - sketchPress.x, event.clientY - sketchPress.y) > 10) clearSketchPress(event);
+  if (artworkPress && Math.hypot(event.clientX - artworkPress.x, event.clientY - artworkPress.y) > 10) clearArtworkPress(event);
 });
-for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, clearSketchPress);
+for (const type of ['pointerup', 'pointercancel', 'pointerout']) document.addEventListener(type, clearArtworkPress);
+document.addEventListener('visibilitychange', () => {
+  clearArtworkPress();
+  syncArtworkVisibility();
+});
+window.addEventListener('pagehide', () => {
+  clearArtworkPress();
+  syncArtworkVisibility(true);
+});
+window.addEventListener('pageshow', () => syncArtworkVisibility());
+syncArtworkVisibility();
