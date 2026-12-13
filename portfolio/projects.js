@@ -5054,6 +5054,72 @@ window.portfolioProjects = [
     "sourceFolder": "____McDonalds"
   },
   {
+    "id": "mcdonalds-big-mac-mashup",
+    "title": "McDonald’s — Big Mac vs. Big Mac",
+    "collection": "commercial",
+    "disciplines": [
+      "AN"
+    ],
+    "sourceFolder": "____McDonalds_BigMac_vs_Bigmac",
+    "summary": "McDonald’s Big Mac Mash Up put two Big Macs head to head. Fans could build their own animated GIFs from a library of burgers, backgrounds, effects and beats, then challenge a friend and let people vote for their favourite.",
+    "cover": {
+      "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_005_Thumbnail.webp",
+      "label": "Big Mac versus Big Mac title card",
+      "width": 560,
+      "height": 480
+    },
+    "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_002.webp",
+        "label": "Two fan-made GIFs go head to head in the voting arena",
+        "width": 560,
+        "height": 480
+      },
+      {
+        "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_001.webp",
+        "label": "The arena background with a star field and perspective grid",
+        "width": 810,
+        "height": 754
+      },
+      {
+        "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_004.webp",
+        "label": "Voting screen with two burger mashups",
+        "width": 560,
+        "height": 480
+      },
+      {
+        "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_003.webp",
+        "label": "The Super vs. Awesome campaign opener",
+        "width": 700,
+        "height": 447
+      },
+      {
+        "path": "ProjectsVisuals/media-____McDonalds_BigMac_vs_Bigmac/McDonalds_BigMac_Visual_008.webp",
+        "label": "A matchup with two different takes on the Big Mac",
+        "width": 560,
+        "height": 480
+      }
+    ],
+    "videos": [
+      {
+        "youtube": "https://youtu.be/uAS5brKyckI",
+        "label": "Big Mac Mash Up — case film"
+      }
+    ],
+    "details": [
+      {
+        "heading": "My animation work",
+        "text": "I contributed digital animation for the experience, working on the backgrounds and characters that appeared in the mashups."
+      }
+    ],
+    "projectLinks": [
+      {
+        "url": "https://www.behance.net/gallery/16405709/Macdonalds-BigMac-Mashup",
+        "label": "Big Mac Mash Up · Behance"
+      }
+    ]
+  },
+  {
     "id": "vichy",
     "title": "Vichy — Sun Fun",
     "collection": "commercial",

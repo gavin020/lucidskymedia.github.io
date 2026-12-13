@@ -1637,7 +1637,17 @@ window.portfolioI18n = {
       "Tyson 2.0 — Edit 1": "Tyson 2.0 — Montage 1",
       "Tyson 2.0 — Edit 2": "Tyson 2.0 — Montage 2",
       "Tyson 2.0 — Edit 3": "Tyson 2.0 — Montage 3",
-      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Open elke montage op YouTube vanaf het eigen startpunt. YouTube hanteert een leeftijdsbeperking voor deze video."
+      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Open elke montage op YouTube vanaf het eigen startpunt. YouTube hanteert een leeftijdsbeperking voor deze video.",
+      "McDonald’s Big Mac Mash Up put two Big Macs head to head. Fans could build their own animated GIFs from a library of burgers, backgrounds, effects and beats, then challenge a friend and let people vote for their favourite.": "In McDonald’s Big Mac Mash Up namen twee Big Macs het tegen elkaar op. Fans konden hun eigen geanimeerde GIF maken met burgers, achtergronden, effecten en beats. Daarna daagden ze een vriend uit en kon het publiek op zijn favoriet stemmen.",
+      "Big Mac versus Big Mac title card": "Titelbeeld van Big Mac versus Big Mac",
+      "Two fan-made GIFs go head to head in the voting arena": "Twee GIF’s van fans nemen het tegen elkaar op in de stemarena",
+      "The arena background with a star field and perspective grid": "De arena-achtergrond met een sterrenveld en een raster in perspectief",
+      "Voting screen with two burger mashups": "Stemscherm met twee burgermashups",
+      "The Super vs. Awesome campaign opener": "Het openingsbeeld van de Super vs. Awesome-campagne",
+      "A matchup with two different takes on the Big Mac": "Een duel tussen twee verschillende versies van de Big Mac",
+      "Big Mac Mash Up — case film": "Big Mac Mash Up — casefilm",
+      "My animation work": "Mijn animatiewerk",
+      "I contributed digital animation for the experience, working on the backgrounds and characters that appeared in the mashups.": "Ik werkte aan de digitale animatie voor de ervaring, waaronder de achtergronden en personages die in de mashups terugkwamen."
     }
   },
   "es": {
@@ -3251,7 +3261,17 @@ window.portfolioI18n = {
       "Tyson 2.0 — Edit 1": "Tyson 2.0 — Montaje 1",
       "Tyson 2.0 — Edit 2": "Tyson 2.0 — Montaje 2",
       "Tyson 2.0 — Edit 3": "Tyson 2.0 — Montaje 3",
-      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Abre cada montaje en YouTube desde su propio punto de inicio. YouTube aplica una restricción de edad a este vídeo."
+      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Abre cada montaje en YouTube desde su propio punto de inicio. YouTube aplica una restricción de edad a este vídeo.",
+      "McDonald’s Big Mac Mash Up put two Big Macs head to head. Fans could build their own animated GIFs from a library of burgers, backgrounds, effects and beats, then challenge a friend and let people vote for their favourite.": "En Big Mac Mash Up de McDonald’s, dos Big Macs se enfrentaban. Los fans podían crear su propio GIF animado con hamburguesas, fondos, efectos y ritmos, retar a un amigo y dejar que el público votara por su favorito.",
+      "Big Mac versus Big Mac title card": "Cartela de Big Mac contra Big Mac",
+      "Two fan-made GIFs go head to head in the voting arena": "Dos GIF creados por fans se enfrentan en la arena de votación",
+      "The arena background with a star field and perspective grid": "El fondo de la arena con un campo de estrellas y una cuadrícula en perspectiva",
+      "Voting screen with two burger mashups": "Pantalla de votación con dos versiones de la hamburguesa",
+      "The Super vs. Awesome campaign opener": "La apertura de la campaña Super contra Awesome",
+      "A matchup with two different takes on the Big Mac": "Un duelo entre dos versiones distintas del Big Mac",
+      "Big Mac Mash Up — case film": "Big Mac Mash Up — vídeo del proyecto",
+      "My animation work": "Mi trabajo de animación",
+      "I contributed digital animation for the experience, working on the backgrounds and characters that appeared in the mashups.": "Contribuí a la animación digital de la experiencia, trabajando en los fondos y personajes que aparecían en las mezclas."
     }
   },
   "en": {
