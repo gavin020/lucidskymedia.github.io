@@ -1112,6 +1112,83 @@ function sketchFeedback(sketch) {
   return details;
 }
 
+function sketchImage(item, eager = false) {
+  const photo = image(item, { alt: item.text || item.title, eager });
+  photo.draggable = false;
+  photo.dataset.sketchTitle = item.title;
+  photo.dataset.sketchId = item.sketchId;
+  return photo;
+}
+
+function createSketchViewer() {
+  const dialog = element('dialog', 'sketch-viewer');
+  const header = element('header', 'sketch-viewer-header');
+  const title = element('h2', 'sketch-viewer-title');
+  title.id = 'sketch-viewer-title';
+  title.setAttribute('aria-live', 'polite');
+  dialog.setAttribute('aria-labelledby', title.id);
+  const close = element('button', 'discipline-chip', 'Close');
+  close.type = 'button';
+  close.autofocus = true;
+  close.addEventListener('click', () => dialog.close());
+  header.append(title, close);
+  const stage = element('div', 'sketch-viewer-stage');
+  const footer = element('footer', 'sketch-viewer-footer');
+  const description = element('p', 'sketch-viewer-description');
+  const navigation = element('div', 'sketch-viewer-navigation');
+  navigation.setAttribute('role', 'group');
+  navigation.setAttribute('aria-label', tr('Browse sketches'));
+  let items = [];
+  let current = 0;
+  let opener;
+  let pointerStartedOutside = false;
+
+  function show(index) {
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    title.textContent = item.title;
+    description.textContent = item.text || '';
+    description.hidden = !item.text;
+    stage.replaceChildren(sketchImage(item, true));
+    navigation.hidden = items.length < 2;
+  }
+
+  for (const [label, step] of [['Previous sketch', -1], ['Next sketch', 1]]) {
+    const button = element('button', 'discipline-chip', label);
+    button.type = 'button';
+    button.addEventListener('click', () => show(current + step));
+    navigation.append(button);
+  }
+  footer.append(description, navigation);
+  dialog.append(header, stage, footer);
+  dialog.addEventListener('keydown', event => {
+    if (items.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  dialog.addEventListener('pointerdown', event => {
+    pointerStartedOutside = event.target === dialog;
+  });
+  dialog.addEventListener('click', event => {
+    if (pointerStartedOutside && event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    opener?.focus({ preventScroll: true });
+    stage.replaceChildren();
+  });
+  caseMediaCleanup.push(() => { if (dialog.open) dialog.close(); });
+  return {
+    dialog,
+    open(sketches, item, trigger) {
+      items = sketches;
+      opener = trigger;
+      show(items.indexOf(item));
+      dialog.showModal();
+    },
+  };
+}
+
 function renderSketchbook(project) {
   const section = element('section', 'case-section sketchbook');
   section.append(element('h2', '', 'Sketches'));
@@ -1124,18 +1201,22 @@ function renderSketchbook(project) {
   filters.setAttribute('role', 'group');
   filters.setAttribute('aria-label', tr('Filter sketches by colour'));
   const groups = new Map();
+  const displayOrder = sketchGroups.flatMap(([kind]) => sketches.filter(item => item.kind === kind));
+  const viewer = createSketchViewer();
+  let selectedKind = '';
   function addFilter(label, kind = '') {
     const filter = element('button', 'discipline-chip', label);
     filter.type = 'button';
     filter.setAttribute('aria-pressed', String(kind === ''));
     filter.addEventListener('click', () => {
+      selectedKind = kind;
       for (const [name, group] of groups) group.hidden = Boolean(kind && name !== kind);
       for (const button of filters.children) button.setAttribute('aria-pressed', String(button === filter));
     });
     filters.append(filter);
   }
   addFilter('All sketches');
-  section.append(filters, element('p', 'sketch-storage-note', 'Ratings and comments are saved in this browser.'));
+  section.append(filters, element('p', 'sketch-storage-note', 'Ratings and comments are saved in this browser.'), viewer.dialog);
   for (const [kind, label] of sketchGroups) {
     const items = sketches.filter(item => item.kind === kind);
     if (!items.length) continue;
@@ -1146,10 +1227,17 @@ function renderSketchbook(project) {
     addFilter(label, kind);
     for (const item of items) {
       const figure = element('figure', 'sketch-card');
-      const photo = image(item, { alt: item.text || item.title });
-      photo.draggable = false;
-      photo.dataset.sketchTitle = item.title;
-      photo.dataset.sketchId = item.sketchId;
+      const photo = sketchImage(item);
+      const enlarge = element('button', 'sketch-enlarge');
+      enlarge.type = 'button';
+      enlarge.setAttribute('aria-label', format('View {title} larger', { title: item.title }));
+      const icon = element('span', 'sketch-enlarge-icon', '⤢');
+      icon.setAttribute('aria-hidden', 'true');
+      enlarge.append(photo, icon);
+      enlarge.addEventListener('click', () => {
+        if (document.querySelector('dialog[open]')) return;
+        viewer.open(selectedKind ? items : displayOrder, item, enlarge);
+      });
       const caption = element('figcaption');
       caption.append(element('h4', '', item.title));
       if (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
@@ -1165,7 +1253,7 @@ function renderSketchbook(project) {
       ask.type = 'button';
       ask.addEventListener('click', () => showImagePermission(photo));
       caption.append(ask, sketchFeedback(item));
-      figure.append(photo, caption);
+      figure.append(enlarge, caption);
       grid.append(figure);
     }
     section.append(group);
@@ -1548,7 +1636,7 @@ document.addEventListener('keydown', event => {
 });
 
 function showImagePermission(photo, track = false) {
-  if (document.querySelector('dialog[open]')) return;
+  if (document.querySelector('dialog[open]:not(.sketch-viewer)')) return;
   const dialog = document.querySelector('#image-permission');
   const project = byId.get(activeCase)?.title || byId.get(photo.closest('[data-project]')?.dataset.project)?.title || 'Portfolio';
   const title = photo.dataset.sketchTitle;

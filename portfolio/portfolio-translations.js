@@ -1,6 +1,10 @@
 window.portfolioI18n = {
   "nl": {
     "interface": {
+      "Browse sketches": "Blader door schetsen",
+      "Previous sketch": "Vorige schets",
+      "Next sketch": "Volgende schets",
+      "View {title} larger": "Bekijk {title} op groter formaat",
       "Open in a separate tab ↗": "Open in een apart tabblad ↗",
       "Tool": "Tool",
       "AI projects": "AI-projecten",
@@ -1577,6 +1581,10 @@ window.portfolioI18n = {
   },
   "es": {
     "interface": {
+      "Browse sketches": "Explorar bocetos",
+      "Previous sketch": "Boceto anterior",
+      "Next sketch": "Boceto siguiente",
+      "View {title} larger": "Ampliar {title}",
       "Open in a separate tab ↗": "Abrir en otra pestaña ↗",
       "Tool": "Herramienta",
       "AI projects": "Proyectos con IA",
