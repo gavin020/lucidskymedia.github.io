@@ -358,6 +358,69 @@ function setupColorClock() {
   apply();
 }
 
+function setupSiteMenu() {
+  const header = document.querySelector('.site-header');
+  const button = header.querySelector('.menu-toggle');
+  const menu = header.querySelector('#site-menu');
+  const compact = matchMedia('(max-width: 1180px)');
+  function setOpen(open) {
+    header.toggleAttribute('data-menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+  header.classList.add('site-menu-ready');
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') === 'false'));
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!header.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (!compact.matches || event.key !== 'Escape' || event.defaultPrevented ||
+        !header.hasAttribute('data-menu-open') || document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    setOpen(false);
+    button.focus({ preventScroll: true });
+  });
+  compact.addEventListener('change', () => setOpen(false));
+}
+
+function animateSiteIcon() {
+  const icon = document.querySelector('#site-icon');
+  if (!icon || reducedMotion.matches || document.hidden || location.protocol === 'file:') return;
+  const source = icon.getAttribute('href');
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const drawing = canvas.getContext('2d');
+  if (!drawing) return;
+  const artwork = new Image();
+  artwork.addEventListener('load', () => {
+    const start = performance.now();
+    let last = -Infinity;
+    function tick(now) {
+      const progress = (now - start) / 850;
+      if (progress >= 1 || document.hidden || reducedMotion.matches) {
+        icon.href = source;
+        return;
+      }
+      if (now - last >= 65) {
+        last = now;
+        const ease = progress * progress * (3 - 2 * progress);
+        drawing.clearRect(0, 0, 64, 64);
+        drawing.save();
+        drawing.translate(32, 32);
+        drawing.rotate(ease * Math.PI * 2);
+        drawing.drawImage(artwork, -32, -32, 64, 64);
+        drawing.restore();
+        icon.href = canvas.toDataURL('image/png');
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }, { once: true });
+  artwork.src = source;
+}
+
 function readFilters() {
   const params = new URLSearchParams(location.search);
   const discipline = params.get('discipline');
@@ -1300,7 +1363,7 @@ const worldChapters = [
   [100, 'At the very bottom, the Babies are asleep. This is where they’ll wake up and where their adventures begin.'],
 ];
 
-function renderBabiesWorld(art) {
+function renderBabiesWorld(art, tracks) {
   const section = element('section', 'case-section babies-world');
   const windowFrame = element('div', 'babies-world-window');
   const visual = image(art);
@@ -1316,11 +1379,13 @@ function renderBabiesWorld(art) {
   play.type = 'button';
   const captions = element('p', 'babies-world-caption');
   const transcript = element('details', 'babies-world-transcript');
-  const synth = window.speechSynthesis;
-  const localeCode = { en: 'en-US', nl: 'nl-NL', es: 'es-ES' }[language];
+  const track = tracks[language] || tracks.en;
+  const audio = new Audio(assetUrl(track.path));
+  audio.preload = 'none';
   let running = false;
   let sequence = 0;
   let frame = 0;
+  let visibleChapter = -1;
   function pan(value) {
     position.value = value;
     windowFrame.style.setProperty('--world-position', value + '%');
@@ -1328,67 +1393,73 @@ function renderBabiesWorld(art) {
   function stop() {
     sequence++;
     cancelAnimationFrame(frame);
-    if (running) synth.cancel();
     running = false;
+    audio.pause();
     play.textContent = tr('Play narration');
   }
-  function glide(target) {
-    cancelAnimationFrame(frame);
-    if (reducedMotion.matches) {
-      pan(target);
-      return;
-    }
-    const from = Number(position.value);
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min(1, (now - start) / 4200);
-      const ease = progress * progress * (3 - 2 * progress);
-      pan(from + (target - from) * ease);
-      if (progress < 1) frame = requestAnimationFrame(step);
-    }
-    frame = requestAnimationFrame(step);
-  }
-  function narrate(index, run) {
-    if (index >= worldChapters.length) {
-      pan(100);
-      running = false;
-      play.textContent = tr('Play narration');
-      return;
-    }
+  function syncFrame() {
+    if (!running) return;
+    const time = audio.currentTime;
+    let index = 0;
+    while (index + 1 < track.starts.length && time >= track.starts[index + 1]) index++;
     const [target, text] = worldChapters[index];
-    captions.textContent = tr(text);
-    const utterance = new SpeechSynthesisUtterance(tr(text));
-    utterance.lang = localeCode;
-    utterance.rate = 0.9;
-    utterance.onstart = () => { if (sequence === run) glide(target); };
-    utterance.onend = () => { if (sequence === run) narrate(index + 1, run); };
-    utterance.onerror = () => {
-      if (sequence !== run) return;
-      stop();
-      captions.textContent = tr('Narration is unavailable. You can explore with the slider and read the story below.');
-    };
-    synth.speak(utterance);
+    if (index !== visibleChapter) {
+      visibleChapter = index;
+      captions.textContent = tr(text);
+    }
+    const start = track.starts[index];
+    const end = track.starts[index + 1] ?? audio.duration;
+    const travelTime = Number.isFinite(end) ? Math.min(4.2, Math.max(.25, end - start)) : 4.2;
+    const progress = reducedMotion.matches ? 1 : Math.min(1, (time - start) / travelTime);
+    const ease = progress * progress * (3 - 2 * progress);
+    const from = worldChapters[Math.max(0, index - 1)][0];
+    pan(from + (target - from) * ease);
+    frame = requestAnimationFrame(syncFrame);
   }
-  play.hidden = !synth || !window.SpeechSynthesisUtterance;
+  function unavailable() {
+    stop();
+    captions.textContent = tr('Narration is unavailable. You can explore with the slider and read the story below.');
+  }
+  audio.addEventListener('ended', () => {
+    stop();
+    pan(100);
+  });
+  audio.addEventListener('error', () => { if (running) unavailable(); });
   play.addEventListener('click', () => {
     if (running) {
       stop();
       return;
     }
+    audio.currentTime = 0;
     pan(0);
+    visibleChapter = -1;
     running = true;
     play.textContent = tr('Stop narration');
-    narrate(0, ++sequence);
+    const run = ++sequence;
+    audio.play().then(() => {
+      if (sequence === run) syncFrame();
+    }).catch(() => {
+      if (sequence === run) unavailable();
+    });
   });
   position.addEventListener('input', () => {
     stop();
     pan(Number(position.value));
     captions.textContent = '';
   });
-  caseMediaCleanup.push(stop);
+  caseMediaCleanup.push(() => {
+    stop();
+    audio.removeAttribute('src');
+    audio.load();
+  });
   pan(0);
   controls.append(play, positionLabel);
   transcript.append(element('summary', '', 'Read the story'), ...worldChapters.map(([, text]) => element('p', '', text)));
+  if (language === 'nl') {
+    const credit = element('p', 'babies-world-credit', 'Synthetic narration made with Piper using speech data from');
+    credit.append(' ', link('Multilingual LibriSpeech (CC BY 4.0)', 'https://www.openslr.org/94/'));
+    transcript.append(credit);
+  }
   section.append(element('h2', '', 'From Memeland to the jungle'), element('p', '', 'Follow the illustration from the world above to the nursery where the Babies’ adventures begin.'), windowFrame, controls, captions, transcript);
   return section;
 }
@@ -1469,8 +1540,8 @@ function buildCase(project, state) {
     overview.append(references);
   }
   content.append(overview);
-  if (project.worldVisual) {
-    const world = renderBabiesWorld(project.worldVisual);
+  if (project.worldVisual && project.worldNarration) {
+    const world = renderBabiesWorld(project.worldVisual, project.worldNarration);
     content.append(world);
     projectSections.push(['Explore the world', world]);
   }
@@ -1624,7 +1695,9 @@ function renderRoute({ initial = false } = {}) {
   }
 }
 
+setupSiteMenu();
 setupColorClock();
+animateSiteIcon();
 setupWork();
 setupProfile();
 document.querySelector('#local-playback-note').hidden = location.protocol !== 'file:';
@@ -1663,7 +1736,7 @@ window.addEventListener('popstate', () => {
 });
 window.addEventListener('hashchange', () => renderRoute());
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && activeCase && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
+  if (event.key === 'Escape' && !event.defaultPrevented && activeCase && !document.fullscreenElement && !document.querySelector('dialog[open]')) {
     casePage.querySelector('[data-case-back]').click();
   }
 });

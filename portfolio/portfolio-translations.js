@@ -1,6 +1,8 @@
 window.portfolioI18n = {
   "nl": {
     "interface": {
+      "Menu": "Menu",
+      "Synthetic narration made with Piper using speech data from": "De synthetische stem is gemaakt met Piper en spraakdata van",
       "Sketchbook": "Schetsboek",
       "SketchBook": "Schetsboek",
       "Portfolio artwork": "Beelden uit het portfolio",
@@ -1615,6 +1617,7 @@ window.portfolioI18n = {
   },
   "es": {
     "interface": {
+      "Menu": "Menú",
       "Sketchbook": "Cuaderno de bocetos",
       "SketchBook": "Cuaderno de bocetos",
       "Portfolio artwork": "Imágenes del portafolio",

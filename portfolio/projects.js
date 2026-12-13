@@ -947,6 +947,32 @@ window.portfolioProjects = [
     ],
     "skills": {
       "ai": "I brought AI into the production workflow in 2025 and pitched a roadmap for developing the world and its community."
+    },
+    "worldNarration": {
+      "en": {
+        "path": "portfolio-media/babies-world-en.mp3",
+        "starts": [
+          0.0,
+          8.524,
+          15.62
+        ]
+      },
+      "nl": {
+        "path": "portfolio-media/babies-world-nl.mp3",
+        "starts": [
+          0.0,
+          11.194,
+          20.31
+        ]
+      },
+      "es": {
+        "path": "portfolio-media/babies-world-es.mp3",
+        "starts": [
+          0.0,
+          7.7,
+          14.024
+        ]
+      }
     }
   },
   {

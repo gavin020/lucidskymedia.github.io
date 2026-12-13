@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100f14">
+  <link id="site-icon" rel="icon" type="image/png" sizes="64x64" href="portfolio-media/gk-icon.png">
   <meta name="description" content="Portfolio of Gavin Kempenaar, an independent creative near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
   <title>Gavin Kempenaar | Independent Creative Portfolio</title>
   <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
@@ -27,32 +28,35 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=20261213f">
-  <script defer src="projects.js?v=20261213f"></script>
-  <script defer src="portfolio-translations.js?v=20261213f"></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261213g">
+  <script defer src="projects.js?v=20261213g"></script>
+  <script defer src="portfolio-translations.js?v=20261213g"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
-  <script defer src="portfolio.js?v=20261213e"></script>
+  <script defer src="portfolio.js?v=20261213g"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#work">Skip to projects</a>
-  <header class="container topbar" id="top">
-    <a class="mark" aria-label="Gavin Kempenaar homepage" href="#top">GAVIN<span>.</span>KEMPENAAR</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#personal-universe">Personal Work</a>
-      <a class="sketchbook-link" href="#project/sketches">SketchBook</a>
-      <a href="?role=experiments-ai#work">Experiments &amp; AI</a>
-      <a href="#about">About &amp; CVs</a>
-      <select class="language-switch" id="language-switch" aria-label="Website language">
-        <option value="en" lang="en">English</option>
-        <option value="nl" lang="nl">Nederlands</option>
-        <option value="es" lang="es">Español</option>
-      </select>
-      <button type="button" class="theme-button" id="theme-button"><span class="theme-swatch" aria-hidden="true"></span>Change color</button>
-      <button type="button" class="settings-trigger" data-project-settings hidden>Projectinstellingen</button>
-    </nav>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="mark" aria-label="Gavin Kempenaar homepage" href="#top"><img class="mark-icon" src="portfolio-media/gk-icon.png" width="32" height="32" alt="" draggable="false"><span class="mark-name">GAVIN<span>.</span>KEMPENAAR</span></a>
+      <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false"><span class="menu-glyph" aria-hidden="true"></span><span>Menu</span></button>
+      <nav class="nav" id="site-menu" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#personal-universe">Personal Work</a>
+        <a class="sketchbook-link" href="#project/sketches">SketchBook</a>
+        <a href="?role=experiments-ai#work">Experiments &amp; AI</a>
+        <a href="#about">About &amp; CVs</a>
+        <select class="language-switch" id="language-switch" aria-label="Website language">
+          <option value="en" lang="en">English</option>
+          <option value="nl" lang="nl">Nederlands</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+        <button type="button" class="theme-button" id="theme-button"><span class="theme-swatch" aria-hidden="true"></span>Change color</button>
+        <button type="button" class="settings-trigger" data-project-settings hidden>Projectinstellingen</button>
+      </nav>
+    </div>
   </header>
   <p class="container local-playback-note" id="local-playback-note" lang="nl" hidden>
     Dubbelklik in Finder op <strong>Start Portfolio.command</strong> om de ingebouwde videospelers te gebruiken.
