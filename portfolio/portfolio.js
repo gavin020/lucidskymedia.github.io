@@ -63,9 +63,9 @@ function localizedProject(value, key = '') {
   if (Array.isArray(value)) return value.map(item => localizedProject(item, key));
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([field, item]) =>
-      [field, localizedProject(item, key === 'skills' ? 'skillText' : field)]));
+      [field, localizedProject(item, key === 'skills' ? 'skillText' : field === 'title' && value.sketchId ? 'sketchTitle' : field)]));
   }
-  const translatable = ['label', 'summary', 'status', 'text', 'heading', 'note', 'skillText'];
+  const translatable = ['label', 'summary', 'status', 'text', 'heading', 'note', 'skillText', 'sketchTitle'];
   return translatable.includes(key) && typeof value === 'string' ? catalogText[value] ?? value : value;
 }
 
@@ -1120,20 +1120,38 @@ function renderSketchbook(project) {
     section.append(element('p', '', 'Sketches from my notebooks and digital pages will appear here over time.'));
     return section;
   }
-  section.append(element('p', '', 'Ratings and comments are saved in this browser.'));
+  const filters = element('div', 'sketch-filters');
+  filters.setAttribute('role', 'group');
+  filters.setAttribute('aria-label', tr('Filter sketches by colour'));
+  const groups = new Map();
+  function addFilter(label, kind = '') {
+    const filter = element('button', 'discipline-chip', label);
+    filter.type = 'button';
+    filter.setAttribute('aria-pressed', String(kind === ''));
+    filter.addEventListener('click', () => {
+      for (const [name, group] of groups) group.hidden = Boolean(kind && name !== kind);
+      for (const button of filters.children) button.setAttribute('aria-pressed', String(button === filter));
+    });
+    filters.append(filter);
+  }
+  addFilter('All sketches');
+  section.append(filters, element('p', 'sketch-storage-note', 'Ratings and comments are saved in this browser.'));
   for (const [kind, label] of sketchGroups) {
     const items = sketches.filter(item => item.kind === kind);
     if (!items.length) continue;
     const group = element('section', 'sketch-group');
     const grid = element('div', 'sketch-grid');
     group.append(element('h3', '', label), grid);
+    groups.set(kind, group);
+    addFilter(label, kind);
     for (const item of items) {
       const figure = element('figure', 'sketch-card');
-      const photo = image(item, { alt: item.title });
+      const photo = image(item, { alt: item.text || item.title });
       photo.draggable = false;
       photo.dataset.sketchTitle = item.title;
       photo.dataset.sketchId = item.sketchId;
-      const caption = element('figcaption', '', item.title);
+      const caption = element('figcaption');
+      caption.append(element('h4', '', item.title));
       if (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
         const date = new Date(item.date + 'T12:00:00Z');
         if (!Number.isNaN(date.valueOf())) {
@@ -1142,6 +1160,7 @@ function renderSketchbook(project) {
           caption.append(time);
         }
       }
+      if (item.text) caption.append(element('p', 'sketch-description', item.text));
       const ask = element('button', 'discipline-chip', 'Ask about this sketch');
       ask.type = 'button';
       ask.addEventListener('click', () => showImagePermission(photo));
@@ -1395,7 +1414,15 @@ function buildCase(project, state) {
     const section = renderSketchbook(project);
     content.append(section);
     projectSections.push(['Sketches', section]);
-  } else if (gallery.length) {
+  }
+  for (const { heading, text, images } of project.visualSections || []) {
+    const [section, grid] = mediaSection(heading);
+    if (text) grid.before(element('p', 'visual-section-intro', text));
+    addGallery(grid, images);
+    content.append(section);
+    projectSections.push([heading, section]);
+  }
+  if (project.id !== 'sketches' && gallery.length) {
     const [section, grid] = mediaSection('Project gallery');
     addGallery(grid, gallery);
     content.append(section);

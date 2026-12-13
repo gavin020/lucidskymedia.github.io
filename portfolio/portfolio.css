@@ -57,14 +57,6 @@ p { color:var(--muted); }
 .about-example { display:grid;grid-template-rows:auto 1fr;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.85rem;overflow:hidden; }
 .about-example:hover { border-color:var(--violet); }
 .about-example img { display:block;width:100%;aspect-ratio:16/10;object-fit:cover; }
-.about-example .about-sketch-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  background: linear-gradient(140deg, var(--hour-tint, #302441), var(--panel));
-  color: var(--violet);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-}
 .about-example > div { display:grid;align-content:start;padding:1.05rem 1.15rem; }
 .about-example h4 { font:600 1.28rem/1.2 'Space Grotesk',sans-serif;margin:0 0 .45rem; }
 .about-example p { font-size:.94rem;margin-bottom:.75rem; }
@@ -210,6 +202,7 @@ p { color:var(--muted); }
 .video-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid #665575; border-radius: .65rem; background: var(--panel); width: 100%; padding: 1rem; color: var(--ink); }
 .video-placeholder:hover { background: #2e213b; }
 .case-media-grid figcaption { margin-top: .4rem; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+.visual-section-intro { max-width: 62ch; margin: 0 0 1rem; }
 .video-file { display: inline-block; color: #e1ccfb; text-decoration: underline; text-underline-offset: .2em; font-size: .9rem; margin-top: .3rem; }
 .case-end { display: flex; justify-content: space-between; gap: 1rem; margin: 3.2rem 0 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .case-end a { color: #e1ccfb; text-decoration: underline; text-underline-offset: .25em; }
@@ -458,6 +451,9 @@ p { color:var(--muted); }
 }
 .case-section-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.15rem; }
 .case-overview > h2, .case-section > h2 { scroll-margin-top: 1rem; }
+.sketch-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .9rem .65rem; }
+.sketch-filters [aria-pressed="true"] { border-color: var(--violet); background: var(--violet); color: var(--panel); }
+.sketch-storage-note { color: var(--muted); font-size: .88rem; }
 .sketch-group { margin-top: 2rem; }
 .sketch-group h3 { margin-bottom: .85rem; }
 .sketch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.15rem; }
@@ -466,7 +462,7 @@ p { color:var(--muted); }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   object-fit: contain;
   background: #e8e5de;
   -webkit-touch-callout: none;
@@ -475,6 +471,8 @@ p { color:var(--muted); }
   touch-action: pan-y pinch-zoom;
 }
 .sketch-card figcaption { display: grid; justify-items: start; gap: .55rem; padding: 1rem; }
+.sketch-card h4 { margin: 0; font-size: 1.06rem; }
+.sketch-description { margin: 0; color: var(--muted); font-size: .92rem; }
 .sketch-card time { opacity: .8; font-size: .85rem; }
 .sketch-feedback { align-self: stretch; width: 100%; }
 .sketch-feedback summary, .babies-world-transcript summary { cursor: pointer; }
