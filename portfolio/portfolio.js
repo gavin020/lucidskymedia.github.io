@@ -65,7 +65,7 @@ function localizedProject(value, key = '') {
     return Object.fromEntries(Object.entries(value).map(([field, item]) =>
       [field, localizedProject(item, key === 'skills' ? 'skillText' : field === 'title' && value.sketchId ? 'sketchTitle' : field)]));
   }
-  const translatable = ['label', 'summary', 'status', 'text', 'heading', 'note', 'skillText', 'sketchTitle'];
+  const translatable = ['label', 'summary', 'status', 'text', 'heading', 'note', 'videoNote', 'skillText', 'sketchTitle'];
   return translatable.includes(key) && typeof value === 'string' ? catalogText[value] ?? value : value;
 }
 
@@ -155,10 +155,25 @@ const creativeTech = new Set([
   'heineken-case', 'adidas-nitrocharge', 'moviematch', 'gk-motion-tool', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
 ]);
 
-const projects = language === 'en' ? window.portfolioProjects : window.portfolioProjects.map(project => localizedProject(project));
+const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const publishedCuration = window.portfolioCuration || {};
+const localCuration = localPortfolio ? readPortfolioData('project-curation', {}) : {};
+const curation = {
+  projects: { ...publishedCuration.projects, ...localCuration.projects },
+  sketches: localCuration.sketches || publishedCuration.sketches || [],
+  created: [...new Map([...(publishedCuration.created || []), ...(localCuration.created || [])].map(item => [item.id, item])).values()],
+};
+const curatedOrder = new Map(Object.keys(curation.projects).map((id, index) => [id, index]));
+const projectRows = window.portfolioProjects.concat(curation.created.filter(item => !window.portfolioProjects.some(project => project.id === item.id)));
+const projects = [...new Map(projectRows.map(project => {
+  const config = curation.projects[project.id];
+  const localized = language === 'en' ? { ...project } : localizedProject(project);
+  if (config?.disciplines) localized.disciplines = config.disciplines.filter(code => Object.hasOwn(disciplines, code));
+  localized.rating = Number(config?.rating) || 0;
+  return [localized.id, localized];
+})).values()];
 const byId = new Map(projects.map(project => [project.id, project]));
 const workSelection = profile ? profile.projects.map(id => byId.get(id)).filter(Boolean) : projects;
-const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const visibilityLabels = { visible: 'Zichtbaar', hidden: 'Verborgen', 'coming-soon': 'Coming Soon' };
 const publishedVisibility = window.portfolioVisibility || {};
 const visibilityKey = 'gk-portfolio-visibility:' + location.pathname.replace(/\/index\.html$/, '/');
@@ -171,6 +186,7 @@ const search = document.querySelector('#project-search');
 const role = document.querySelector('#role-filter');
 const skill = document.querySelector('#skill-filter');
 const sort = document.querySelector('#project-sort');
+const ratingFilter = document.querySelector('#rating-filter');
 const reset = document.querySelector('#filter-reset');
 const count = document.querySelector('#project-count');
 const empty = document.querySelector('#empty-results');
@@ -362,7 +378,7 @@ function setupSiteMenu() {
   const header = document.querySelector('.site-header');
   const button = header.querySelector('.menu-toggle');
   const menu = header.querySelector('#site-menu');
-  const compact = matchMedia('(max-width: 1180px)');
+  const compact = matchMedia('(max-width: 1260px)');
   function setOpen(open) {
     header.toggleAttribute('data-menu-open', open);
     button.setAttribute('aria-expanded', String(open));
@@ -383,6 +399,50 @@ function setupSiteMenu() {
     button.focus({ preventScroll: true });
   });
   compact.addEventListener('change', () => setOpen(false));
+  const searchForm = document.querySelector('#menu-search');
+  const input = document.querySelector('#menu-search-input');
+  searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const query = input.value.trim();
+    if (!query) return;
+    if (profile) {
+      const url = new URL(location.pathname, location.href);
+      if (language !== 'en') url.searchParams.set('lang', language);
+      url.searchParams.set('q', query);
+      url.hash = 'work';
+      location.assign(url.href);
+      return;
+    }
+    if (location.hash !== '#work') history.pushState(null, '', '#work');
+    clearProjectFilters();
+    search.value = query;
+    updateProjects();
+    setOpen(false);
+    renderRoute({ keepFilters: true });
+    document.querySelector('#work').scrollIntoView();
+    search.focus({ preventScroll: true });
+  });
+}
+
+function setupPageProgress() {
+  const rail = document.querySelector('.page-progress');
+  let pending = false;
+  function draw() {
+    pending = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.max(0, Math.min(100, Math.round(window.scrollY / max * 100))) : 0;
+    rail.style.setProperty('--page-progress', progress + '%');
+    rail.setAttribute('aria-valuenow', progress);
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  draw();
 }
 
 function animateSiteIcon() {
@@ -431,6 +491,7 @@ function readFilters() {
   search.value = params.get('q') || '';
   role.value = Object.hasOwn(roles, currentRole) ? currentRole : '';
   skill.value = Object.hasOwn(projectSkills, currentSkill) ? currentSkill : '';
+  ratingFilter.value = ['3', '4', '5'].includes(params.get('rating')) ? params.get('rating') : '';
   sort.value = sortValues.has(order) ? order : 'featured';
 }
 
@@ -441,6 +502,7 @@ function storeFilters() {
     q: search.value.trim(),
     role: role.value,
     skill: skill.value,
+    rating: ratingFilter.value,
     sort: sort.value === 'featured' ? '' : sort.value,
   };
   Object.entries(state).forEach(([key, value]) => {
@@ -461,6 +523,7 @@ function searchText(text) {
 
 function matches(project, query) {
   if (visibility(project) === 'hidden') return false;
+  if (ratingFilter.value && project.rating < Number(ratingFilter.value)) return false;
   if (selectedDiscipline && !project.disciplines.some(code => disciplines[code][0] === selectedDiscipline)) return false;
   if (role.value === 'creative-tech' && !creativeTech.has(project.id)) return false;
   if (role.value === 'experiments-ai' && !creativeTech.has(project.id) && !project.skills?.ai) return false;
@@ -485,7 +548,9 @@ function renderProjects() {
   filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
   const query = searchText(search.value).split(/\s+/).filter(Boolean);
   const visible = workSelection.filter(project => matches(project, query));
-  if (sort.value !== 'featured') {
+  if (sort.value === 'featured' && !profile) {
+    visible.sort(compareFeatured);
+  } else if (sort.value !== 'featured') {
     const direction = sort.value === 'title-desc' ? -1 : 1;
     visible.sort((a, b) => direction * collator.compare(a.title, b.title));
   }
@@ -493,7 +558,18 @@ function renderProjects() {
   showCollection('personal', visible.filter(project => project.collection === 'personal'));
   count.textContent = format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
   empty.hidden = visible.length > 0;
-  reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && sort.value === 'featured';
+  reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && !ratingFilter.value && sort.value === 'featured';
+}
+
+function compareFeatured(a, b) {
+  return b.rating - a.rating ||
+    (curatedOrder.get(a.id) ?? curatedOrder.size) - (curatedOrder.get(b.id) ?? curatedOrder.size);
+}
+
+function clearProjectFilters() {
+  selectedDiscipline = '';
+  search.value = role.value = skill.value = ratingFilter.value = '';
+  sort.value = 'featured';
 }
 
 function updateProjects() {
@@ -541,12 +617,9 @@ function setupWork() {
   role.addEventListener('change', updateProjects);
   skill.addEventListener('change', updateProjects);
   sort.addEventListener('change', updateProjects);
+  ratingFilter.addEventListener('change', updateProjects);
   reset.addEventListener('click', () => {
-    selectedDiscipline = '';
-    search.value = '';
-    role.value = '';
-    skill.value = '';
-    sort.value = 'featured';
+    clearProjectFilters();
     updateProjects();
     filterButtons.get('').focus();
   });
@@ -612,9 +685,9 @@ function renderHero() {
     return;
   }
   art.querySelectorAll('.photo').forEach(photo => photo.remove());
-  const preferred = ['secret-beauty-case', 'alpenliebe-minions', 'samurai'].map(id => byId.get(id));
-  const featured = [...new Set([...preferred, ...projects])]
+  const featured = projects
     .filter(project => project.cover && visibility(project) !== 'hidden')
+    .sort(compareFeatured)
     .slice(0, 3);
   featured.forEach((project, index) => {
     const photo = link('', projectHash(project), 'photo photo-' + ['a', 'b', 'c'][index]);
@@ -660,8 +733,55 @@ function setupVisibilitySettings() {
   const noResults = document.querySelector('#project-settings-empty');
   const message = document.querySelector('#project-settings-message');
   const exportButton = document.querySelector('#project-settings-export');
+  const create = document.querySelector('#curation-create');
   document.querySelector('#save-requests-export').addEventListener('click', exportSaveRequests);
-  const sortedProjects = [...projects].sort((a, b) => collator.compare(a.title, b.title));
+
+  function saveCuration() {
+    message.textContent = tr(writePortfolioData('project-curation', curation)
+      ? 'Saved on this device.' : 'The browser could not save these changes. Export them to keep them.');
+  }
+
+  function editCuration(project, patch) {
+    if (!curatedOrder.has(project.id)) curatedOrder.set(project.id, curatedOrder.size);
+    curation.projects[project.id] = { ...curation.projects[project.id], ...patch };
+    Object.assign(project, patch);
+    cards.delete(project.id);
+    saveCuration();
+    renderProjects();
+    renderHero();
+  }
+
+  function curationControls(project) {
+    const controls = element('div', 'curation-controls');
+    const ratingLabel = element('label', '', 'Project rating');
+    const rating = element('select');
+    for (let value = 0; value <= 5; value++) {
+      const option = element('option', '', value ? format('{count} / 5 stars', { count: value }) : 'No rating');
+      option.value = value;
+      rating.append(option);
+    }
+    rating.value = project.rating;
+    rating.addEventListener('change', () => editCuration(project, { rating: Number(rating.value) }));
+    ratingLabel.append(rating);
+    const categories = element('fieldset');
+    categories.append(element('legend', '', 'Disciplines'));
+    for (const [code, [, name]] of Object.entries(disciplines)) {
+      const label = element('label', '', name);
+      const choice = element('input');
+      choice.type = 'checkbox';
+      choice.checked = project.disciplines.includes(code);
+      choice.addEventListener('change', () => {
+        const values = new Set(project.disciplines);
+        if (choice.checked) values.add(code);
+        else values.delete(code);
+        editCuration(project, { disciplines: [...values] });
+      });
+      label.prepend(choice);
+      categories.append(label);
+    }
+    controls.append(ratingLabel, categories);
+    return controls;
+  }
 
   function setVisibility(project, state) {
     localVisibility[project.id] = state;
@@ -679,7 +799,7 @@ function setupVisibilitySettings() {
 
   function renderSettingsList() {
     const terms = searchText(settingsSearch.value).split(/\s+/).filter(Boolean);
-    const matching = sortedProjects.filter(project => {
+    const matching = [...projects].sort((a, b) => collator.compare(a.title, b.title)).filter(project => {
       const name = searchText([project.title, project.sourceFolder].join(' '));
       return terms.every(term => name.includes(term));
     });
@@ -703,7 +823,7 @@ function setupVisibilitySettings() {
       }
       select.value = visibility(project);
       select.addEventListener('change', () => setVisibility(project, select.value));
-      row.append(label, select);
+      row.append(label, select, curationControls(project));
       return row;
     }));
   }
@@ -716,6 +836,42 @@ function setupVisibilitySettings() {
     });
   });
   settingsSearch.addEventListener('input', renderSettingsList);
+  create.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(create);
+    const title = data.get('title').trim();
+    const summary = data.get('summary').trim();
+    const id = searchText(title).replaceAll(' ', '-');
+    if (!id || !summary || byId.has(id)) {
+      message.textContent = tr('Enter a unique project title and a description.');
+      return;
+    }
+    const record = {
+      id, title, summary, collection: data.get('collection') === 'personal' ? 'personal' : 'commercial',
+      disciplines: [], gallery: [], videos: [],
+    };
+    const project = { ...record, rating: 0 };
+    curation.created.push(record);
+    projects.push(project);
+    byId.set(id, project);
+    saveCuration();
+    create.reset();
+    settingsSearch.value = title;
+    renderSettingsList();
+    renderProjects();
+  });
+  document.querySelector('#curation-export').addEventListener('click', () => {
+    const payload = new Blob(['window.portfolioCuration = ', JSON.stringify(curation, null, 2), ';\n'],
+      { type: 'text/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(payload);
+    const download = link('', url);
+    download.download = 'project-curation.js';
+    dialog.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    message.textContent = tr('Replace project-curation.js with this export to publish your changes.');
+  });
   exportButton.addEventListener('click', () => {
     const states = Object.fromEntries(projects
       .filter(project => visibility(project) !== 'visible')
@@ -745,7 +901,8 @@ function youtubeFrame(item, { preview = false, opening = false, showreel = false
   const url = new URL('https://www.youtube.com/embed/' + id);
   url.search = new URLSearchParams({ playsinline: '1', rel: '0' });
   if (preview) {
-    Object.entries({ enablejsapi: '1', loop: '1', playlist: id, origin: location.origin })
+    Object.entries({ enablejsapi: '1', origin: location.origin,
+      ...(item.endSeconds === undefined ? { loop: '1', playlist: id } : {}) })
       .forEach(([key, value]) => url.searchParams.set(key, value));
   }
   if (opening && preview) url.searchParams.set('controls', '0');
@@ -755,7 +912,8 @@ function youtubeFrame(item, { preview = false, opening = false, showreel = false
     url.searchParams.set('fs', '0');
     url.searchParams.set('cc_load_policy', '0');
   }
-  if (opening && item.startSeconds) url.searchParams.set('start', item.startSeconds);
+  if (item.startSeconds !== undefined && (opening || item.endSeconds !== undefined)) url.searchParams.set('start', item.startSeconds);
+  if (item.endSeconds !== undefined) url.searchParams.set('end', item.endSeconds);
   const frame = element('iframe', 'youtube-player');
   frame.title = item.label;
   frame.src = url.href;
@@ -771,7 +929,9 @@ function youtubeFrame(item, { preview = false, opening = false, showreel = false
 }
 
 function watchOnYouTube(item) {
-  const watch = link('Watch on YouTube', item.youtube, 'video-file');
+  const url = new URL(item.youtube);
+  if (item.endSeconds !== undefined) url.searchParams.set('t', item.startSeconds + 's');
+  const watch = link('Watch on YouTube', url.href, 'video-file');
   watch.setAttribute('aria-label', format('Watch {video} on YouTube', { video: item.label }));
   watch.target = '_blank';
   watch.rel = 'noopener';
@@ -883,6 +1043,13 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
   let destroyed = false;
   let played = false;
   let blocked = false;
+  let revealTimer;
+  let clipTimer;
+  const clip = item.endSeconds !== undefined ? {
+    videoId: new URL(item.youtube).pathname.slice(1),
+    startSeconds: item.startSeconds,
+    endSeconds: item.endSeconds,
+  } : null;
 
   if (poster) screen.append(image(poster, { alt: '', eager: opening }));
   if (!supportsYouTubeEmbed) {
@@ -904,6 +1071,8 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
 
   function fallback() {
     if (destroyed) return;
+    clearInterval(clipTimer);
+    clearTimeout(revealTimer);
     player?.destroy();
     frame?.remove();
     player = undefined;
@@ -927,6 +1096,7 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
       const api = await loadYouTubeApi();
       if (destroyed || !visibility.isSelected()) return;
       frame = youtubeFrame(item, { preview: true, opening, showreel });
+      if (opening) frame.classList.add('youtube-priming');
       screen.append(frame);
       button.hidden = true;
       status.textContent = '';
@@ -942,23 +1112,54 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
               toggle.hidden = false;
             }
             if (showreel) toggle.hidden = false;
-            if (visibility.isSelected()) target.playVideo();
+            if (clip) {
+              if (visibility.isSelected()) target.loadVideoById(clip);
+              else target.cueVideoById(clip);
+            } else if (visibility.isSelected()) target.playVideo();
           },
-          onStateChange({ data }) {
+          onStateChange({ data, target }) {
+            if (destroyed) return;
+            clearInterval(clipTimer);
+            clearTimeout(revealTimer);
             if (data === api.PlayerState.PLAYING) {
               played = true;
-              if (opening) updateMotionToggle(toggle, true);
+              button.hidden = true;
+              if (opening) {
+                revealTimer = setTimeout(() => frame?.classList.remove('youtube-priming'), 230);
+                updateMotionToggle(toggle, true);
+              }
+              if (clip) {
+                clipTimer = setInterval(() => {
+                  const time = target.getCurrentTime();
+                  if (visibility.isSelected() && time >= clip.endSeconds) {
+                    clearInterval(clipTimer);
+                    target.loadVideoById(clip);
+                  }
+                }, 180);
+              }
+            }
+            if (clip && data === api.PlayerState.ENDED && visibility.isSelected()) {
+              target.loadVideoById(clip);
+              return;
             }
             if (data === api.PlayerState.PAUSED || data === api.PlayerState.ENDED) {
-              if (opening) updateMotionToggle(toggle, false);
+              if (opening) {
+                frame?.classList.add('youtube-priming');
+                updateMotionToggle(toggle, false);
+              }
               if (played && data === api.PlayerState.PAUSED) visibility.markPaused();
             }
+          },
+          onAutoplayBlocked() {
+            if (!showreel) button.hidden = false;
+            if (opening) toggle.hidden = false;
           },
           onError: fallback,
         },
       });
     } catch {
-      if (!showreel && !destroyed && visibility.isSelected()) {
+      if (clip || opening) fallback();
+      else if (!destroyed && visibility.isSelected()) {
         frame = youtubeFrame(item, { opening });
         screen.append(frame);
         button.hidden = true;
@@ -970,6 +1171,8 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
 
   return { node, destroy() {
     destroyed = true;
+    clearInterval(clipTimer);
+    clearTimeout(revealTimer);
     visibility.destroy();
     player?.destroy();
     frame?.remove();
@@ -1042,11 +1245,12 @@ function localMotionStage(item, poster, { opening = true } = {}) {
 
 function videoFigure(item) {
   if (!item.externalOnly) {
-    const stage = motionStage(item, null, { opening: false });
+    const stage = motionStage(item, item.poster, { opening: false });
     caseMediaCleanup.push(stage.destroy);
     return stage.node;
   }
   const figure = element('figure', 'video-figure');
+  if (item.poster) figure.append(image(item.poster));
   figure.append(element('figcaption', '', item.label), watchOnYouTube(item));
   return figure;
 }
@@ -1119,9 +1323,9 @@ function renderPitchRoute(route, index, videos) {
 }
 
 const sketchGroups = [
-  ['monochrome', 'Black & white'],
-  ['partial', 'Touches of colour'],
   ['colour', 'Full colour'],
+  ['partial', 'Touches of colour'],
+  ['monochrome', 'Black & white'],
 ];
 
 function readPortfolioData(key, fallback) {
@@ -1289,6 +1493,8 @@ function renderSketchbook(project) {
   const section = element('section', 'case-section sketchbook');
   section.append(element('h2', '', 'Sketches'));
   const sketches = project.gallery.filter(item => item.sketchId && item.title?.trim());
+  const picks = new Map(curation.sketches.map((id, index) => [id, index]));
+  sketches.sort((a, b) => (picks.get(a.sketchId) ?? Infinity) - (picks.get(b.sketchId) ?? Infinity));
   if (!sketches.length) {
     section.append(element('p', '', 'Sketches from my notebooks and digital pages will appear here over time.'));
     return section;
@@ -1479,8 +1685,8 @@ function buildCase(project, state) {
   heading.tabIndex = -1;
   hero.append(back, categoryLine, heading);
   const mainImage = comingSoon ? project.cover : project.keyVisual || project.cover;
-  const openingVideo = !comingSoon && project.videos.find(item => !item.externalOnly);
-  const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo;
+  const openingVideo = !comingSoon && project.videos.find(item => !item.externalOnly && item.endSeconds === undefined);
+  const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo && !project.videos.some(item => item.endSeconds !== undefined);
   if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
     casePreview = motionStage(openingVideo, project.cover || mainImage, { showreel: project.id === 'showreel' });
     content.append(casePreview.node);
@@ -1588,11 +1794,15 @@ function buildCase(project, state) {
   }
 
   const gallery = project.gallery.filter(item => project.videos.length || mainImage?.thumbnailPosition || item.path !== mainImage?.path);
-  const otherVideos = [...videosById].filter(([id, item]) => !routedVideoIds.has(id) && !(project.id === 'showreel' && item === openingVideo));
+  const otherVideos = project.videos.filter(item => {
+    const id = new URL(item.youtube).pathname.slice(1);
+    return !routedVideoIds.has(id) && !(project.id === 'showreel' && item === openingVideo);
+  });
   const localVideos = localPortfolio ? project.localVideos || [] : [];
   if (otherVideos.length || localVideos.length) {
     const [section, grid] = mediaSection('Film & motion');
-    otherVideos.forEach(([, item]) => grid.append(videoFigure(item)));
+    if (project.videoNote) grid.before(element('p', 'visual-section-intro', project.videoNote));
+    otherVideos.forEach(item => grid.append(videoFigure(item)));
     localVideos.forEach(item => {
       const stage = localMotionStage(item, null, { opening: false });
       caseMediaCleanup.push(stage.destroy);
@@ -1650,7 +1860,7 @@ function buildCase(project, state) {
   return content;
 }
 
-function renderRoute({ initial = false } = {}) {
+function renderRoute({ initial = false, keepFilters = false } = {}) {
   const fragment = location.hash;
   const id = fragment.startsWith('#project/') ? fragment.slice(9) : '';
   const project = byId.get(id);
@@ -1672,15 +1882,20 @@ function renderRoute({ initial = false } = {}) {
   }
 
   if (activeCase) {
+    const restoreScroll = !keepFilters && reset.hidden;
     activeCase = '';
     casePage.hidden = true;
     clearCaseMedia();
     casePage.replaceChildren();
     homepage.hidden = false;
+    if (!keepFilters) {
+      clearProjectFilters();
+      updateProjects();
+    }
     renderShowreel();
     document.title = profile ? tr(profile.title) + ' — Gavin Kempenaar' : siteTitle;
-    const target = document.getElementById(id ? 'work' : fragment.slice(1));
-    if ((!fragment || fragment === '#work') && returnFocus?.isConnected && returnFocus.closest('.collection')) {
+    const target = document.getElementById(id ? 'work' : fragment.slice(1) || 'top');
+    if (restoreScroll && (!fragment || fragment === '#work') && returnFocus?.isConnected && returnFocus.closest('.collection')) {
       window.scrollTo({ top: homeScroll, behavior: 'instant' });
       returnFocus.focus({ preventScroll: true });
     } else {
@@ -1696,6 +1911,7 @@ function renderRoute({ initial = false } = {}) {
 }
 
 setupSiteMenu();
+setupPageProgress();
 setupColorClock();
 animateSiteIcon();
 setupWork();
@@ -1713,11 +1929,16 @@ document.addEventListener('click', event => {
   const href = anchor.getAttribute('href');
   if (!href?.startsWith('#')) return;
   const isProject = href.startsWith('#project/');
+  if (profile && activeCase && (href === '#top' || href === '#work')) {
+    event.preventDefault();
+    const url = new URL(location.pathname, location.href);
+    if (language !== 'en') url.searchParams.set('lang', language);
+    url.hash = href;
+    location.assign(url.href);
+    return;
+  }
   if (href === '#personal-universe' && document.querySelector('#personal-universe').hidden) {
-    selectedDiscipline = '';
-    search.value = '';
-    role.value = '';
-    skill.value = '';
+    clearProjectFilters();
     updateProjects();
   }
   if (!isProject && !activeCase) return;

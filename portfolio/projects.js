@@ -2134,7 +2134,47 @@ window.portfolioProjects = [
         "height": 905
       }
     ],
-    "videos": [],
+    "videos": [
+      {
+        "youtube": "https://youtu.be/-Mvjm5m5bn0",
+        "label": "Tyson 2.0 — Edit 1",
+        "startSeconds": 0,
+        "endSeconds": 61,
+        "poster": {
+          "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_SocialMedia_002.png",
+          "label": "Amsterdam shop — film still",
+          "width": 804,
+          "height": 1332
+        },
+        "externalOnly": true
+      },
+      {
+        "youtube": "https://youtu.be/-Mvjm5m5bn0",
+        "label": "Tyson 2.0 — Edit 2",
+        "startSeconds": 69,
+        "endSeconds": 121,
+        "poster": {
+          "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_SocialMedia_003.png",
+          "label": "Amsterdam shop — film still",
+          "width": 744,
+          "height": 1338
+        },
+        "externalOnly": true
+      },
+      {
+        "youtube": "https://youtu.be/-Mvjm5m5bn0",
+        "label": "Tyson 2.0 — Edit 3",
+        "startSeconds": 125,
+        "endSeconds": 177,
+        "poster": {
+          "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_SocialMedia_004.png",
+          "label": "Amsterdam shop — film still",
+          "width": 808,
+          "height": 862
+        },
+        "externalOnly": true
+      }
+    ],
     "keyVisual": {
       "path": "ProjectsVisuals/media-____Tyson20/Tyson20_VideoFrame_SocialMedia_002.png",
       "label": "Still from the Tyson 2.0 Amsterdam shop film",
@@ -2161,7 +2201,8 @@ window.portfolioProjects = [
         "width": 808,
         "height": 862
       }
-    ]
+    ],
+    "videoNote": "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video."
   },
   {
     "id": "perihelion",
@@ -7510,5 +7551,56 @@ window.portfolioProjects = [
         ]
       }
     ]
+  },
+  {
+    "id": "studio-dog",
+    "title": "Studio Dog — Visual Identity",
+    "collection": "commercial",
+    "disciplines": [
+      "AD"
+    ],
+    "sourceFolder": "____Studio_Dog",
+    "summary": "Studio Dog, a small game studio, needed an identity that reflected its loyalty to making games and art. I designed a poster and a mascot to give that commitment a face. The dog’s angular silhouette, sharp teeth and oversized shadow capture the fierce energy the team brings to development.",
+    "cover": {
+      "path": "ProjectsVisuals/media-____Studio_Dog/media-_Studio_dog_Visual_001.webp",
+      "label": "Studio Dog identity with the mascot and its city",
+      "width": 1920,
+      "height": 689
+    },
+    "gallery": [
+      {
+        "path": "ProjectsVisuals/media-____Studio_Dog/media-_Studio_dog_Visual_002.webp",
+        "label": "Finished Studio Dog poster",
+        "width": 1920,
+        "height": 3107
+      },
+      {
+        "path": "ProjectsVisuals/media-____Studio_Dog/media-_Studio_dog_LineArt_Shapes__Visual_005.webp",
+        "label": "Shape study for the angular mascot",
+        "width": 564,
+        "height": 538
+      },
+      {
+        "path": "ProjectsVisuals/media-____Studio_Dog/media-_Studio_dog_Xray_Visual_003.webp",
+        "label": "X-ray treatment in white on purple",
+        "width": 564,
+        "height": 538
+      },
+      {
+        "path": "ProjectsVisuals/media-____Studio_Dog/media-_Studio_dog_Visual_Glow_Highlights_004.webp",
+        "label": "Mascot with glowing eyes and highlights",
+        "width": 564,
+        "height": 538
+      }
+    ],
+    "videos": [],
+    "cardSkills": [
+      "visual-design",
+      "illustration"
+    ],
+    "skills": {
+      "visual-design": "I designed the poster and visual identity for the studio.",
+      "illustration": "I drew the mascot and explored how to change its mood with line art, contrast and lighting."
+    }
   }
 ];

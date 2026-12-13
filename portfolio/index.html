@@ -28,13 +28,14 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="portfolio.css?v=20261213g">
-  <script defer src="projects.js?v=20261213g"></script>
-  <script defer src="portfolio-translations.js?v=20261213g"></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261213h">
+  <script defer src="projects.js?v=20261213h"></script>
+  <script defer src="project-curation.js?v=20261213h"></script>
+  <script defer src="portfolio-translations.js?v=20261213h"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
-  <script defer src="portfolio.js?v=20261213g"></script>
+  <script defer src="portfolio.js?v=20261213h"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -48,6 +49,10 @@
         <a class="sketchbook-link" href="#project/sketches">SketchBook</a>
         <a href="?role=experiments-ai#work">Experiments &amp; AI</a>
         <a href="#about">About &amp; CVs</a>
+        <form class="menu-search" id="menu-search" role="search" aria-label="Search projects">
+          <input type="search" id="menu-search-input" placeholder="Search projects" aria-label="Search projects" required>
+          <button type="submit">Search</button>
+        </form>
         <select class="language-switch" id="language-switch" aria-label="Website language">
           <option value="en" lang="en">English</option>
           <option value="nl" lang="nl">Nederlands</option>
@@ -58,6 +63,7 @@
       </nav>
     </div>
   </header>
+  <div class="page-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   <p class="container local-playback-note" id="local-playback-note" lang="nl" hidden>
     Dubbelklik in Finder op <strong>Start Portfolio.command</strong> om de ingebouwde videospelers te gebruiken.
     <a href="http://127.0.0.1:8874/">Open de lokale preview</a> als die al draait.
@@ -102,6 +108,7 @@
             <label>Search projects<input type="search" id="project-search" placeholder="Project or client"></label>
             <label>Role filter<select id="role-filter"></select></label>
             <label>Project skill<select id="skill-filter"><option value="">All skills</option></select></label>
+            <label>Project rating<select id="rating-filter"><option value="">All ratings</option><option value="5">★★★★★</option><option value="4">★★★★+</option><option value="3">★★★+</option></select></label>
             <label>Sort projects<select id="project-sort">
               <option value="featured">Featured first</option>
               <option value="title-asc">Title A–Z</option>
@@ -252,11 +259,21 @@
     <label class="settings-search">Zoek op projectnaam of map
       <input id="project-settings-search" type="search" autofocus>
     </label>
+    <details class="curation-create">
+      <summary>Add project</summary>
+      <form id="curation-create">
+        <label>Project title<input name="title" maxlength="100" required></label>
+        <label>Collection<select name="collection"><option value="commercial">Commercial Work</option><option value="personal">Personal Work</option></select></label>
+        <label>Description<textarea name="summary" rows="2" maxlength="1200" required></textarea></label>
+        <button type="submit" class="btn outline">Add project</button>
+      </form>
+    </details>
     <ul class="settings-list" id="project-settings-list"></ul>
     <p id="project-settings-empty" hidden>Geen projecten gevonden.</p>
     <footer class="settings-footer">
       <p id="project-settings-message" role="status">Exporteer je instellingen voor de latere GitHub-versie.</p>
       <button type="button" class="btn outline" id="save-requests-export">Export this browser’s save requests (CSV)</button>
+      <button type="button" class="btn outline" id="curation-export">Export project curation</button>
       <button type="button" class="btn primary" id="project-settings-export">Exporteer voor GitHub</button>
     </footer>
   </dialog>

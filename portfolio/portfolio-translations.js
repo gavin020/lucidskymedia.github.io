@@ -1,6 +1,19 @@
 window.portfolioI18n = {
   "nl": {
     "interface": {
+      "Search": "Zoeken",
+      "Page progress": "Voortgang op de pagina",
+      "Project rating": "Projectbeoordeling",
+      "All ratings": "Alle beoordelingen",
+      "No rating": "Geen beoordeling",
+      "Add project": "Project toevoegen",
+      "Project title": "Projecttitel",
+      "Collection": "Collectie",
+      "Description": "Beschrijving",
+      "Export project curation": "Exporteer projecten en beoordelingen",
+      "Enter a unique project title and a description.": "Geef het project een unieke titel en een beschrijving.",
+      "The browser could not save these changes. Export them to keep them.": "De browser kon de wijzigingen niet opslaan. Exporteer ze om ze te bewaren.",
+      "Replace project-curation.js with this export to publish your changes.": "Vervang project-curation.js door deze export om je wijzigingen te publiceren.",
       "Menu": "Menu",
       "Synthetic narration made with Piper using speech data from": "De synthetische stem is gemaakt met Piper en spraakdata van",
       "Sketchbook": "Schetsboek",
@@ -1612,11 +1625,36 @@ window.portfolioI18n = {
       "An early layout alternates wide action with close gestures.": "Een vroege indeling wisselt brede actieshots af met gebaren van dichtbij.",
       "A close pencil study of two open hands pushing into the frame.": "Een potloodstudie van twee open handen die het beeld in komen.",
       "Pencil studies": "Potloodstudies",
-      "The original pencil pages show how I explored the framing, movement and expressions.": "De originele potloodpagina’s laten zien hoe ik de kadrering, beweging en gezichtsuitdrukkingen verkende."
+      "The original pencil pages show how I explored the framing, movement and expressions.": "De originele potloodpagina’s laten zien hoe ik de kadrering, beweging en gezichtsuitdrukkingen verkende.",
+      "Studio Dog identity with the mascot and its city": "Studio Dog-identiteit met mascotte en stadsbeeld",
+      "Studio Dog, a small game studio, needed an identity that reflected its loyalty to making games and art. I designed a poster and a mascot to give that commitment a face. The dog’s angular silhouette, sharp teeth and oversized shadow capture the fierce energy the team brings to development.": "Studio Dog, een kleine gamestudio, zocht een identiteit die hun toewijding aan games en kunst uitstraalt. Ik ontwierp een poster en een mascotte om die instelling een gezicht te geven. Het hoekige silhouet, het scherpe gebit en de uitvergrote schaduw vangen de felheid waarmee het team aan zijn games werkt.",
+      "Finished Studio Dog poster": "De volledige Studio Dog-poster",
+      "Shape study for the angular mascot": "Vormstudie voor de hoekige mascotte",
+      "X-ray treatment in white on purple": "Röntgenversie in wit op paars",
+      "Mascot with glowing eyes and highlights": "Mascotte met gloeiende ogen en lichtaccenten",
+      "I designed the poster and visual identity for the studio.": "Ik ontwierp de poster en de visuele identiteit voor de studio.",
+      "I drew the mascot and explored how to change its mood with line art, contrast and lighting.": "Ik tekende de mascotte en onderzocht hoe lijnwerk, contrast en licht de uitstraling veranderen.",
+      "Tyson 2.0 — Edit 1": "Tyson 2.0 — Montage 1",
+      "Tyson 2.0 — Edit 2": "Tyson 2.0 — Montage 2",
+      "Tyson 2.0 — Edit 3": "Tyson 2.0 — Montage 3",
+      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Open elke montage op YouTube vanaf het eigen startpunt. YouTube hanteert een leeftijdsbeperking voor deze video."
     }
   },
   "es": {
     "interface": {
+      "Search": "Buscar",
+      "Page progress": "Progreso en la página",
+      "Project rating": "Valoración del proyecto",
+      "All ratings": "Todas las valoraciones",
+      "No rating": "Sin valoración",
+      "Add project": "Añadir proyecto",
+      "Project title": "Título del proyecto",
+      "Collection": "Colección",
+      "Description": "Descripción",
+      "Export project curation": "Exportar proyectos y valoraciones",
+      "Enter a unique project title and a description.": "Introduce un título único y una descripción.",
+      "The browser could not save these changes. Export them to keep them.": "El navegador no pudo guardar los cambios. Expórtalos para conservarlos.",
+      "Replace project-curation.js with this export to publish your changes.": "Sustituye project-curation.js por esta exportación para publicar los cambios.",
       "Menu": "Menú",
       "Sketchbook": "Cuaderno de bocetos",
       "SketchBook": "Cuaderno de bocetos",
@@ -3201,7 +3239,19 @@ window.portfolioI18n = {
       "An early layout alternates wide action with close gestures.": "Un primer planteamiento alterna planos abiertos de acción con gestos en primer plano.",
       "A close pencil study of two open hands pushing into the frame.": "Un estudio a lápiz de dos manos abiertas que entran en el encuadre.",
       "Pencil studies": "Estudios a lápiz",
-      "The original pencil pages show how I explored the framing, movement and expressions.": "Las páginas originales a lápiz muestran cómo exploré el encuadre, el movimiento y las expresiones."
+      "The original pencil pages show how I explored the framing, movement and expressions.": "Las páginas originales a lápiz muestran cómo exploré el encuadre, el movimiento y las expresiones.",
+      "Studio Dog identity with the mascot and its city": "Identidad de Studio Dog con la mascota y su ciudad",
+      "Studio Dog, a small game studio, needed an identity that reflected its loyalty to making games and art. I designed a poster and a mascot to give that commitment a face. The dog’s angular silhouette, sharp teeth and oversized shadow capture the fierce energy the team brings to development.": "Studio Dog, un pequeño estudio de videojuegos, buscaba una identidad que reflejara su compromiso con los juegos y el arte. Diseñé un cartel y una mascota para darle un rostro a ese compromiso. La silueta angulosa, los dientes afilados y la sombra descomunal transmiten la energía con la que el equipo desarrolla sus juegos.",
+      "Finished Studio Dog poster": "Cartel final de Studio Dog",
+      "Shape study for the angular mascot": "Estudio de formas de la mascota",
+      "X-ray treatment in white on purple": "Versión de rayos X en blanco sobre morado",
+      "Mascot with glowing eyes and highlights": "Mascota con ojos luminosos y toques de luz",
+      "I designed the poster and visual identity for the studio.": "Diseñé el cartel y la identidad visual del estudio.",
+      "I drew the mascot and explored how to change its mood with line art, contrast and lighting.": "Dibujé la mascota y exploré cómo cambiar su carácter con el trazo, el contraste y la iluminación.",
+      "Tyson 2.0 — Edit 1": "Tyson 2.0 — Montaje 1",
+      "Tyson 2.0 — Edit 2": "Tyson 2.0 — Montaje 2",
+      "Tyson 2.0 — Edit 3": "Tyson 2.0 — Montaje 3",
+      "Open each edit on YouTube at its own start time. YouTube applies an age restriction to this video.": "Abre cada montaje en YouTube desde su propio punto de inicio. YouTube aplica una restricción de edad a este vídeo."
     }
   },
   "en": {
