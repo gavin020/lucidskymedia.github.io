@@ -137,6 +137,8 @@ img { -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; }
 .cv-card-general { grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:1.75rem;background:linear-gradient(115deg,var(--hour-tint,#392344),var(--panel) 72%); }
 .cv-card h3 { margin:0;font-size:clamp(1.3rem,2.3vw,2rem); }
 .cv-card p { margin:0;max-width:54ch; }
+.cv-card .cv-work-label { font-weight:700; font-size:.92rem; }
+.cv-work-links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem 1rem; }
 .cv-card-general p { margin:.55rem 0 .65rem; }
 .cv-card .btn { flex:none;margin-top:auto; }
 .cv-card-general .btn { margin-top:0; }

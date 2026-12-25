@@ -985,7 +985,7 @@ window.portfolioProjects = [
       "MG",
       "CC"
     ],
-    "summary": "WordSmint gave young people a space to perform rap, singing or spoken word over a beat and receive personalised feedback. I contributed to the concept, pitch, art direction, motion direction and social content.",
+    "summary": "WordSmint let young people rap, sing or perform spoken word over a beat. AI assessed their lyrics and generated all the personalised feedback. I contributed to the concept, pitch, art direction, motion direction and social content.",
     "cover": {
       "path": "ProjectsVisuals/media-____Wordsmint/enhanced_images/WordSmint_visual_Thumbnail_001.webp",
       "label": "WordSmint! — Smint",
@@ -1125,7 +1125,7 @@ window.portfolioProjects = [
       }
     ],
     "skills": {
-      "ai": "AI powered the app’s personalised feedback. I contributed to the creative concept and campaign around that feature."
+      "ai": "I helped develop the concept for AI-powered lyric feedback and the campaign around it."
     }
   },
   {
