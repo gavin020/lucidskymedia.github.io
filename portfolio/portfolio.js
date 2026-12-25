@@ -43,10 +43,13 @@ function applyLanguage() {
     if (language !== 'en') url.searchParams.set('lang', language);
     anchor.href = url.href;
   }
-  if (language !== 'en') {
-    for (const anchor of document.querySelectorAll('#cv a[download]')) {
-      anchor.href = anchor.getAttribute('href').replace(/\.pdf$/, '-' + language.toUpperCase() + '.pdf');
+  for (const anchor of document.querySelectorAll('#cv a[download]')) {
+    const url = new URL(anchor.getAttribute('href'), location.href);
+    if (language !== 'en') {
+      url.pathname = url.pathname.replace(/\.pdf$/, '-' + language.toUpperCase() + '.pdf');
     }
+    url.searchParams.set('v', 'editorial-cv');
+    anchor.href = url.href;
   }
   const selector = document.querySelector('#language-switch');
   selector.value = language;

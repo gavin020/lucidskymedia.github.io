@@ -5202,6 +5202,7 @@ window.portfolioProjects = [
       "illustration"
     ],
     "skills": {
+      "ai": "I used AI for part of the design process.",
       "sketching": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship.",
       "illustration": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship."
     },
@@ -5228,7 +5229,7 @@ window.portfolioProjects = [
       },
       {
         "heading": "My role",
-        "text": "I explored letterforms, ornament and silhouettes by hand before refining the selected monogram. I developed a suite of finishes to show how the same mark reads in flat colour and in metallic treatments."
+        "text": "I explored letterforms, ornament and silhouettes by hand before refining the selected monogram. I developed a suite of finishes to show how the same mark reads in flat colour and in metallic treatments. I used AI for part of the design process."
       }
     ],
     "projectLinks": [
