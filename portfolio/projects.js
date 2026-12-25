@@ -2617,15 +2617,14 @@ window.portfolioProjects = [
         "label": "TREE11 Gorilla Padel — film still",
         "width": 2760,
         "height": 1550
-      },
-      {
-        "path": "ProjectsVisuals/media-____Tree11_Gorilla_padel/TREE11_Gorilla_Padel_VideoFrameVisual_006.png",
-        "label": "TREE11 Gorilla Padel — film still",
-        "width": 2758,
-        "height": 1548
       }
     ],
-    "videos": [],
+    "videos": [
+      {
+        "youtube": "https://youtu.be/E6oLXEhFmL0",
+        "label": "TREE11 Gorilla Padel — launch film"
+      }
+    ],
     "sourceFolder": "____Tree11_Gorilla_padel",
     "details": [
       {
@@ -5186,45 +5185,15 @@ window.portfolioProjects = [
     "disciplines": [
       "AD"
     ],
-    "summary": "I designed a visual identity for a jewellery maker. The logo studies explore fine lettering and how an interlocking monogram can reflect the pieces’ craftsmanship.",
+    "summary": "Atelier Warisan makes fine jewellery inspired by the heritage of the Maluku Islands. I designed the atelier’s monogram and wordmark, from pencil sketches to the gold logo used in its online shop.",
     "cover": {
-      "path": "ProjectsVisuals/media-____Atelier_Warisan/Atelier Warisan - monogram variations, soft Spencerian script with lavish flourishing, letters A and W gracefully overlapping, fine jewelry brand feel, whisper-thin lines and dramatic shaded swells, black ink on soft cream backg.jpg",
-      "label": "Atelier Warisan — Jewellery Identity",
-      "width": 3200,
-      "height": 1792
+      "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/thumbnail-gold.png",
+      "label": "Atelier Warisan — gold monogram",
+      "width": 960,
+      "height": 648,
+      "contain": true
     },
-    "gallery": [
-      {
-        "path": "ProjectsVisuals/media-____Atelier_Warisan/Atelier Warisan - sketch -04.png",
-        "label": "Atelier Warisan sketch",
-        "width": 1618,
-        "height": 1142
-      },
-      {
-        "path": "ProjectsVisuals/media-____Atelier_Warisan/Atelier Warisan - sketch -05.png",
-        "label": "Atelier Warisan sketch",
-        "width": 1030,
-        "height": 1006
-      },
-      {
-        "path": "ProjectsVisuals/media-____Atelier_Warisan/Atelier Warisan - sketch -07.png",
-        "label": "Atelier Warisan sketch",
-        "width": 1536,
-        "height": 1024
-      },
-      {
-        "path": "ProjectsVisuals/media-____Atelier_Warisan/Screenshot 2026-12-10 at 16.09.29.png",
-        "label": "Atelier Warisan — illustration study",
-        "width": 1040,
-        "height": 1376
-      },
-      {
-        "path": "ProjectsVisuals/media-____Atelier_Warisan/Screenshot 2026-12-10 at 16.09.34.png",
-        "label": "Atelier Warisan — illustration study",
-        "width": 1142,
-        "height": 1470
-      }
-    ],
+    "gallery": [],
     "videos": [],
     "sourceFolder": "____Atelier_Warisan",
     "cardSkills": [
@@ -5234,7 +5203,131 @@ window.portfolioProjects = [
     "skills": {
       "sketching": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship.",
       "illustration": "I sketched monogram and lettering variations and illustrated how the identity could reflect the jewellery’s craftsmanship."
-    }
+    },
+    "thumbnails": [
+      {
+        "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/thumbnail-gold.png",
+        "label": "Atelier Warisan — gold monogram",
+        "width": 960,
+        "height": 648,
+        "contain": true
+      },
+      {
+        "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/thumbnail-silver.png",
+        "label": "Atelier Warisan — silver monogram",
+        "width": 960,
+        "height": 648,
+        "contain": true
+      }
+    ],
+    "details": [
+      {
+        "heading": "The atelier",
+        "text": "Warisan means heritage. The atelier translates Moluccan symbols into contemporary jewellery in sterling silver. Its pieces are cast using the lost-wax method, finished by hand and made to order."
+      },
+      {
+        "heading": "My role",
+        "text": "I explored letterforms, ornament and silhouettes by hand before refining the selected monogram. I developed a suite of finishes to show how the same mark reads in flat colour and in metallic treatments."
+      }
+    ],
+    "projectLinks": [
+      {
+        "label": "Visit the Atelier Warisan webshop",
+        "url": "https://atelierwarisan.com/"
+      },
+      {
+        "label": "Read the atelier’s story",
+        "url": "https://atelierwarisan.com/pages/het-verhaal"
+      }
+    ],
+    "visualSections": [
+      {
+        "heading": "Final logo in use",
+        "text": "The selected monogram appears above the Atelier Warisan wordmark and tagline. The gold combination is used in the webshop header.",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/chosen-gold-lockup.png",
+            "label": "Selected logo — gold monogram and wordmark",
+            "width": 1500,
+            "height": 935,
+            "wide": false
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/webshop.jpg",
+            "label": "The logo in the Atelier Warisan webshop",
+            "width": 1500,
+            "height": 843,
+            "wide": false,
+            "url": "https://atelierwarisan.com/"
+          }
+        ]
+      },
+      {
+        "heading": "Logo finishes",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/white-silhouette.png",
+            "label": "White silhouette",
+            "width": 930,
+            "height": 744
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/gold-finish.png",
+            "label": "Metallic gold",
+            "width": 930,
+            "height": 744
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/flat-gold.png",
+            "label": "Flat gold",
+            "width": 930,
+            "height": 744
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/silver-finish.png",
+            "label": "Metallic silver",
+            "width": 930,
+            "height": 744
+          }
+        ]
+      },
+      {
+        "heading": "Sketches and development",
+        "text": "Pencil sketches and lettering studies explored the silhouette before linework, solid shapes and metallic treatments were compared.",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-pencil.jpg",
+            "label": "Pencil sketch on paper",
+            "width": 658,
+            "height": 1170
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-lettering.jpg",
+            "label": "Interlocking letterforms",
+            "width": 862,
+            "height": 608
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-line-work.jpg",
+            "label": "Ornament and linework study",
+            "width": 1170,
+            "height": 826
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-solid-shapes.jpg",
+            "label": "Solid shape and contrast study",
+            "width": 1030,
+            "height": 1006
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-metallic-study.jpg",
+            "label": "Early metallic study",
+            "width": 1170,
+            "height": 780
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bushido",

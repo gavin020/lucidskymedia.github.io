@@ -190,6 +190,9 @@ const ratingFilter = document.querySelector('#rating-filter');
 const reset = document.querySelector('#filter-reset');
 const count = document.querySelector('#project-count');
 const empty = document.querySelector('#empty-results');
+const pagination = document.querySelector('#project-pagination');
+const seeMore = document.querySelector('#projects-more');
+const seeLess = document.querySelector('#projects-less');
 const card = document.querySelector('#project-card');
 const siteTitle = document.title;
 const supportsYouTubeEmbed = ['http:', 'https:'].includes(location.protocol);
@@ -201,6 +204,8 @@ const filterValues = new Set(Object.values(disciplines).map(([value]) => value))
 const sortValues = new Set([...sort.options].map(option => option.value));
 const collator = new Intl.Collator(language, { sensitivity: 'base' });
 let selectedDiscipline = '';
+const initialProjectLimit = 12;
+let projectLimit = initialProjectLimit;
 let activeCase = '';
 let activeCaseVisibility = '';
 let returnFocus;
@@ -544,9 +549,7 @@ function showCollection(name, results) {
   grid.parentElement.hidden = results.length === 0;
 }
 
-function renderProjects() {
-  filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
-  const query = searchText(search.value).split(/\s+/).filter(Boolean);
+function matchingProjects(query = searchText(search.value).split(/\s+/).filter(Boolean)) {
   const visible = workSelection.filter(project => matches(project, query));
   if (sort.value === 'featured' && !profile) {
     visible.sort(compareFeatured);
@@ -554,11 +557,32 @@ function renderProjects() {
     const direction = sort.value === 'title-desc' ? -1 : 1;
     visible.sort((a, b) => direction * collator.compare(a.title, b.title));
   }
-  showCollection('commercial', visible.filter(project => project.collection === 'commercial'));
-  showCollection('personal', visible.filter(project => project.collection === 'personal'));
-  count.textContent = format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
+  return visible;
+}
+
+function renderProjects() {
+  filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
+  const query = searchText(search.value).split(/\s+/).filter(Boolean);
+  const visible = matchingProjects(query);
+  projectLimit = Math.min(projectLimit, Math.max(initialProjectLimit, visible.length));
+  const shown = visible.slice(0, projectLimit);
+  showCollection('commercial', shown.filter(project => project.collection === 'commercial'));
+  showCollection('personal', shown.filter(project => project.collection === 'personal'));
+  seeMore.hidden = shown.length >= visible.length;
+  seeLess.hidden = shown.length <= initialProjectLimit;
+  pagination.hidden = seeMore.hidden && seeLess.hidden;
+  count.textContent = shown.length < visible.length
+    ? format('{shown} of {total} projects', { shown: shown.length, total: visible.length })
+    : format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
   empty.hidden = visible.length > 0;
   reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && !ratingFilter.value && sort.value === 'featured';
+}
+
+function revealPersonalProjects() {
+  const first = matchingProjects().findIndex(project => project.collection === 'personal');
+  if (first < projectLimit) return;
+  projectLimit = first + 1;
+  renderProjects();
 }
 
 function compareFeatured(a, b) {
@@ -573,6 +597,7 @@ function clearProjectFilters() {
 }
 
 function updateProjects() {
+  projectLimit = initialProjectLimit;
   storeFilters();
   renderProjects();
 }
@@ -618,6 +643,17 @@ function setupWork() {
   skill.addEventListener('change', updateProjects);
   sort.addEventListener('change', updateProjects);
   ratingFilter.addEventListener('change', updateProjects);
+  seeMore.addEventListener('click', () => {
+    const firstNewProject = matchingProjects()[projectLimit];
+    projectLimit += 12;
+    renderProjects();
+    cards.get(firstNewProject?.id)?.focus();
+  });
+  seeLess.addEventListener('click', () => {
+    projectLimit = Math.max(initialProjectLimit, projectLimit - 6);
+    renderProjects();
+    (seeLess.hidden ? seeMore : seeLess).focus();
+  });
   reset.addEventListener('click', () => {
     clearProjectFilters();
     updateProjects();
@@ -1272,10 +1308,20 @@ function addGallery(grid, assets) {
   }, { threshold: 0.12 });
   caseMediaCleanup.push(() => reveal.disconnect());
   assets.forEach((item, index) => {
-    const figure = element('figure', item.width / item.height > 1.6 && index % 4 === 0 ? 'wide-visual' : '');
+    const wide = item.wide ?? (item.width / item.height > 1.6 && index % 4 === 0);
+    const figure = element('figure', wide ? 'wide-visual' : '');
     const visual = image(item);
     visual.classList.add('gallery-image');
-    figure.append(visual, element('figcaption', '', item.label));
+    if (item.url) {
+      const website = link('', item.url);
+      website.target = '_blank';
+      website.rel = 'noopener';
+      website.append(visual);
+      figure.append(website);
+    } else {
+      figure.append(visual);
+    }
+    figure.append(element('figcaption', '', item.label));
     grid.append(figure);
     reveal.observe(visual);
   });
@@ -1696,6 +1742,7 @@ function buildCase(project, state) {
   } else if (mainImage) {
     const visual = element('figure', 'case-keyvisual case-lead-image opening-media');
     if (comingSoon) visual.classList.add('is-coming-soon');
+    if (mainImage.contain) visual.classList.add('contain-visual');
     const lead = image(mainImage, { alt: comingSoon ? '' : mainImage.label, eager: true });
     if (mainImage.thumbnailPosition) lead.style.objectPosition = mainImage.thumbnailPosition;
     visual.append(lead);
@@ -1888,10 +1935,11 @@ function renderRoute({ initial = false, keepFilters = false } = {}) {
     clearCaseMedia();
     casePage.replaceChildren();
     homepage.hidden = false;
-    if (!keepFilters) {
+    if (!keepFilters && !reset.hidden) {
       clearProjectFilters();
       updateProjects();
     }
+    if (fragment === '#personal-universe') revealPersonalProjects();
     renderShowreel();
     document.title = profile ? tr(profile.title) + ' — Gavin Kempenaar' : siteTitle;
     const target = document.getElementById(id ? 'work' : fragment.slice(1) || 'top');
@@ -1906,6 +1954,7 @@ function renderRoute({ initial = false, keepFilters = false } = {}) {
   } else if (id) {
     document.getElementById('work').scrollIntoView();
   } else if (initial && fragment) {
+    if (fragment === '#personal-universe') revealPersonalProjects();
     document.getElementById(fragment.slice(1))?.scrollIntoView();
   }
 }
@@ -1938,8 +1987,11 @@ document.addEventListener('click', event => {
     return;
   }
   if (href === '#personal-universe' && document.querySelector('#personal-universe').hidden) {
-    clearProjectFilters();
-    updateProjects();
+    if (!matchingProjects().some(project => project.collection === 'personal')) {
+      clearProjectFilters();
+      updateProjects();
+    }
+    revealPersonalProjects();
   }
   if (!isProject && !activeCase) return;
   event.preventDefault();

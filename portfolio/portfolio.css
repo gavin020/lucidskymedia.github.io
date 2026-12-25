@@ -152,6 +152,8 @@ img { -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 .work-results { display: flex; flex-wrap: wrap; gap: .9rem; align-items: baseline; margin-top: .8rem; }
 .work-results p { margin: 0; font-size: .9rem; }
+.project-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.project-pagination[hidden] { display: none; }
 .reset-button { padding: 0; color: var(--lime); border: 0; background: transparent; text-decoration: underline; font-size: .9rem; }
 .collection { scroll-margin-top: 2rem; }
 .collection h3 { font-size: clamp(1.7rem, 2.8vw, 2.75rem); margin: 0 0 1.15rem; }
@@ -646,6 +648,8 @@ html:has(.sketch-viewer[open]) { overflow: hidden; }
 }
 .opening-media .motion-screen > img,
 .case-lead-image.opening-media > img { object-fit: cover; }
+.case-lead-image.opening-media.contain-visual { background: #000; }
+.case-lead-image.opening-media.contain-visual > img { object-fit: contain; }
 .opening-media .youtube-player { border-radius: 0; }
 .opening-media .motion-caption {
   width: min(1460px, calc(100% - 88px));
@@ -688,6 +692,7 @@ body { background: radial-gradient(ellipse at 70% 22%, var(--hour-tint), transpa
 .gallery-image.is-entering { animation: media-enter .62s cubic-bezier(.2,.6,.35,1) both; }
 @keyframes media-enter { from { opacity: .35; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .case-media-grid > figure.wide-visual { grid-column: 1 / -1; }
+.case-media-grid figure > a { display: block; border-radius: .65rem; }
 .case-media-grid .motion-stage .motion-screen { max-height: none; }
 .portrait-film.motion-stage .motion-screen { aspect-ratio: 9 / 16; max-height: min(540px, 70svh); }
 @media (prefers-reduced-motion: reduce) {
