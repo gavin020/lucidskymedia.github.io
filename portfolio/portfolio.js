@@ -588,20 +588,18 @@ function cancelProjectAnimations() {
   projectAnimations = [];
 }
 
-function visibleProjectCards(projects) {
-  const ids = new Set(projects.map(project => project.id));
-  return [...document.querySelectorAll('#commercial-projects .work-card, #personal-projects .work-card')]
-    .filter(card => ids.has(card.dataset.project));
+function visibleProjectCards() {
+  return [...document.querySelectorAll('#commercial-projects .work-card, #personal-projects .work-card')];
 }
 
-function animateProjectCards(cards, entering) {
+function animateProjectCards(cards, entering, { duration = entering ? 275 : 205, stagger = entering ? 32 : 26 } = {}) {
   if (reducedMotion.matches || !cards[0]?.animate) return [];
   const keyframes = entering
     ? [{ opacity: 0, translate: '0 9px' }, { opacity: 1, translate: '0 0' }]
     : [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 5px' }];
   projectAnimations = cards.map((card, index) => card.animate(keyframes, {
-    duration: entering ? 275 : 205,
-    delay: index * (entering ? 32 : 26),
+    duration,
+    delay: index * stagger,
     easing: entering ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.75, 0.35)',
     fill: entering ? 'backwards' : 'both',
   }));
@@ -612,14 +610,16 @@ function showMoreProjects() {
   const previousLimit = projectLimit;
   projectLimit += 12;
   renderProjects();
-  const newCards = visibleProjectCards(matchingProjects().slice(previousLimit, projectLimit));
+  const added = new Set(matchingProjects().slice(previousLimit, projectLimit).map(project => project.id));
+  const newCards = visibleProjectCards().filter(card => added.has(card.dataset.project));
   animateProjectCards(newCards, true);
   newCards[0]?.focus();
 }
 
 async function showFewerProjects() {
   const nextLimit = Math.max(initialProjectLimit, projectLimit - 6);
-  const leaving = visibleProjectCards(matchingProjects().slice(nextLimit, projectLimit)).reverse();
+  const removed = new Set(matchingProjects().slice(nextLimit, projectLimit).map(project => project.id));
+  const leaving = visibleProjectCards().filter(card => removed.has(card.dataset.project)).reverse();
   cancelProjectAnimations();
   const animations = animateProjectCards(leaving, false);
   if (animations.length) {
@@ -657,6 +657,31 @@ function updateProjects() {
   renderProjects();
 }
 
+async function transitionProjectFilters() {
+  cancelProjectAnimations();
+  storeFilters();
+  const currentCards = visibleProjectCards();
+  const currentIds = new Set(currentCards.map(card => card.dataset.project));
+  const nextIds = new Set(matchingProjects().slice(0, initialProjectLimit).map(project => project.id));
+  const leaving = currentCards.filter(card => !nextIds.has(card.dataset.project)).reverse();
+  const exit = animateProjectCards(leaving, false, {
+    duration: 150,
+    stagger: Math.min(20, 110 / Math.max(1, leaving.length - 1)),
+  });
+  if (exit.length) {
+    seeMore.disabled = seeLess.disabled = true;
+    await Promise.allSettled(exit.map(animation => animation.finished));
+    if (exit !== projectAnimations) return;
+  }
+  projectLimit = initialProjectLimit;
+  renderProjects();
+  const entering = visibleProjectCards().filter(card => !currentIds.has(card.dataset.project));
+  animateProjectCards(entering, true, {
+    duration: 240,
+    stagger: Math.min(24, 132 / Math.max(1, entering.length - 1)),
+  });
+}
+
 function setupWork() {
   const focus = document.querySelector('#portfolio-focus');
   const views = [['', 'Creative Studio · All work'], ...Object.entries(profiles).map(([id, view]) => [id, view.title])];
@@ -678,7 +703,7 @@ function setupWork() {
     button.type = 'button';
     button.addEventListener('click', () => {
       selectedDiscipline = value === selectedDiscipline ? '' : value;
-      updateProjects();
+      transitionProjectFilters();
     });
     filterButtons.set(value, button);
     filters.append(button);
@@ -693,16 +718,16 @@ function setupWork() {
     option.value = value;
     skill.append(option);
   });
-  search.addEventListener('input', updateProjects);
-  role.addEventListener('change', updateProjects);
-  skill.addEventListener('change', updateProjects);
-  sort.addEventListener('change', updateProjects);
-  ratingFilter.addEventListener('change', updateProjects);
+  search.addEventListener('input', transitionProjectFilters);
+  role.addEventListener('change', transitionProjectFilters);
+  skill.addEventListener('change', transitionProjectFilters);
+  sort.addEventListener('change', transitionProjectFilters);
+  ratingFilter.addEventListener('change', transitionProjectFilters);
   seeMore.addEventListener('click', showMoreProjects);
   seeLess.addEventListener('click', showFewerProjects);
   reset.addEventListener('click', () => {
     clearProjectFilters();
-    updateProjects();
+    transitionProjectFilters();
     filterButtons.get('').focus();
   });
 }
