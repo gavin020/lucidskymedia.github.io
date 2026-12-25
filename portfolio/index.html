@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100f14">
   <link id="site-icon" rel="icon" type="image/png" sizes="64x64" href="portfolio-media/gk-icon.png">
-  <meta name="description" content="Portfolio of Gavin Kempenaar, an independent creative near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
-  <title>Gavin Kempenaar | Independent Creative Portfolio</title>
+  <meta name="description" content="Independent Creative Director and Art Director near Amsterdam, working across campaigns, film, motion design, interactive experiences and AI production.">
+  <title>Gavin Kempenaar | Freelance Creative Director &amp; Art Director Amsterdam</title>
   <link rel="canonical" href="https://gavinkempenaar.com/portfolio/">
   <link rel="alternate" hreflang="en" href="https://gavinkempenaar.com/portfolio/">
   <link rel="alternate" hreflang="nl" href="https://gavinkempenaar.com/portfolio/?lang=nl">
@@ -14,8 +14,8 @@
   <link rel="alternate" hreflang="x-default" href="https://gavinkempenaar.com/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gavin Kempenaar">
-  <meta property="og:title" content="Gavin Kempenaar | Independent Creative Portfolio">
-  <meta property="og:description" content="Portfolio of Gavin Kempenaar, an independent creative near Amsterdam. Explore campaigns, art direction, motion graphics, film and interactive work.">
+  <meta property="og:title" content="Gavin Kempenaar | Freelance Creative Director &amp; Art Director Amsterdam">
+  <meta property="og:description" content="Independent Creative Director and Art Director near Amsterdam, working across campaigns, film, motion design, interactive experiences and AI production.">
   <meta property="og:url" content="https://gavinkempenaar.com/portfolio/">
   <meta property="og:image" content="https://gavinkempenaar.com/portfolio/ProjectsVisuals/media-____Showreel/Showreel_Thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,18 +24,19 @@
     "@context": "https://schema.org",
     "@graph": [
       {"@type": "WebSite", "@id": "https://gavinkempenaar.com/#website", "name": "Gavin Kempenaar", "url": "https://gavinkempenaar.com/portfolio/", "inLanguage": ["en", "nl", "es"], "publisher": {"@id": "https://gavinkempenaar.com/#gavin"}},
-      {"@type": "Person", "@id": "https://gavinkempenaar.com/#gavin", "name": "Gavin Kempenaar", "alternateName": "Star Child", "url": "https://gavinkempenaar.com/portfolio/", "jobTitle": "Independent Creative", "knowsAbout": ["Creative direction", "Art direction", "Motion graphics", "Animation", "Film editing", "Content creation", "Game design"], "sameAs": ["https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/"]}
+      {"@type": "Person", "@id": "https://gavinkempenaar.com/#gavin", "name": "Gavin Kempenaar", "alternateName": "Star Child", "url": "https://gavinkempenaar.com/portfolio/", "jobTitle": "Independent Creative Director and Art Director", "knowsAbout": ["Creative direction", "Art direction", "Motion graphics", "Animation", "Film editing", "Content creation", "Game design"], "sameAs": ["https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/"]}
     ]
   }
   </script>
   <link rel="stylesheet" href="portfolio.css?v=warisan-padel-1">
+  <link rel="stylesheet" href="commercial.css?v=commercial-v2">
   <script defer src="projects.js?v=warisan-sketches-2"></script>
-  <script defer src="project-curation.js?v=featured-selection-1"></script>
-  <script defer src="portfolio-translations.js?v=warisan-sketches-2"></script>
+  <script defer src="project-curation.js?v=commercial-v2"></script>
+  <script defer src="portfolio-translations.js?v=commercial-v2"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
-  <script defer src="portfolio.js?v=filter-motion-1"></script>
+  <script defer src="portfolio.js?v=commercial-v2"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -45,14 +46,24 @@
       <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false"><span class="menu-glyph" aria-hidden="true"></span><span>Menu</span></button>
       <nav class="nav" id="site-menu" aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#personal-universe">Personal Work</a>
-        <a class="sketchbook-link" href="#project/sketches">SketchBook</a>
-        <a href="?role=experiments-ai#work">Experiments &amp; AI</a>
-        <a href="#about">About &amp; CVs</a>
-        <form class="menu-search" id="menu-search" role="search" aria-label="Search projects">
+        <a href="services/">Services</a>
+        <a href="ai/">AI &amp; Experiments</a>
+        <a href="#about">About</a>
+        <a class="contact-pill" href="#contact">Contact</a>
+        <details class="studio-secondary">
+          <summary>More</summary>
+          <div>
+            <a href="#personal-universe">Personal Work</a>
+            <a href="#project/sketches">SketchBook</a>
+            <a href="#cv">Download a CV</a>
+            <a href="for/">Portfolios by audience</a>
+            <a href="cases/">Project archive</a>
+            <form class="menu-search" id="menu-search" role="search" aria-label="Search projects">
           <input type="search" id="menu-search-input" placeholder="Search projects" aria-label="Search projects" required>
           <button type="submit">Search</button>
         </form>
+          </div>
+        </details>
         <select class="language-switch" id="language-switch" aria-label="Website language">
           <option value="en" lang="en">English</option>
           <option value="nl" lang="nl">Nederlands</option>
@@ -71,20 +82,27 @@
 
   <main id="homepage">
     <section class="hero" aria-labelledby="headline">
-      <div class="home-showreel" id="home-showreel" hidden></div>
-      <div class="container hero-wrap">
+      <div class="container hero-wrap studio-hero-wrap">
         <div class="hero-copy">
-          <p class="eyebrow hero-byline">
-            <span class="byline-accessible">Independent creative based near Amsterdam</span>
-            <span aria-hidden="true"><span>Independent</span> <span id="rotating-role">Creative</span> / Amsterdam, NL</span>
-          </p>
+          <p class="studio-identity hero-byline">Gavin Kempenaar · Independent Creative Director, Art Director and Multidisciplinary Creative</p>
+          <p class="studio-availability">Available for freelance collaborations</p>
           <h1 id="headline">I think it.<br>I pitch it.<br><span class="gradient-text">I make it.</span></h1>
           <p class="hero-sub">I turn ideas into campaigns, visual worlds, films, motion and illustration. From the first spark to the final frame.</p>
           <div class="actions">
             <a class="btn primary" href="#work">Explore the work</a>
+            <a class="btn outline" href="#contact">Let’s work together</a>
             <a class="btn outline" id="showreel-link" href="#project/showreel">Showreel</a>
             <a class="btn outline" id="profile-cv-link" href="#cv" hidden>View relevant CV</a>
           </div>
+        </div>
+        <div id="home-showreel" hidden>
+          <a class="studio-showreel" href="#project/showreel" aria-label="Watch Gavin’s showreel">
+            <picture>
+              <source media="(max-width: 760px)" srcset="portfolio-media/commercial/showreel-560.jpg">
+              <img src="ProjectsVisuals/media-____Showreel/Showreel_Thumbnail.jpg" alt="" width="1000" height="562" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="studio-showreel-label">Watch showreel ↗</span>
+          </a>
         </div>
         <div class="hero-art" id="hero-art" aria-label="Featured projects">
           <div class="orb" aria-hidden="true"></div>
@@ -92,13 +110,20 @@
       </div>
     </section>
 
+    <section class="studio-credibility" aria-labelledby="brands-heading">
+      <div class="container">
+        <h2 id="brands-heading">Brands I’ve contributed work to</h2>
+        <!-- commercial brands --><ul class="commercial-brand-list"><li><a href="/portfolio/cases/porsche/">Porsche</a></li><li><a href="/portfolio/cases/mcdonalds/">McDonald’s</a></li><li><a href="/portfolio/cases/heineken-case/">Heineken</a></li><li><a href="/portfolio/cases/adidas-nitrocharge/">adidas</a></li><li><a href="/portfolio/cases/puma-footlocker/">PUMA</a></li><li><a href="/portfolio/cases/puma-footlocker/">Foot Locker</a></li><li><a href="/portfolio/cases/redbull-powerflakes/">Red Bull</a></li><li><a href="/portfolio/cases/lor-doubleshot/">L’OR</a></li><li><a href="/portfolio/cases/miele/">Miele</a></li><li><a href="/portfolio/cases/secret-beauty-case/">ICI PARIS XL</a></li><li><a href="/portfolio/cases/unicef/">UNICEF</a></li><li><a href="/portfolio/cases/dela/">DELA</a></li><li><a href="/portfolio/cases/parkbee/">ParkBee</a></li><li><a href="/portfolio/cases/postnl/">PostNL</a></li><li><a href="/portfolio/cases/kia/">Kia</a></li><li><a href="/portfolio/cases/rumor-has-it/">Samsung</a></li></ul><!-- end commercial brands -->
+        <a class="about-text-link" href="#recognition-heading">Selected project awards ↗</a>
+      </div>
+    </section>
     <section class="section work-section" id="work" aria-labelledby="work-heading" tabindex="-1">
       <div class="container">
         <div class="sec-head">
           <h2 id="work-heading">Ideas made <span class="serif gradient-text">real.</span></h2>
           <div class="work-intro">
             <p>Explore campaigns, film and motion, or step into my own worlds.</p>
-            <a class="about-text-link" href="?skill=ai#work">Explore AI projects ↗</a>
+            <a class="about-text-link" href="cases/">Browse the complete archive ↗</a>
           </div>
         </div>
 
@@ -142,6 +167,18 @@
       </div>
     </section>
 
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="sec-head"><h2 id="services-heading">Services</h2><p>Creative direction and hands-on production for agencies, brands and production teams.</p></div>
+        <ul class="studio-services-links">
+          <li><a href="services/creative-direction/">Creative Direction &amp; Campaigns</a></li>
+          <li><a href="services/ai-production/">AI Films &amp; Creative Production</a></li>
+          <li><a href="services/motion-design/">Motion Design &amp; Visual Development</a></li>
+          <li><a href="services/film-production/">Film &amp; Content Production</a></li>
+        </ul>
+        <div class="actions"><a class="btn outline" href="for/">Portfolios by audience</a><a class="btn outline" href="ai/">Explore the AI workflow</a></div>
+      </div>
+    </section>
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
         <figure class="about-monogram" aria-hidden="true">
@@ -150,9 +187,9 @@
         <div class="about-copy">
           <p class="eyebrow">About Gavin</p>
           <h2 id="about-heading">I draw ideas. <span class="serif gradient-text">Then I make them.</span></h2>
-          <p>I’m Gavin Kempenaar, an independent creative based near Amsterdam. I help brands and teams work out what they want to say, show them what it could look like, and make it from the ground up.</p>
+          <p>I’m Gavin Kempenaar, an independent Creative Director, Art Director and multidisciplinary creative based near Amsterdam. I help agencies and brand teams develop and pitch ideas, lead creative work and carry it through to production.</p>
           <p>I’ve been drawing since I could hold a pencil. I still sketch when I need to work out how a scene moves, what a character feels, or where somebody might go next. Studying Game Design &amp; Development at HKU added a question I still use in my work. What can someone actually do inside this story?</p>
-          <p>I think of myself as a creative Swiss Army knife. I can lead a pitch, draw the storyboard, build a prototype or take a film through the edit. That’s why you’ll find a VR installation, a sports film and a sketchbook in the same portfolio.</p>
+          <p>Street culture, dance, illustration and gaming still shape how I work. I can lead a pitch, draw the storyboard, build a prototype or take a film through the edit. I bring the same curiosity to new tools, from interactive technology to creative AI.</p>
           <div class="actions">
             <a class="btn primary" href="#work">Explore the work</a>
             <a class="btn outline" href="#cv">Download a CV</a>
@@ -189,12 +226,13 @@
         <div class="about-record">
           <section aria-labelledby="recognition-heading">
             <h3 id="recognition-heading">Selected recognition</h3>
-            <p>Awards for projects I contributed to with my teams.</p>
+            <p>Selected project awards from this portfolio and the Radha &amp; Gavin team book.</p>
             <ul class="about-awards">
-              <li><a href="#project/smint-wordsmint">WordSmint</a><span>Bronze Lovie Award · Silver AMMA</span><a class="about-source" href="https://www.radhaengavin.com/work" aria-label="Award credits for WordSmint">Credits ↗</a></li>
+              <li><a href="#project/smint-wordsmint">WordSmint</a><span>Bronze Lovie Award (Best Voice Application) · Silver AMMA (Media Innovation)</span><a class="about-source" href="https://www.radhaengavin.com/work" aria-label="Award credits for WordSmint">Credits ↗</a></li>
               <li><a href="#project/runlike">Run Like a Refugee</a><span>Silver Lovie Award</span><a class="about-source" href="https://www.radhaengavin.com/work" aria-label="Award credits for Run Like a Refugee">Credits ↗</a></li>
               <li><a href="#project/adidas-nitrocharge">adidas Nitrocharge Your Game</a><span>Gold and Silver Lovie Awards · D&amp;AD Wood Pencil</span><a class="about-source" href="https://www.dandad.org/work/d-ad-awards-archive/nitrocharge-your-game" aria-label="D&amp;AD award record for adidas Nitrocharge Your Game">D&amp;AD ↗</a></li>
-              <li><a href="https://www.radhaengavin.com/work">McTrax</a><span>Bronze Cannes Lion · ADCN Silver Lamp</span></li>
+              <li><a href="https://www.radhaengavin.com/work">McTrax</a><span>Bronze Cannes Lion · ADCN Silver Lamp (Next Technology)</span></li>
+              <li><a href="https://www.radhaengavin.com/work">McDonald’s Present Calendar</a><span>Silver Effie (2016)</span><a class="about-source" href="https://evmi.nl/nieuws/moestuintjes-en-hertog-jan-winnen-gouden-effie" aria-label="2016 Silver Effie award coverage">Award ↗</a></li>
             </ul>
           </section>
           <section aria-labelledby="recommendations-heading">

@@ -1,0 +1,79 @@
+/* Commercial portfolio pages share the portfolio colour and type variables. */
+.commercial-page .commercial-main { width: min(1260px, calc(100% - 48px)); margin-inline: auto; }
+.commercial-intro { display: grid; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2.5rem, 7vw, 6.5rem); }
+.commercial-intro.with-art { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.commercial-intro h1 { font-size: clamp(2.45rem, 6vw, 6rem); line-height: .98; letter-spacing: -.055em; margin: 0 0 1.15rem; overflow-wrap: anywhere; }
+.commercial-intro p, .commercial-section > p, .commercial-contact p { max-width: 62ch; line-height: 1.6; }
+.commercial-intro img { display: block; width: 100%; height: auto; max-height: 570px; object-fit: contain; background: var(--panel); border: 1px solid var(--line); }
+.commercial-links, .commercial-footer { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; align-items: center; }
+.commercial-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9rem; }
+.commercial-section, .commercial-contact { border-top: 1px solid var(--line); padding-block: clamp(1.8rem, 4vw, 3.5rem); }
+.commercial-section h2, .commercial-contact h2 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
+.commercial-work-grid, .commercial-services-grid, .commercial-notes { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.commercial-work-card, .commercial-services-grid article, .commercial-audience-grid li { background: var(--panel); border: 1px solid var(--line); overflow: hidden; border-radius: .65rem; }
+.commercial-work-card:hover, .commercial-audience-grid li:focus-within { border-color: var(--hour-accent, var(--violet)); }
+.commercial-work-card h3, .commercial-work-grid figcaption { margin: .85rem 1rem; font-size: 1rem; overflow-wrap: anywhere; }
+.commercial-work-grid figure { margin: 0; min-width: 0; }
+.commercial-work-grid img, .commercial-services-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel); }
+.commercial-work-grid figure img { object-fit: contain; }
+.commercial-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.commercial-services-grid article > div { padding: clamp(1rem, 3vw, 2rem); }
+.commercial-services-grid h2 { font-size: clamp(1.4rem, 3vw, 2.45rem); }
+.commercial-capabilities, .commercial-archive, .commercial-audience-grid { margin: 0; padding: 0; list-style: none; }
+.commercial-capabilities li { border-top: 1px solid var(--line); padding: .65rem 0; }
+.commercial-capabilities { margin-block: 1rem; }
+.commercial-archive, .commercial-audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.commercial-archive a, .commercial-audience-grid a { display: block; min-height: 44px; padding: .7rem 0; overflow-wrap: anywhere; }
+.commercial-audience-grid a { padding: 1rem; }
+.commercial-audience-grid span { display: block; margin-top: .5rem; color: var(--muted); line-height: 1.5; }
+.commercial-workflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; padding-left: 1.5rem; }
+.commercial-workflow li { border-top: 1px solid var(--line); padding: .9rem 0; }
+.commercial-workflow h3, .commercial-workflow p { margin: 0 0 .45rem; }
+.commercial-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; }
+.commercial-contact .actions { margin-top: 1rem; }
+.hero .studio-hero-wrap { min-height: auto; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: clamp(1.5rem, 4vw, 4.5rem); }
+.hero .studio-hero-wrap .hero-copy { padding: 0; }
+.studio-hero-wrap .hero-copy h1 { margin-bottom: .85rem; font-size: clamp(3.1rem, 6.6vw, 7.1rem); line-height: .93; }
+.studio-identity { font-size: clamp(.85rem, 1.45vw, 1.08rem); line-height: 1.45; color: var(--ink); margin: 0 0 1rem; max-width: 54ch; }
+.studio-availability { display: inline-flex; align-items: center; gap: .42rem; color: var(--muted); font-size: .85rem; margin: 0 0 .8rem; }
+.studio-availability::before { content:''; width: .45rem; height: .45rem; border-radius: 50%; background: var(--lime); }
+.studio-hero-wrap .hero-sub { margin-bottom: 1rem; }
+.studio-hero-wrap .actions { gap: .5rem; margin: 0; }
+.studio-showreel { display: grid; align-items: end; isolation: isolate; overflow: hidden; border-radius: .8rem; border: 1px solid var(--line); background: #100d15; }
+.studio-showreel picture, .studio-showreel-label { grid-area: 1 / 1; }
+.studio-showreel img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.studio-showreel-label { z-index: 1; padding: .75rem 1rem; color: #fff; background: #100d15e8; font-weight: 650; }
+.studio-showreel:hover { border-color: var(--lime); }
+.hero .studio-hero-wrap .hero-art { grid-column: 2; grid-row: 1; }
+.studio-hero-wrap .hero-art:not([hidden]) { display: block; }
+.studio-credibility { border-bottom: 1px solid var(--line); padding-block: clamp(1.4rem, 3vw, 2.5rem); }
+.studio-credibility h2 { font-size: 1.25rem; margin-bottom: .65rem; }
+.commercial-brand-list { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; padding:0; margin:.6rem 0; list-style:none; }
+.commercial-brand-list a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 650; }
+.commercial-brand-list a:hover, .studio-secondary a:hover { color: var(--violet); }
+.studio-secondary { position: relative; }
+.studio-secondary summary { cursor: pointer; min-height: 44px; align-content: center; white-space: nowrap; }
+.studio-secondary > div { position: absolute; z-index: 15; top: 100%; right: 0; display: grid; gap: .6rem; padding: .85rem; border: 1px solid var(--line); border-radius: .6rem; min-width: 15rem; background: var(--panel); }
+.studio-secondary[open] .menu-search input { width: 100%; }
+.studio-services-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; list-style:none; padding: 0; }
+.studio-services-links a { display: flex; align-items: center; min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: .6rem; }
+.studio-services-links a:hover { border-color: var(--violet); }
+@media (max-width: 1260px) {
+  .site-menu-ready .studio-secondary > div { position: static; }
+  .site-menu-ready .studio-secondary a { min-height: 38px; }
+}
+@media (max-width: 760px) {
+  .commercial-page .commercial-main { width: calc(100% - 32px); }
+  .commercial-intro.with-art, .commercial-services-grid, .commercial-notes { grid-template-columns: 1fr; }
+  .commercial-work-grid, .commercial-archive, .commercial-audience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero .studio-hero-wrap { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero .studio-hero-wrap .hero-art { grid-column: 1; grid-row: auto; }
+  .hero .studio-hero-wrap .hero-copy h1 { font-size: clamp(2.55rem, 11vw, 4.7rem); }
+  .studio-hero-wrap .actions .btn { padding: .6rem .8rem; }
+}
+@media (max-width: 420px) {
+  .commercial-workflow, .commercial-audience-grid { grid-template-columns: 1fr; }
+}
+
+.hero.profile-hero .studio-hero-wrap { display: block; }
+.site-menu-ready .studio-secondary .menu-search { order: initial; }

@@ -213,7 +213,6 @@ let activeCase = '';
 let activeCaseVisibility = '';
 let returnFocus;
 let homeScroll = 0;
-let homePreview;
 let casePreview;
 let youtubeApi;
 let caseMediaCleanup = [];
@@ -387,7 +386,9 @@ function setupSiteMenu() {
   const button = header.querySelector('.menu-toggle');
   const menu = header.querySelector('#site-menu');
   const compact = matchMedia('(max-width: 1260px)');
+  const secondary = menu.querySelector(".studio-secondary");
   function setOpen(open) {
+    if (!open) secondary.open = false;
     header.toggleAttribute('data-menu-open', open);
     button.setAttribute('aria-expanded', String(open));
   }
@@ -733,10 +734,7 @@ function setupWork() {
 }
 
 function setupProfile() {
-  if (!profile) {
-    setupRoleRotation();
-    return;
-  }
+  if (!profile) return;
   const hero = document.querySelector('.hero');
   hero.classList.add('profile-hero');
   hero.querySelector('.hero-byline').hidden = true;
@@ -751,38 +749,6 @@ function setupProfile() {
   document.querySelector('.nav a[href="#personal-universe"]').href = url.href;
 }
 
-function setupRoleRotation() {
-  const title = document.querySelector('#rotating-role');
-  const labels = ['Creative', 'Creative Director', 'Art Director', 'Creative Lead', 'Content Creator', 'Motion Graphic Designer', 'Animator'].map(tr);
-  if (language === 'es') {
-    const qualifier = title.previousElementSibling;
-    title.after(' ', qualifier);
-  }
-  let index = 0;
-  let rotation;
-  let transition;
-  function schedule() {
-    clearInterval(rotation);
-    transition?.cancel();
-    if (reducedMotion.matches || document.hidden) return;
-    rotation = setInterval(async () => {
-      if (activeCase) return;
-      transition = title.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-.24em)' }], { duration: 200, fill: 'forwards', easing: 'ease-in' });
-      try {
-        await transition.finished;
-      } catch {
-        return;
-      }
-      index = (index + 1) % labels.length;
-      title.textContent = labels[index];
-      transition.cancel();
-      transition = title.animate([{ opacity: 0, transform: 'translateY(.24em)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, easing: 'ease-out' });
-    }, 4200);
-  }
-  reducedMotion.addEventListener('change', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  schedule();
-}
 
 function renderHero() {
   const art = document.querySelector('#hero-art');
@@ -792,6 +758,8 @@ function renderHero() {
     return;
   }
   art.querySelectorAll('.photo').forEach(photo => photo.remove());
+  renderShowreel();
+  if (!document.querySelector('#home-showreel').hidden) return;
   const featured = projects
     .filter(project => project.cover && visibility(project) !== 'hidden')
     .sort(compareFeatured)
@@ -819,16 +787,9 @@ function renderShowreel() {
   const display = !profile && !activeCase && state === 'visible' && project.videos.length > 0;
   showreel.hidden = Boolean(profile) || state === 'hidden';
   showreel.textContent = tr(state === 'coming-soon' ? 'Showreel · Coming Soon' : 'Showreel');
-  mount.closest('.hero').classList.toggle('has-showreel', display);
   mount.hidden = !display;
-  if (display && !homePreview) {
-    homePreview = motionStage(project.videos[0], project.cover, { showreel: true });
-    mount.replaceChildren(homePreview.node);
-  } else if (!display && homePreview) {
-    homePreview.destroy();
-    homePreview = null;
-    mount.replaceChildren();
-  }
+  const fallback = document.querySelector('#hero-art');
+  fallback.hidden = display || Boolean(profile) || !fallback.querySelector('.photo');
 }
 
 function setupVisibilitySettings() {
@@ -1972,7 +1933,10 @@ function buildCase(project, state) {
   footer.setAttribute('aria-label', tr('Project navigation'));
   const backBottom = back.cloneNode(true);
   backBottom.className = '';
-  footer.append(backBottom);
+  footer.append(backBottom, link("Let’s work together", "#contact"));
+  if ((!publishedVisibility[project.id] || publishedVisibility[project.id] === 'visible') && window.portfolioProjects.some(item => item.id === project.id)) {
+    footer.append(link('Shareable case page', 'cases/' + project.id + '/'));
+  }
   if (next) footer.append(link(format('Next project · {project}', { project: next.title }), projectHash(next)));
   content.append(footer);
   return content;

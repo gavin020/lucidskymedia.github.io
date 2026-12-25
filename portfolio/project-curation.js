@@ -2,15 +2,16 @@ window.portfolioCuration = {
   "featured": [
     "porsche",
     "lor-doubleshot",
-    "alpenliebe-minions",
-    "omron",
-    "smint-wordsmint",
+    "hyrox-padel",
     "bravilor",
     "parkbee",
-    "marathon",
-    "hyrox-padel",
+    "runlike",
     "dela",
-    "atelier-warisan"
+    "heineken-case",
+    "puma-footlocker",
+    "secret-beauty-case",
+    "mcdonalds",
+    "marathon"
   ],
   "projects": {
     "heineken-case": { "rating": 5 },
