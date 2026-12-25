@@ -159,10 +159,12 @@ const localPortfolio = location.protocol === 'file:' || ['localhost', '127.0.0.1
 const publishedCuration = window.portfolioCuration || {};
 const localCuration = localPortfolio ? readPortfolioData('project-curation', {}) : {};
 const curation = {
+  featured: publishedCuration.featured || [],
   projects: { ...publishedCuration.projects, ...localCuration.projects },
   sketches: localCuration.sketches || publishedCuration.sketches || [],
   created: [...new Map([...(publishedCuration.created || []), ...(localCuration.created || [])].map(item => [item.id, item])).values()],
 };
+const featuredOrder = new Map(curation.featured.map((id, index) => [id, index]));
 const curatedOrder = new Map(Object.keys(curation.projects).map((id, index) => [id, index]));
 const projectRows = window.portfolioProjects.concat(curation.created.filter(item => !window.portfolioProjects.some(project => project.id === item.id)));
 const projects = [...new Map(projectRows.map(project => {
@@ -586,7 +588,8 @@ function revealPersonalProjects() {
 }
 
 function compareFeatured(a, b) {
-  return b.rating - a.rating ||
+  return (featuredOrder.get(a.id) ?? featuredOrder.size) - (featuredOrder.get(b.id) ?? featuredOrder.size) ||
+    b.rating - a.rating ||
     (curatedOrder.get(a.id) ?? curatedOrder.size) - (curatedOrder.get(b.id) ?? curatedOrder.size);
 }
 

@@ -1,4 +1,17 @@
 window.portfolioCuration = {
+  "featured": [
+    "porsche",
+    "lor-doubleshot",
+    "alpenliebe-minions",
+    "omron",
+    "smint-wordsmint",
+    "bravilor",
+    "parkbee",
+    "marathon",
+    "hyrox-padel",
+    "dela",
+    "atelier-warisan"
+  ],
   "projects": {
     "heineken-case": { "rating": 5 },
     "adidas-nitrocharge": { "rating": 5 },

@@ -278,6 +278,9 @@ window.portfolioI18n = {
       "Filter sketches by colour": "Filter schetsen op kleur"
     },
     "catalog": {
+      "I helped develop the concepts, art direction and storyboards. For the pitch visuals and teasers, I combined AI-generated stills and video with 3D product imagery, compositing and motion design.": "Ik hielp de concepten, art direction en storyboards ontwikkelen. Voor de pitchbeelden en teasers combineerde ik AI-gegenereerde beelden en video met 3D-productbeelden, compositing en motion design.",
+      "I used AI-generated sound effects in the product teasers and reveals.": "Ik gebruikte AI-gegenereerde geluidseffecten in de productteasers en productonthullingen.",
+      "I used AI to create stills, video and sound effects for the campaign pitch.": "Ik gebruikte AI om stilstaande beelden, video en geluidseffecten te maken voor de campagnepitch.",
       "Atelier Warisan makes fine jewellery inspired by the heritage of the Maluku Islands. I designed the atelier’s monogram and wordmark, from pencil sketches to the gold logo used in its online shop.": "Atelier Warisan maakt hoogwaardige sieraden geïnspireerd op het erfgoed van de Molukken. Ik ontwierp het monogram en woordmerk, van de eerste potloodschetsen tot het gouden logo in de webshop.",
       "The atelier": "Het atelier",
       "Warisan means heritage. The atelier translates Moluccan symbols into contemporary jewellery in sterling silver. Its pieces are cast using the lost-wax method, finished by hand and made to order.": "Warisan betekent nalatenschap. Het atelier vertaalt Molukse symbolen naar eigentijdse sieraden van 925 zilver. De stukken worden op bestelling gemaakt, gegoten volgens de verlorenwasmethode en met de hand afgewerkt.",
@@ -1956,6 +1959,9 @@ window.portfolioI18n = {
       "Filter sketches by colour": "Filtrar bocetos por color"
     },
     "catalog": {
+      "I helped develop the concepts, art direction and storyboards. For the pitch visuals and teasers, I combined AI-generated stills and video with 3D product imagery, compositing and motion design.": "Colaboré en los conceptos, la dirección de arte y los guiones gráficos. Para las imágenes y los teasers de la propuesta combiné imágenes y vídeo generados con IA con visualizaciones de producto en 3D, composición y gráficos en movimiento.",
+      "I used AI-generated sound effects in the product teasers and reveals.": "Usé efectos de sonido generados con IA en los teasers y las presentaciones del producto.",
+      "I used AI to create stills, video and sound effects for the campaign pitch.": "Usé IA para crear imágenes, vídeo y efectos de sonido para la propuesta de campaña.",
       "Atelier Warisan makes fine jewellery inspired by the heritage of the Maluku Islands. I designed the atelier’s monogram and wordmark, from pencil sketches to the gold logo used in its online shop.": "Atelier Warisan crea joyería fina inspirada en el patrimonio de las islas Molucas. Diseñé su monograma y su marca denominativa, desde los bocetos a lápiz hasta el logotipo dorado de la tienda en línea.",
       "The atelier": "El taller",
       "Warisan means heritage. The atelier translates Moluccan symbols into contemporary jewellery in sterling silver. Its pieces are cast using the lost-wax method, finished by hand and made to order.": "Warisan significa legado. El taller transforma símbolos de las Molucas en joyas contemporáneas de plata de ley. Las piezas se elaboran por encargo, se funden a la cera perdida y se acaban a mano.",

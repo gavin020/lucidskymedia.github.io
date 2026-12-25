@@ -1271,7 +1271,7 @@ window.portfolioProjects = [
       },
       {
         "heading": "My role",
-        "text": "I helped develop the concepts, art direction, storyboards, campaign visuals, animated teasers and reveals, motion design and sound for the pitch."
+        "text": "I helped develop the concepts, art direction and storyboards. For the pitch visuals and teasers, I combined AI-generated stills and video with 3D product imagery, compositing and motion design."
       }
     ],
     "thumbnails": [
@@ -1528,7 +1528,8 @@ window.portfolioProjects = [
     ],
     "skills": {
       "storyboarding": "I used storyboards to show how the different campaign routes would play out, including the rhythm of a day at work.",
-      "sound-design": "I developed sound for the product teasers and reveals as part of the pitch."
+      "ai": "I used AI to create stills, video and sound effects for the campaign pitch.",
+      "sound-design": "I used AI-generated sound effects in the product teasers and reveals."
     }
   },
   {
