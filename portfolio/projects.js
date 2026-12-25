@@ -5297,34 +5297,46 @@ window.portfolioProjects = [
         "text": "Pencil sketches and lettering studies explored the silhouette before linework, solid shapes and metallic treatments were compared.",
         "images": [
           {
-            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-pencil.jpg",
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_01.jpg",
             "label": "Pencil sketch on paper",
-            "width": 658,
-            "height": 1170
+            "width": 843,
+            "height": 1500,
+            "wide": false
           },
           {
-            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-lettering.jpg",
-            "label": "Interlocking letterforms",
-            "width": 862,
-            "height": 608
-          },
-          {
-            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-line-work.jpg",
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_03.jpg",
             "label": "Ornament and linework study",
-            "width": 1170,
-            "height": 826
+            "width": 843,
+            "height": 1500,
+            "wide": false
           },
           {
-            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-solid-shapes.jpg",
-            "label": "Solid shape and contrast study",
-            "width": 1030,
-            "height": 1006
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_02.jpg",
+            "label": "Interlocking letterforms",
+            "width": 1500,
+            "height": 840,
+            "wide": false
           },
           {
-            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/sketch-metallic-study.jpg",
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_05.jpg",
+            "label": "Flourished monogram study",
+            "width": 862,
+            "height": 608,
+            "wide": false
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_04.jpg",
             "label": "Early metallic study",
-            "width": 1170,
-            "height": 780
+            "width": 1500,
+            "height": 1000,
+            "wide": false
+          },
+          {
+            "path": "ProjectsVisuals/media-____Atelier_Warisan/portfolio/Atelier_Warisan_Process_Papier_Schets_Logo_06.jpg",
+            "label": "Colour and scale study",
+            "width": 1500,
+            "height": 886,
+            "wide": false
           }
         ]
       }
