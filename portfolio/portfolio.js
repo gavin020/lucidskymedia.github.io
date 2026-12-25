@@ -968,8 +968,13 @@ function mediaSection(title) {
   return [section, grid];
 }
 
+function youtubeId({ youtube }) {
+  const url = new URL(youtube);
+  return url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).at(-1);
+}
+
 function youtubeFrame(item, { preview = false, opening = false, showreel = false } = {}) {
-  const id = new URL(item.youtube).pathname.slice(1);
+  const id = youtubeId(item);
   const url = new URL('https://www.youtube.com/embed/' + id);
   url.search = new URLSearchParams({ playsinline: '1', rel: '0' });
   if (preview) {
@@ -1096,6 +1101,7 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
   const kind = opening ? 'opening-media' : 'video-figure';
   const node = element('figure', 'motion-stage ' + kind + (item.portrait && !opening ? ' portrait-film' : ''));
   const screen = element('div', 'motion-screen');
+  if (!opening && item.aspectRatio) screen.style.aspectRatio = item.aspectRatio;
   const button = element('button', 'motion-play', opening ? 'Play preview' : 'Play video');
   const caption = element('figcaption', 'motion-caption');
   const status = element('span', 'motion-status');
@@ -1118,7 +1124,7 @@ function motionStage(item, poster, { opening = true, showreel = false } = {}) {
   let revealTimer;
   let clipTimer;
   const clip = item.endSeconds !== undefined ? {
-    videoId: new URL(item.youtube).pathname.slice(1),
+    videoId: youtubeId(item),
     startSeconds: item.startSeconds,
     endSeconds: item.endSeconds,
   } : null;
@@ -1767,7 +1773,9 @@ function buildCase(project, state) {
   heading.tabIndex = -1;
   hero.append(back, categoryLine, heading);
   const mainImage = comingSoon ? project.cover : project.keyVisual || project.cover;
-  const openingVideo = !comingSoon && project.videos.find(item => !item.externalOnly && item.endSeconds === undefined);
+  const sectionVideoIds = new Set((project.visualSections || []).flatMap(section => section.videoIds || []));
+  const openingVideo = !comingSoon && project.videos.find(item =>
+    !sectionVideoIds.has(youtubeId(item)) && !item.externalOnly && item.endSeconds === undefined);
   const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo && !project.videos.some(item => item.endSeconds !== undefined);
   if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
     casePreview = motionStage(openingVideo, project.cover || mainImage, { showreel: project.id === 'showreel' });
@@ -1861,8 +1869,8 @@ function buildCase(project, state) {
     }
   }
 
-  const videosById = new Map(project.videos.map(item => [new URL(item.youtube).pathname.slice(1), item]));
-  const routedVideoIds = new Set();
+  const videosById = new Map(project.videos.map(item => [youtubeId(item), item]));
+  const routedVideoIds = new Set(sectionVideoIds);
   project.routes?.forEach((route, index) => {
     const section = renderPitchRoute(route, index, videosById);
     route.videoIds.forEach(id => routedVideoIds.add(id));
@@ -1878,7 +1886,7 @@ function buildCase(project, state) {
 
   const gallery = project.gallery.filter(item => project.videos.length || mainImage?.thumbnailPosition || item.path !== mainImage?.path);
   const otherVideos = project.videos.filter(item => {
-    const id = new URL(item.youtube).pathname.slice(1);
+    const id = youtubeId(item);
     return !routedVideoIds.has(id) && !(project.id === 'showreel' && item === openingVideo);
   });
   const localVideos = localPortfolio ? project.localVideos || [] : [];
@@ -1900,9 +1908,20 @@ function buildCase(project, state) {
     content.append(section);
     projectSections.push(['Sketches', section]);
   }
-  for (const { heading, text, images } of project.visualSections || []) {
+  for (const { heading, text, images, videoIds = [], layout } of project.visualSections || []) {
     const [section, grid] = mediaSection(heading);
+    if (layout === 'campaign') section.classList.add('campaign-phase');
     if (text) grid.before(element('p', 'visual-section-intro', text));
+    const films = videoIds.map(id => videosById.get(id)).filter(Boolean);
+    if (films.length) {
+      const players = element('div', 'case-media-grid campaign-phase-films');
+      for (const film of films) {
+        const figure = videoFigure(film);
+        if (film.wide) figure.classList.add('wide-visual');
+        players.append(figure);
+      }
+      grid.before(players);
+    }
     addGallery(grid, images);
     content.append(section);
     projectSections.push([heading, section]);

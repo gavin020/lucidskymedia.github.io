@@ -758,3 +758,17 @@ body { background: radial-gradient(ellipse at 70% 22%, var(--hour-tint), transpa
 .case-feedback .feedback-trap { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
 .case-ideas-email { display: inline-block; margin-top: .6rem; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 620px) { .case-download-main { grid-template-columns: minmax(0, 1fr); } }
+
+.campaign-phase { border-top: 1px solid var(--line); padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+.campaign-phase .visual-section-intro { max-width: 67ch; }
+.campaign-phase .case-media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.campaign-phase .campaign-phase-films { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+.campaign-phase-films .motion-screen { min-height: 0; }
+.campaign-phase-films > .wide-visual { width: min(100%, 980px); justify-self: center; }
+@media (max-width: 800px) {
+  .campaign-phase .case-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .campaign-phase .case-media-grid { grid-template-columns: 1fr; }
+  .campaign-phase .campaign-phase-films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

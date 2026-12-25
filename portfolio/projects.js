@@ -5590,54 +5590,183 @@ window.portfolioProjects = [
       "MG",
       "AN"
     ],
-    "summary": "I worked on motion and animation for the TELL phase, adapting product and campaign visuals across formats.",
+    "summary": "For Makita XGT’s Power Up campaign, I developed three distinct animations to make the supplied designs and messaging stand out on outdoor screens and digital placements. Each animation was adapted and delivered in a range of formats for its campaign phase.",
     "cover": {
-      "path": "portfolio-media/covers/makita.webp",
-      "label": "Makita blower in an autumn landscape",
-      "width": 512,
-      "height": 720
+      "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-power-up-key-visual.webp",
+      "label": "Makita XGT Power Up campaign artwork",
+      "width": 1800,
+      "height": 942,
+      "contain": true
     },
-    "gallery": [
-      {
-        "path": "Gavin_Portfolio_V11_Updated/assets/makita-powerup-thumb-v2.png",
-        "label": "Makita — Power Up — campaign artwork",
-        "width": 2048,
-        "height": 1578
-      },
-      {
-        "path": "Gavin_Portfolio_V11_Updated/assets/makita-powerup-full.webp",
-        "label": "Makita Power Up — autumn scene",
-        "width": 2048,
-        "height": 1578
-      },
-      {
-        "path": "portfolio-media/makita-2.webp",
-        "label": "Makita Power Up — campaign artwork",
-        "width": 720,
-        "height": 528
-      }
-    ],
+    "gallery": [],
     "videos": [
       {
-        "youtube": "https://youtu.be/3TMLeSoDvec",
-        "label": "TELL — 1024 × 768"
+        "youtube": "https://youtu.be/NMgoiPJ__vY",
+        "label": "TELL · 1920 × 1080",
+        "aspectRatio": "16 / 9",
+        "poster": {
+          "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-film-landscape.webp",
+          "label": "TELL · 1920 × 1080",
+          "width": 1440,
+          "height": 810
+        },
+        "wide": true
       },
       {
-        "youtube": "https://youtu.be/JU10AMBj30E",
-        "label": "TELL — 720 × 540"
+        "youtube": "https://youtube.com/shorts/GIgn-iKur-4",
+        "label": "TELL · 1080 × 1920",
+        "aspectRatio": "9 / 16",
+        "poster": {
+          "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-film-vertical.webp",
+          "label": "TELL · 1080 × 1920",
+          "width": 506,
+          "height": 900
+        }
       },
       {
-        "youtube": "https://youtu.be/4wXw2q4DnrQ",
-        "label": "TELL — vertical",
-        "portrait": true
+        "youtube": "https://youtube.com/shorts/aQjRby7eFdE?feature=share",
+        "label": "TELL · 1080 × 1920 Story",
+        "aspectRatio": "9 / 16",
+        "poster": {
+          "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-film-story.webp",
+          "label": "TELL · 1080 × 1920 Story",
+          "width": 506,
+          "height": 900
+        }
       },
       {
-        "youtube": "https://youtu.be/PNn4cHzIwhc",
-        "label": "TELL — square",
-        "portrait": true
+        "youtube": "https://youtube.com/shorts/VDmDf020kxQ?feature=share",
+        "label": "TELL · 1080 × 1350",
+        "aspectRatio": "4 / 5",
+        "poster": {
+          "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-film-feed.webp",
+          "label": "TELL · 1080 × 1350",
+          "width": 720,
+          "height": 900
+        }
+      },
+      {
+        "youtube": "https://youtube.com/shorts/rtb8HX6rhEI",
+        "label": "TELL · 1080 × 1080",
+        "aspectRatio": "1 / 1",
+        "poster": {
+          "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-film-square.webp",
+          "label": "TELL · 1080 × 1080",
+          "width": 900,
+          "height": 900
+        }
+      }
+    ],
+    "details": [
+      {
+        "heading": "Motion design and delivery",
+        "text": "My role was to decide what should move, in what order and at what pace. I adjusted the timing, framing and legibility for different dimensions, screen durations and safe areas across digital out-of-home, social and display. The campaign stills show how the same design also worked in static placements."
+      }
+    ],
+    "visualSections": [
+      {
+        "heading": "Tell",
+        "text": "Introduce the XGT range and its benefits. The five films below use the same animation, with the layout and timing adjusted for landscape, portrait, Story, feed and square placements.",
+        "layout": "campaign",
+        "videoIds": [
+          "NMgoiPJ__vY",
+          "GIgn-iKur-4",
+          "aQjRby7eFdE",
+          "VDmDf020kxQ",
+          "rtb8HX6rhEI"
+        ],
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-wide-social.webp",
+            "label": "Wide social cover",
+            "width": 1440,
+            "height": 534
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-portrait-social.webp",
+            "label": "Portrait social artwork",
+            "width": 1080,
+            "height": 1440
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/tell-landscape-display.webp",
+            "label": "Landscape display artwork",
+            "width": 1440,
+            "height": 960
+          }
+        ]
+      },
+      {
+        "heading": "Touch",
+        "text": "Move closer to the equipment in use. Tighter framing and a pass of light draw attention to the blower. This sequence pairs a frame from the outdoor animation with stills for a panoramic placement and a square carousel.",
+        "layout": "campaign",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/touch-digital-out-of-home.webp",
+            "label": "Frame from the vertical outdoor animation",
+            "width": 619,
+            "height": 1100
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/touch-panoramic.webp",
+            "label": "Panoramic product composition",
+            "width": 1440,
+            "height": 720
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/touch-carousel.webp",
+            "label": "Square carousel artwork",
+            "width": 1000,
+            "height": 1000
+          }
+        ]
+      },
+      {
+        "heading": "Sell",
+        "text": "Turn Power Up into Double Up. The animation shifts from the campaign scene to the offer of four extra batteries with the blower kit, then closes on the product, the batteries and the call to action. These six frames show that progression.",
+        "layout": "campaign",
+        "images": [
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-01-power-up.webp",
+            "label": "01 · Power Up",
+            "width": 955,
+            "height": 1200
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-02-double-up.webp",
+            "label": "02 · Double Up",
+            "width": 953,
+            "height": 1200
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-03-offer.webp",
+            "label": "03 · Offer copy",
+            "width": 956,
+            "height": 1200
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-04-batteries.webp",
+            "label": "04 · Battery offer",
+            "width": 954,
+            "height": 1200
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-05-product.webp",
+            "label": "05 · Product reveal",
+            "width": 959,
+            "height": 1200
+          },
+          {
+            "path": "ProjectsVisuals/media-___Makita/enhanced_images/sell-06-call-to-action.webp",
+            "label": "06 · Packshot and call to action",
+            "width": 951,
+            "height": 1200
+          }
+        ]
       }
     ]
   },
+
   {
     "id": "ici",
     "title": "ICI PARIS XL — The Universe of Giving",

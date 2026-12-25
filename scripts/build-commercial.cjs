@@ -141,15 +141,29 @@ for (const project of records) {
   const figures = assets => assets.map(asset => '<figure>' + image(asset) +
     '<figcaption>' + escape(asset.label) + '</figcaption></figure>').join('');
   const media = figures(stills(project.gallery || []).slice(0, 3));
+  const videoLink = video => '<a href="' + escape(safeUrl(video.youtube)) + '">' + escape(video.label) + ' ↗</a>';
+  const videoIds = new Map((project.videos || []).filter(video => safeUrl(video.youtube)).map(video => {
+    const url = new URL(video.youtube);
+    return [url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).at(-1), video];
+  }));
+  const sectionVideoIds = new Set();
   const process = (project.visualSections || []).map(group => {
     const visuals = figures(stills(group.images || []));
-    return visuals ? section(group.heading, (group.text ? '<p>' + escape(group.text) + '</p>' : '') +
-      '<div class="commercial-work-grid">' + visuals + '</div>') : '';
+    const films = (group.videoIds || []).flatMap(id => {
+      const video = videoIds.get(id);
+      if (!video) return [];
+      sectionVideoIds.add(id);
+      return [videoLink(video)];
+    });
+    return visuals || films.length ? section(group.heading, (group.text ? '<p>' + escape(group.text) + '</p>' : '') +
+      (films.length ? list(films, 'commercial-capabilities') : '') +
+      (visuals ? '<div class="commercial-work-grid">' + visuals + '</div>' : '')) : '';
   }).join('');
   const contributions = [...new Set(Object.values(project.skills || {}))]
     .filter(text => text && !project.details?.some(note => note.text === text))
     .map(text => escape(text));
-  const videos = (project.videos || []).flatMap(v=>safeUrl(v.youtube)?['<a href="'+escape(v.youtube)+'">'+escape(v.label)+' ↗</a>']:[]);
+  const groupedVideos = new Set([...sectionVideoIds].map(id => videoIds.get(id)));
+  const videos = (project.videos || []).filter(video => safeUrl(video.youtube) && !groupedVideos.has(video)).map(videoLink);
   const recognition = awards[project.id];
   page('cases/'+project.id+'/',{title,description:project.summary,art,content:intro(title,project.summary,art,action('Open the full project',base+'#project/'+project.id,'primary')) +
     (notes?section('Project details','<div class="commercial-notes">'+notes+'</div>'):'') +
