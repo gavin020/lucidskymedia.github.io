@@ -208,6 +208,7 @@ const collator = new Intl.Collator(language, { sensitivity: 'base' });
 let selectedDiscipline = '';
 const initialProjectLimit = 12;
 let projectLimit = initialProjectLimit;
+let projectAnimations = [];
 let activeCase = '';
 let activeCaseVisibility = '';
 let returnFocus;
@@ -563,6 +564,8 @@ function matchingProjects(query = searchText(search.value).split(/\s+/).filter(B
 }
 
 function renderProjects() {
+  cancelProjectAnimations();
+  seeMore.disabled = seeLess.disabled = false;
   filterButtons.forEach((button, value) => button.setAttribute('aria-pressed', String(value === selectedDiscipline)));
   const query = searchText(search.value).split(/\s+/).filter(Boolean);
   const visible = matchingProjects(query);
@@ -578,6 +581,55 @@ function renderProjects() {
     : format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
   empty.hidden = visible.length > 0;
   reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && !ratingFilter.value && sort.value === 'featured';
+}
+
+function cancelProjectAnimations() {
+  projectAnimations.forEach(animation => animation.cancel());
+  projectAnimations = [];
+}
+
+function visibleProjectCards(projects) {
+  const ids = new Set(projects.map(project => project.id));
+  return [...document.querySelectorAll('#commercial-projects .work-card, #personal-projects .work-card')]
+    .filter(card => ids.has(card.dataset.project));
+}
+
+function animateProjectCards(cards, entering) {
+  if (reducedMotion.matches || !cards[0]?.animate) return [];
+  const keyframes = entering
+    ? [{ opacity: 0, translate: '0 9px' }, { opacity: 1, translate: '0 0' }]
+    : [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 5px' }];
+  projectAnimations = cards.map((card, index) => card.animate(keyframes, {
+    duration: entering ? 275 : 205,
+    delay: index * (entering ? 32 : 26),
+    easing: entering ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.75, 0.35)',
+    fill: entering ? 'backwards' : 'both',
+  }));
+  return projectAnimations;
+}
+
+function showMoreProjects() {
+  const previousLimit = projectLimit;
+  projectLimit += 12;
+  renderProjects();
+  const newCards = visibleProjectCards(matchingProjects().slice(previousLimit, projectLimit));
+  animateProjectCards(newCards, true);
+  newCards[0]?.focus();
+}
+
+async function showFewerProjects() {
+  const nextLimit = Math.max(initialProjectLimit, projectLimit - 6);
+  const leaving = visibleProjectCards(matchingProjects().slice(nextLimit, projectLimit)).reverse();
+  cancelProjectAnimations();
+  const animations = animateProjectCards(leaving, false);
+  if (animations.length) {
+    seeMore.disabled = seeLess.disabled = true;
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    if (animations !== projectAnimations) return;
+  }
+  projectLimit = nextLimit;
+  renderProjects();
+  (seeLess.hidden ? seeMore : seeLess).focus();
 }
 
 function revealPersonalProjects() {
@@ -646,17 +698,8 @@ function setupWork() {
   skill.addEventListener('change', updateProjects);
   sort.addEventListener('change', updateProjects);
   ratingFilter.addEventListener('change', updateProjects);
-  seeMore.addEventListener('click', () => {
-    const firstNewProject = matchingProjects()[projectLimit];
-    projectLimit += 12;
-    renderProjects();
-    cards.get(firstNewProject?.id)?.focus();
-  });
-  seeLess.addEventListener('click', () => {
-    projectLimit = Math.max(initialProjectLimit, projectLimit - 6);
-    renderProjects();
-    (seeLess.hidden ? seeMore : seeLess).focus();
-  });
+  seeMore.addEventListener('click', showMoreProjects);
+  seeLess.addEventListener('click', showFewerProjects);
   reset.addEventListener('click', () => {
     clearProjectFilters();
     updateProjects();
