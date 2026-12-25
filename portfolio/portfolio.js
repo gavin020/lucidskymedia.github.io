@@ -49,7 +49,7 @@ function applyLanguage() {
       url.pathname = url.pathname.replace(/\.pdf$/, '-' + language.toUpperCase() + '.pdf');
     }
     const version = /(?:Film-Direction|Game-Design)/.test(url.pathname) ? 'cv-project-selection' : 'editorial-cv';
-    url.searchParams.set('v', version);
+    if (!url.searchParams.has('v')) url.searchParams.set('v', version);
     anchor.href = url.href;
   }
   const selector = document.querySelector('#language-switch');
