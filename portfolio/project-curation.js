@@ -10,6 +10,8 @@ window.portfolioCuration = {
     "heineken-case",
     "puma-footlocker",
     "secret-beauty-case",
+    "makita",
+    "amazon-kerstwrapper",
     "mcdonalds",
     "marathon"
   ],

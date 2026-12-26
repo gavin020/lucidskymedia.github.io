@@ -3,17 +3,18 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { services, audiences, brands, workflow, featured } = require('./commercial-content.cjs');
+const { services, audiences, brands, workflow } = require('./commercial-content.cjs');
 
 const repo = path.resolve(__dirname, '..');
 const root = path.join(repo, 'portfolio');
 const base = '/portfolio/';
 const domain = 'https://gavinkempenaar.com';
 const space = { window: {} };
-for (const file of ['projects.js', 'project-visibility.js']) {
+for (const file of ['projects.js', 'project-visibility.js', 'project-curation.js']) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), space);
 }
 const visibility = space.window.portfolioVisibility || {};
+const featured = space.window.portfolioCuration.featured;
 const records = space.window.portfolioProjects.filter(project => !visibility[project.id] || visibility[project.id] === 'visible');
 const byId = new Map(records.map(project => [project.id, project]));
 const select = ids => ids.map(id => {
@@ -129,7 +130,7 @@ const awards = {
 };
 page('cases/', {title:'Project archive',description:'Explore creative direction, film, motion design, AI production, interactive experiences and personal work by Gavin Kempenaar.',
   content:intro('Project archive','Explore the full collection, or use the portfolio filters to narrow it by discipline, role or skill.',null,action('Filter and search',base+'#work','primary')) +
-  section('Featured projects',workGrid(select(featured))) + section('Complete archive',list(records.map(p=>'<a href="'+caseHref(p)+'">'+escape(p.title)+'</a>'),'commercial-archive'))});
+  section('Featured projects',workGrid(select(featured.slice(0, 12)))) + section('Complete archive',list(records.map(p=>'<a href="'+caseHref(p)+'">'+escape(p.title)+'</a>'),'commercial-archive'))});
 for (const project of records) {
   const title = project.title;
   const art = imageAsset(project);

@@ -52,5 +52,4 @@ const workflow = [
   ['Editing, colour and sound','Shape the pacing, grade the picture and finish the sound.'],
   ['Multi-format delivery','Prepare masters and versions for the intended channels.'],
 ];
-const featured = ['porsche','lor-doubleshot','hyrox-padel','bravilor','parkbee','runlike','dela','heineken-case','puma-footlocker','secret-beauty-case','mcdonalds','marathon'];
-module.exports = { services, audiences, brands, workflow, featured };
+module.exports = { services, audiences, brands, workflow };
