@@ -49,7 +49,7 @@ function workGrid(projects) {
 function header() {
   return '<header class="site-header commercial-header"><div class="container topbar"><a class="mark" href="' + base +
     '">GAVIN<span>.</span>KEMPENAAR</a><nav class="commercial-links" aria-label="Main navigation"><a href="' + base +
-    '#work">Work</a><a href="' + base + 'services/">Services</a><a href="' + base + 'ai/">AI &amp; Experiments</a><a href="' + base +
+    '#work">Work</a><a href="' + base + 'services/">Services</a><a href="' + base + 'studio/">Studio</a><a href="' + base +
     '#about">About</a><a href="#contact">Contact</a></nav></div></header>';
 }
 
@@ -60,7 +60,7 @@ function contact(subject) {
     action('LinkedIn', 'https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/') + '</div></section>';
 }
 
-const urls = [];
+const urls = [domain + base + 'studio/', domain + base + 'studio/sranan-sweets/'];
 function page(route, { title, description, art, content }) {
   const canonical = domain + base + route;
   const social = art ? domain + assetHref(art) : domain + base + 'ProjectsVisuals/media-____Showreel/Showreel_Thumbnail.jpg';
@@ -72,7 +72,7 @@ function page(route, { title, description, art, content }) {
     '<meta property="og:title" content="' + escape(heading) + '"><meta property="og:description" content="' + escape(description) + '">' +
     '<meta property="og:url" content="' + escape(canonical) + '"><meta property="og:image" content="' + escape(social) + '">' +
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="' + base + 'portfolio.css?v=commercial-v2">' +
-    '<link rel="stylesheet" href="' + base + 'commercial.css?v=commercial-v2"></head><body class="commercial-page"><a class="skip-link" href="#main-content">Skip to content</a>' +
+    '<link rel="stylesheet" href="' + base + 'commercial.css?v=studio-v1"></head><body class="commercial-page"><a class="skip-link" href="#main-content">Skip to content</a>' +
     header() + '<main class="container commercial-main" id="main-content">' + content + contact(title) + '</main>' +
     '<footer class="commercial-footer container"><a href="' + base + '#work">Full portfolio</a><a href="' + base +
     '?lang=nl#work" lang="nl">Portfolio in het Nederlands</a><a href="' + base + '?lang=es#work" lang="es">Portfolio en español</a></footer></body></html>\n';
@@ -98,23 +98,23 @@ const serviceCards = '<div class="commercial-services-grid">' + services.map(s =
     list(s.capabilities.map(escape), 'commercial-capabilities') + '<div class="actions">' +
     action('See selected work', serviceHref(s)) + action('Enquire', enquiry(s.title), 'primary') + '</div></div></article>';
 }).join('\n') + '</div>';
-page('services/', {title:'Creative services in Amsterdam',description:'Freelance creative direction, AI film production, motion design, and film and content production for agencies and brands.',content:intro('Creative services','I help agencies, brands and production teams shape a brief and carry it through to finished work.') + serviceCards});
+page('services/', {title:'Creative services in Amsterdam',description:'Freelance creative direction, AI film production, motion design, film production, gaming and interactive experiences for agencies and brands.',content:intro('Creative services','I help agencies, brands and production teams shape a brief and carry it through to finished work.') + serviceCards});
 for (const s of services) {
   const projects = select(s.cases);
   const title = s.title;
   const art = imageAsset(projects[0]);
   page('services/' + s.id + '/', {title,description:s.intro,art,content:intro(title,s.intro,art,action('Discuss a brief',enquiry(title),'primary') +
-    (s.id === 'ai-production' ? action('See the AI workflow', base + 'ai/') : '')) +
+    (s.id === 'ai-production' ? action('See the AI workflow', base + 'ai/') : s.id === 'game-interactive' ? action('Explore original IP and research', base + 'studio/#games') : '')) +
     section('What I can help with',list(s.capabilities.map(escape),'commercial-capabilities')) + section('Selected projects',workGrid(projects))});
 }
 
 const aiProjects = select(services[1].cases);
 const aiText = 'I combine creative direction, filmmaking and emerging AI tools to develop visual worlds, cinematic films and advertising. From the brief and storyboard to animation, compositing and delivery.';
 const aiArt = imageAsset(aiProjects[0]);
-page('ai/', {title:'Creative Intelligence. Human Direction.',description:aiText,art:aiArt,content:intro('Creative Intelligence. Human Direction.',aiText,aiArt,action('Discuss an AI production',enquiry('AI production'),'primary') + action('Browse AI experiments',base+'?role=experiments-ai#work')) +
+page('ai/', {title:'Creative Intelligence. Human Direction.',description:aiText,art:aiArt,content:intro('Creative Intelligence. Human Direction.',aiText,aiArt,action('Discuss an AI production',enquiry('AI production'),'primary') + action('Explore the studio',base+'studio/#ai-workflows')) +
   section('Production work',workGrid(aiProjects.slice(0,3))) +
   section('From briefing to delivery','<ol class="commercial-workflow">' + workflow.map(([name,detail])=>'<li><h3>'+escape(name)+'</h3><p>'+escape(detail)+'</p></li>').join('') + '</ol>') +
-  section('Tools and experimentation','<p>My production work includes visual development, motion, editing and compositing with Adobe Creative Cloud. I explore ChatGPT, Claude and Claude Code, Kling, Higgsfield, Grok and Imagine, Ollama and local models, Hugging Face and GitHub as part of ongoing creative and technical research.</p>' + workGrid(aiProjects.slice(3)))});
+  section('Tools and custom workflows','<p>My production work includes visual development, motion, editing and compositing with Adobe Creative Cloud. I explore ChatGPT, Claude and Claude Code, Kling, Higgsfield, Grok and Imagine, Ollama and local models, Hugging Face and GitHub as part of ongoing creative and technical research.</p>' + workGrid(aiProjects.slice(3))) + section('Workflow research & development','<p>I am researching ways to combine specialist models, control character consistency and motion, improve photorealistic renders, and explore local model adaptation. My research is distinct from proven production work.</p><div class="actions">' + action('Discover research in GK / LAB ↗',base+'studio/#ai-workflows','primary') + '</div>')});
 
 const audienceLinks = audiences.map(([id,title,summary])=>'<a href="' + base + 'for/' + id + '/"><strong>' + escape(title) + '</strong><span>' + escape(summary) + '</span></a>');
 page('for/', {title:'Selected work by audience',description:'Portfolio selections for agencies, production teams, brands, recruiters and creative partners.',content:intro('Selected work by audience','Start with projects relevant to your team, industry or brief.') + list(audienceLinks,'commercial-audience-grid')});
@@ -176,7 +176,8 @@ for (const project of records) {
 }
 const sitemap = path.join(repo,'sitemap.xml');
 const markers = /\n  <!-- commercial pages -->[\s\S]*?<!-- end commercial pages -->/;
-const old = fs.readFileSync(sitemap,'utf8').replace(markers,'');
+const studioRoutes = new Set([domain + base + 'studio/', domain + base + 'studio/sranan-sweets/', domain + base + 'services/game-interactive/']);
+const old = fs.readFileSync(sitemap,'utf8').replace(markers,'').replace(/\s*<url><loc>([^<]+)<\/loc><\/url>/g, (full, url) => studioRoutes.has(url) ? '' : full);
 const map = '\n  <!-- commercial pages -->\n'+urls.map(url=>'  <url><loc>'+escape(url)+'</loc></url>').join('\n')+'\n  <!-- end commercial pages -->';
 fs.writeFileSync(sitemap,old.replace(/\s*<\/urlset>/, map+'\n</urlset>'));
 
