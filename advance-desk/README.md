@@ -16,8 +16,14 @@ Open `index.html` in een browser. De projecten worden lokaal in de browser opges
 - ontbrekende kerngegevens signaleren;
 - vier afdelingsbriefings genereren;
 - printen of opslaan als PDF via de browser;
+- anoniem lokaal testlog van gebruiksacties;
+- testlog exporteren als JSON om met feedback mee te sturen;
 - responsive weergave voor mobiel.
 
 ## Bewuste beperking
 
 Dit is een workflowprototype. De AI-extractie, Gmail-koppeling, PDF-uitlezing, gebruikersaccounts, database en automatische verzending komen pas na validatie van de gegevensstructuur.
+
+## Testfeedback
+
+De app registreert alleen technische acties in de lokale browser, zoals `project_created`, `source_added` en `briefings_generated`. Er wordt geen e-mailtekst, naam of bestandsinhoud naar internet gestuurd. Via **Testlog exporteren** kan de tester het JSON-logboek handmatig delen.
