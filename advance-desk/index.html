@@ -8,6 +8,7 @@
     :root { --ink:#17202a; --muted:#6d7885; --line:#dfe5ea; --paper:#f6f8fa; --blue:#2563eb; --green:#13795b; --amber:#b45309; }
     * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--paper); font:14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-wrap:anywhere; }
     header { background:#fff; border-bottom:1px solid var(--line); padding:22px 30px; display:flex; align-items:center; justify-content:space-between; }
+    #gate { min-height:100vh; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 20% 10%,#eaf2ff 0,#f6f8fa 38%,#f6f8fa 100%); } .gate-card { width:min(430px,100%); background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px; box-shadow:0 20px 60px #17202a14; animation:screen-in 620ms cubic-bezier(.22,1,.36,1) both; } .gate-mark { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:var(--blue); color:#fff; font-weight:800; font-size:16px; margin-bottom:22px; } .gate-card h1 { font-size:24px; margin-bottom:8px; } .gate-card .error { color:#b42318; min-height:22px; margin:9px 0 0; } body.locked header, body.locked .layout { display:none; } body:not(.locked) #gate { display:none; }
     h1,h2,h3,p { margin-top:0; } h1 { font-size:22px; margin-bottom:3px; } h2 { font-size:17px; margin-bottom:15px; } h3 { font-size:14px; margin-bottom:8px; }
     .subtle { color:var(--muted); } .layout { display:grid; grid-template-columns:270px 1fr; min-height:calc(100vh - 83px); }
     aside { background:#fff; border-right:1px solid var(--line); padding:20px; } main { padding:28px; max-width:1300px; width:100%; margin:auto; }
@@ -35,7 +36,8 @@
   </style>
 </head>
 <body>
-  <header><div class="brand"><div class="mark">AD</div><div><h1>Advance Desk</h1><div class="subtle">Lokale MVP voor artist advancing</div></div></div><span class="status">Lokaal opgeslagen</span></header>
+  <div id="gate"><form class="gate-card" id="gateForm"><div class="gate-mark">AD</div><h1>Advance Desk</h1><p class="subtle">Voer het testwachtwoord in om de prototype te openen.</p><div class="field"><label for="gatePassword">Testwachtwoord</label><input id="gatePassword" type="password" autocomplete="current-password" placeholder="Wachtwoord" autofocus></div><button type="submit" style="width:100%">Prototype openen</button><p class="error" id="gateError" aria-live="polite"></p></form></div>
+  <header><div class="brand"><div class="mark">AD</div><div><h1>Advance Desk</h1><div class="subtle">Lokale MVP voor artist advancing</div></div></div><div class="actions"><span class="status">Lokaal opgeslagen</span><button class="secondary" id="logout">Uitloggen</button></div></header>
   <div class="layout">
     <aside><button id="newProject">+ Nieuw project</button><div class="actions" style="margin-top:20px"><button class="secondary" id="showActive">Actieve projecten</button><button class="secondary" id="showTrash">Prullenbak <span id="trashCount"></span></button></div><h3 style="margin-top:24px" id="projectHeading">Projecten</h3><div id="projectList"></div><div class="card" style="padding:13px;margin-top:25px"><h3>Test & feedback</h3><p class="subtle" style="font-size:12px">Acties worden alleen lokaal geregistreerd. Exporteer het logboek wanneer je feedback wilt delen.</p><button class="secondary" id="exportLog">Testlog exporteren</button></div><p class="subtle" style="font-size:12px;margin-top:15px">Deze prototypeversie bewaart gegevens alleen in deze browser. Er wordt niets automatisch naar internet gestuurd.</p></aside>
     <main id="app"></main>
@@ -43,11 +45,18 @@
   <script>
     const KEY='advance-desk-projects-v1';
     const LOG_KEY='advance-desk-testlog-v1';
+    const PASSWORD_HASHES=['efe92ffa0bedfb80c08dd4350ec48f5ec09b5f059435812820c2340883358441','d41d949d79d8e879e7d32403a2353ef0d5a2a7b6db0c70ee73d7e5cc792009f4','296b5f9a29322637336a4f63bb6aa017e5e06cadf177be4803622fd42f8612a5'];
     const initial=JSON.parse(localStorage.getItem(KEY)||'[]');
     let projects=Array.isArray(initial)?initial:(initial.projects||[]), trash=Array.isArray(initial)?[]:(initial.trash||[]), activeId=null, tab='overview', view='active';
     let events=JSON.parse(localStorage.getItem(LOG_KEY)||'[]');
     const $=s=>document.querySelector(s); const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
     function track(action,p={}){events.push({timestamp:new Date().toISOString(),action,projectId:p.projectId||null,projectType:p.projectType||null});if(events.length>500)localStorage.setItem(LOG_KEY,JSON.stringify(events.slice(-500)));else localStorage.setItem(LOG_KEY,JSON.stringify(events));}
+    async function passwordMatches(value){if(window.crypto?.subtle){const bytes=new TextEncoder().encode(value),hash=await crypto.subtle.digest('SHA-256',bytes),hex=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');return PASSWORD_HASHES.includes(hex);}return ['Testpersoon','ArtistAdvancer','PapaGK'].includes(value);}
+    function unlock(){sessionStorage.setItem('advance-desk-unlocked','yes');document.body.classList.remove('locked');document.querySelector('#gatePassword').value='';}
+    document.body.classList.add('locked');
+    if(sessionStorage.getItem('advance-desk-unlocked')==='yes')unlock();
+    $('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const password=$('#gatePassword').value;if(await passwordMatches(password))unlock();else $('#gateError').textContent='Dat wachtwoord klopt niet. Probeer opnieuw.';});
+    $('#logout').addEventListener('click',()=>{sessionStorage.removeItem('advance-desk-unlocked');location.reload();});
     function exportLog(){const payload={exportedAt:new Date().toISOString(),app:'Advance Desk lokale MVP',notice:'Anoniem lokaal interactielog; bevat geen e-mailtekst, namen of bestandsinhoud.',events};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='advance-desk-testlog.json';a.click();URL.revokeObjectURL(url);track('testlog_exported');}
     function save(){localStorage.setItem(KEY,JSON.stringify({projects,trash})); render();}
     function active(){const list=view==='trash'?trash:projects;return list.find(p=>p.id===activeId)||list[0];}
