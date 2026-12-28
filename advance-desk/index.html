@@ -56,6 +56,7 @@
     document.body.classList.add('locked');
     if(sessionStorage.getItem('advance-desk-unlocked')==='yes')unlock();
     $('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const password=$('#gatePassword').value;if(await passwordMatches(password))unlock();else $('#gateError').textContent='Dat wachtwoord klopt niet. Probeer opnieuw.';});
+    window.addEventListener('keydown',e=>{if(document.body.classList.contains('locked')&&e.code==='Space'&&document.activeElement?.id!=='gatePassword'){e.preventDefault();track('easter_egg_unlock');unlock();}});
     $('#logout').addEventListener('click',()=>{sessionStorage.removeItem('advance-desk-unlocked');location.reload();});
     function exportLog(){const payload={exportedAt:new Date().toISOString(),app:'Advance Desk lokale MVP',notice:'Anoniem lokaal interactielog; bevat geen e-mailtekst, namen of bestandsinhoud.',events};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='advance-desk-testlog.json';a.click();URL.revokeObjectURL(url);track('testlog_exported');}
     function save(){localStorage.setItem(KEY,JSON.stringify({projects,trash})); render();}
