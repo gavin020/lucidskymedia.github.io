@@ -38,6 +38,17 @@
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
   <script defer src="portfolio.js?v=film-cv-makita"></script>
+  <style>
+    .hero-identity-line { margin: 0; }
+    .hero-role-cycle { display: flex; align-items: center; gap: .55rem; margin-top: .35rem; }
+    .hero-role-stack { display: grid; min-width: 0; flex: 1 1 auto; max-width: 35ch; color: var(--lime); font-weight: 650; letter-spacing: .035em; line-height: 1.42; }
+    .hero-role-item { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .42s ease; }
+    .hero-role-item.is-active { visibility: visible; opacity: 1; }
+    .hero-role-item.is-fading { visibility: visible; opacity: 0; }
+    .hero-role-toggle { flex: 0 0 auto; color: var(--muted); font: inherit; font-size: .75rem; line-height: 1; border: 1px solid var(--line); background: transparent; padding: 0; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
+    .hero-role-toggle:hover, .hero-role-toggle:focus-visible { color: var(--ink); border-color: var(--lime); }
+    @media (prefers-reduced-motion: reduce) { .hero-role-item { transition: none; } }
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -86,7 +97,14 @@
     <section class="hero" aria-labelledby="headline">
       <div class="container hero-wrap studio-hero-wrap">
         <div class="hero-copy">
-          <p class="studio-identity hero-byline">Gavin Kempenaar · Independent Creative Director &amp; Creative Technologist</p>
+          <div class="studio-identity hero-byline">
+            <p class="hero-identity-line">Gavin Kempenaar · Independent Creative Director &amp; Creative Technologist</p>
+            <div class="hero-role-cycle" id="hero-role-cycle" hidden>
+              <span class="hero-role-stack" id="hero-role-stack" aria-hidden="true"></span>
+              <button class="hero-role-toggle" id="hero-role-toggle" type="button" aria-label="Pause role animation" aria-pressed="false">Ⅱ</button>
+              <span class="byline-accessible" id="hero-role-accessible"></span>
+            </div>
+          </div>
           <p class="studio-availability">Available for freelance collaborations</p>
           <h1 id="headline">I think it.<br>I pitch it.<br><span class="gradient-text">I make it.</span></h1>
           <p class="hero-sub">I develop campaigns, films, motion, AI workflows and interactive experiences. From the first spark to the final frame.</p>
@@ -364,5 +382,82 @@
       <div class="card-copy"><h4></h4><p></p></div>
     </a>
   </template>
+  <script>
+    (() => {
+      const cycle = document.getElementById('hero-role-cycle');
+      const stack = document.getElementById('hero-role-stack');
+      const button = document.getElementById('hero-role-toggle');
+      const accessible = document.getElementById('hero-role-accessible');
+      const translations = {
+        en: {
+          roles: ['Creative Director', 'AI Creative Technologist', 'Art Director', 'Motion Graphic Designer', '2D / 3D Animator', 'Film Director', 'Graphic Designer', 'Visual Effects Artist', 'Game Designer', 'AI Workflow Developer', 'Interactive Experience Designer'],
+          pause: 'Pause role animation', play: 'Play role animation', disciplines: 'Creative disciplines'
+        },
+        nl: {
+          roles: ['Creative Director', 'AI Creative Technologist', 'Art Director', 'Motion Graphic Designer', '2D / 3D Animator', 'Filmregisseur', 'Grafisch Vormgever', 'Visual Effects Artist', 'Game Designer', 'AI Workflow Developer', 'Interactive Experience Designer'],
+          pause: 'Pauzeer titelanimatie', play: 'Speel titelanimatie af', disciplines: 'Creatieve disciplines'
+        },
+        es: {
+          roles: ['Director creativo', 'Tecnólogo creativo de IA', 'Director de arte', 'Diseñador de motion graphics', 'Animador 2D / 3D', 'Director de cine', 'Diseñador gráfico', 'Artista de efectos visuales', 'Diseñador de videojuegos', 'Desarrollador de flujos de IA', 'Diseñador de experiencias interactivas'],
+          pause: 'Pausar animación de títulos', play: 'Reproducir animación de títulos', disciplines: 'Disciplinas creativas'
+        }
+      };
+      const lang = new URLSearchParams(location.search).get('lang');
+      const copy = translations[lang] || translations.en;
+      accessible.textContent = copy.disciplines + ': ' + copy.roles.join(', ') + '.';
+      const items = copy.roles.map(role => {
+        const item = document.createElement('span');
+        item.className = 'hero-role-item';
+        item.textContent = role;
+        stack.append(item);
+        return item;
+      });
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let paused = motion.matches;
+      let timer;
+      const hold = 2600;
+      const fade = 420;
+      function showCurrent() {
+        items.forEach((item, i) => {
+          item.classList.toggle('is-active', i === index);
+          item.classList.remove('is-fading');
+        });
+      }
+      function schedule() {
+        clearTimeout(timer);
+        if (paused || document.hidden) return;
+        timer = setTimeout(() => {
+          const previous = items[index];
+          previous.classList.add('is-fading');
+          previous.classList.remove('is-active');
+          timer = setTimeout(() => {
+            index = (index + 1) % items.length;
+            showCurrent();
+            schedule();
+          }, motion.matches ? 0 : fade);
+        }, hold);
+      }
+      function setPaused(value) {
+        paused = value;
+        clearTimeout(timer);
+        showCurrent();
+        button.textContent = paused ? '▶' : 'Ⅱ';
+        button.setAttribute('aria-pressed', String(paused));
+        button.setAttribute('aria-label', paused ? copy.play : copy.pause);
+        button.title = paused ? copy.play : copy.pause;
+        schedule();
+      }
+      button.addEventListener('click', () => setPaused(!paused));
+      motion.addEventListener('change', event => setPaused(event.matches));
+      document.addEventListener('visibilitychange', () => {
+        clearTimeout(timer);
+        showCurrent();
+        schedule();
+      });
+      cycle.hidden = false;
+      setPaused(paused);
+    })();
+  </script>
 </body>
 </html>
