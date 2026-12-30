@@ -14,14 +14,14 @@ window.portfolioProjects.unshift({
   ],
   "summary": "ORVÉL is a fictional jewellery brand developed as an independent creative and technological exploration. Celebrate Yourself is built around a human insight: jewellery is not just about how we look, but how we express ourselves. I developed a cinematic lifestyle campaign and a hybrid production pipeline combining AI, 3D visualization, motion and human creative direction.",
   "cover": {
-    "path": "ProjectsVisuals/____ORVEL_Case/06-her-own-rhythm.webp",
+    "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
     "label": "Her own rhythm",
     "width": 1400,
     "height": 788,
     "wide": false
   },
   "keyVisual": {
-    "path": "ProjectsVisuals/____ORVEL_Case/08-together-individually.webp",
+    "path": "ProjectsVisuals/media-____ORVEL_Case/08-together-individually.webp",
     "label": "Together, individually",
     "width": 1400,
     "height": 788,
@@ -34,7 +34,7 @@ window.portfolioProjects.unshift({
       "label": "ORVÉL — Celebrate Yourself | First beta edit",
       "wide": true,
       "poster": {
-        "path": "ProjectsVisuals/____ORVEL_Case/06-her-own-rhythm.webp",
+        "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
         "label": "Her own rhythm",
         "width": 1400,
         "height": 788
@@ -77,56 +77,56 @@ window.portfolioProjects.unshift({
       "text": "Celebrate yourself. Jewellery becomes part of the stories we tell about ourselves: a morning ritual, a small victory, a chance to express our individuality.",
       "images": [
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/01-morning-ritual.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/01-morning-ritual.webp",
           "label": "Morning ritual",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/02-little-win.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/02-little-win.webp",
           "label": "A little win",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/03-never-too-late.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/03-never-too-late.webp",
           "label": "Never too late",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/04-own-your-style.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/04-own-your-style.webp",
           "label": "Own your style",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/05-just-because.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/05-just-because.webp",
           "label": "Just because",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/06-her-own-rhythm.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
           "label": "Her own rhythm",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/07-a-moment-for-me.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/07-a-moment-for-me.webp",
           "label": "A moment for me",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/08-together-individually.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/08-together-individually.webp",
           "label": "Together, individually",
           "width": 1400,
           "height": 788,
@@ -139,28 +139,28 @@ window.portfolioProjects.unshift({
       "text": "Four product studies explore material, reflections, lighting and controlled movement, balancing lifestyle storytelling with precise product-focused 3D renders.",
       "images": [
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/p06.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/p06.webp",
           "label": "Solitaire ring — light and form",
           "width": 960,
           "height": 540,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/p07.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/p07.webp",
           "label": "Gold Cuban-link chain",
           "width": 960,
           "height": 540,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/p08.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/p08.webp",
           "label": "Iced Cuban-link chain",
           "width": 960,
           "height": 540,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/p09.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/p09.webp",
           "label": "Tennis necklace",
           "width": 960,
           "height": 540,
@@ -173,21 +173,21 @@ window.portfolioProjects.unshift({
       "text": "Casting references establish a consistent visual identity. A hybrid production workflow connects image development, motion exploration, 3D modelling and rendering with editorial post-production. Internal model configurations are not shown.",
       "images": [
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/casting.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/casting.webp",
           "label": "Casting & character consistency",
           "width": 1400,
           "height": 467,
           "wide": true
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/blender-iced.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/blender-iced.webp",
           "label": "3D product studio — chain modelling & animation",
           "width": 1358,
           "height": 950,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/blender-tennis.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/blender-tennis.webp",
           "label": "3D product studio — necklace rotation",
           "width": 1358,
           "height": 950,
@@ -200,49 +200,49 @@ window.portfolioProjects.unshift({
       "text": "Four production routes reuse a master shot: original campaign clip, character replacement, jewellery replacement, and combined replacement. The node screenshots show the process with proprietary model names, prompts and configurations masked.",
       "images": [
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-diagram.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-diagram.webp",
           "label": "Automated workflow — four production routes",
           "width": 1056,
           "height": 850,
           "wide": true
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-001.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-001.webp",
           "label": "Image-to-video production graph — confidential setup masked",
           "width": 1160,
           "height": 745,
           "wide": true
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-002.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-002.webp",
           "label": "Motion controls and render preparation — confidential settings masked",
           "width": 1160,
           "height": 534,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-003.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-003.webp",
           "label": "Character and jewellery replacement — input, reference and output graph",
           "width": 1160,
           "height": 804,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-004.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-004.webp",
           "label": "Source footage, character casting and jewellery reference",
           "width": 1160,
           "height": 800,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-005.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-005.webp",
           "label": "Generated shot and video output",
           "width": 1160,
           "height": 832,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/____ORVEL_Case/workflow-nodes-006.webp",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/workflow-nodes-006.webp",
           "label": "Product-focused motion workflow — confidential setup masked",
           "width": 1006,
           "height": 850,
