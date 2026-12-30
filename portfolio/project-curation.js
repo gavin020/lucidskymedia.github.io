@@ -3,6 +3,7 @@ window.portfolioCuration = {
     "porsche",
     "lor-doubleshot",
     "hyrox-padel",
+    "orvel",
     "bravilor",
     "parkbee",
     "runlike",
