@@ -4,7 +4,7 @@ const availableLanguages = new Set(['en', 'nl', 'es']);
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
 const language = availableLanguages.has(requestedLanguage) ? requestedLanguage : 'en';
 const locale = window.portfolioI18n?.[language] || {};
-const interfaceText = locale.interface || {};
+const interfaceText = { ...(locale.interface || {}), ...({ nl: { 'Selected Work': 'Uitgelicht werk', 'Independent campaign': 'Onafhankelijke campagne' }, es: { 'Selected Work': 'Trabajos destacados', 'Independent campaign': 'Campaña independiente' } }[language] || {}) };
 const catalogText = locale.catalog || {};
 
 function tr(value) {
@@ -344,6 +344,7 @@ function createCard(project) {
   node.querySelector('h4').textContent = project.title;
   const caption = node.querySelector('.card-copy p');
   const labels = disciplineNames(project).slice(0, 3);
+  if (project.featuredInWork && project.collection === 'personal') labels.unshift(tr('Independent campaign'));
   if (project.skills?.ai) labels.push(tr(projectSkills.ai));
   for (const key of project.cardSkills || []) labels.push(tr(projectSkills[key]));
   caption.textContent = labels.join(' · ');
@@ -569,6 +570,8 @@ function matchingProjects(query = searchText(search.value).split(/\s+/).filter(B
   return visible;
 }
 
+function isSelectedWork(project) { return project.collection === 'commercial' || project.featuredInWork === true; }
+
 function renderProjects() {
   cancelProjectAnimations();
   seeMore.disabled = seeLess.disabled = false;
@@ -577,8 +580,8 @@ function renderProjects() {
   const visible = matchingProjects(query);
   projectLimit = Math.min(projectLimit, Math.max(initialProjectLimit, visible.length));
   const shown = visible.slice(0, projectLimit);
-  showCollection('commercial', shown.filter(project => project.collection === 'commercial'));
-  showCollection('personal', shown.filter(project => project.collection === 'personal'));
+  showCollection('commercial', shown.filter(isSelectedWork));
+  showCollection('personal', shown.filter(project => project.collection === 'personal' && !isSelectedWork(project)));
   seeMore.hidden = shown.length >= visible.length;
   seeLess.hidden = shown.length <= initialProjectLimit;
   pagination.hidden = seeMore.hidden && seeLess.hidden;
@@ -639,8 +642,8 @@ async function showFewerProjects() {
 }
 
 function revealPersonalProjects() {
-  const first = matchingProjects().findIndex(project => project.collection === 'personal');
-  if (first < projectLimit) return;
+  const first = matchingProjects().findIndex(project => project.collection === 'personal' && !isSelectedWork(project));
+  if (first < 0 || first < projectLimit) return;
   projectLimit = first + 1;
   renderProjects();
 }
@@ -2046,7 +2049,7 @@ document.addEventListener('click', event => {
     return;
   }
   if (href === '#personal-universe' && document.querySelector('#personal-universe').hidden) {
-    if (!matchingProjects().some(project => project.collection === 'personal')) {
+    if (!matchingProjects().some(project => project.collection === 'personal' && !isSelectedWork(project))) {
       clearProjectFilters();
       updateProjects();
     }

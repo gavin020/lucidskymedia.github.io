@@ -3,7 +3,7 @@ window.portfolioProjects.unshift({
   "id": "orvel",
   "title": "ORVÉL — Celebrate Yourself",
   "collection": "personal",
-  "status": "Independent campaign · In production",
+  "status": "Independent AI-driven campaign",
   "disciplines": [
     "CD",
     "AD",
@@ -12,7 +12,7 @@ window.portfolioProjects.unshift({
     "AN",
     "ED"
   ],
-  "summary": "ORVÉL is a fictional jewellery brand developed as an independent creative and technological exploration. Celebrate Yourself is built around a human insight: jewellery is not just about how we look, but how we express ourselves. I developed a cinematic lifestyle campaign and a hybrid production pipeline combining AI, 3D visualization, motion and human creative direction.",
+  "summary": "ORVÉL is a fictional jewellery brand developed as an independent creative and technological exploration. Celebrate Yourself is built around a human insight: jewellery is not just about how we look, but how we express ourselves. This AI-driven campaign demonstrates an end-to-end hybrid production workflow, from visual development and locally generated motion to 3D product visualization and an AI-executed edit, all under my creative direction.",
   "cover": {
     "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
     "label": "Her own rhythm",
@@ -30,8 +30,8 @@ window.portfolioProjects.unshift({
   "gallery": [],
   "videos": [
     {
-      "youtube": "https://youtu.be/FH3xs_oU1PQ",
-      "label": "ORVÉL — Celebrate Yourself | First beta edit",
+      "youtube": "https://youtu.be/E0EQUlcePlY",
+      "label": "ORVÉL — Celebrate Yourself | Campaign film",
       "wide": true,
       "poster": {
         "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
@@ -56,7 +56,11 @@ window.portfolioProjects.unshift({
     },
     {
       "heading": "AI agents & human creative direction",
-      "text": "I explored AI-agent collaboration and automation for production tasks under human creative supervision. Creative judgement, visual consistency and quality control remain central. These are proof-of-concept workflows, not a fully autonomous production service."
+      "text": "I designed and directed AI-agent collaboration across the creative production process. An edit plan guided the automated assembly of the campaign film, while my creative decisions, feedback and quality control remained central. These workflows are a proof of concept for human-led, AI-powered creative production."
+    },
+    {
+      "heading": "AI-directed editing & automated production",
+      "text": "I developed the campaign's editorial plan and directed an AI production agent to assemble the film from the generated footage and 3D product renders. The agent executed the edit through an automated workflow, following my shot selection, pacing and creative feedback. I supervised and reviewed the output; the campaign combines AI-driven production with human creative direction and traditional 3D tools."
     },
     {
       "heading": "From experiment to service",
@@ -65,11 +69,11 @@ window.portfolioProjects.unshift({
   ],
   "visualSections": [
     {
-      "heading": "Campaign film — Beta edit",
-      "text": "The first beta edit is available to watch. The campaign is still in development; the final film will replace this version.",
+      "heading": "Campaign film — Latest edit",
+      "text": "The latest film was assembled through an AI-directed, automated edit plan, with human creative supervision and review.",
       "images": [],
       "videoIds": [
-        "FH3xs_oU1PQ"
+        "E0EQUlcePlY"
       ]
     },
     {
@@ -257,7 +261,7 @@ window.portfolioProjects.unshift({
     "visual-design"
   ],
   "skills": {
-    "ai": "I developed a hybrid workflow for lifestyle imagery, visual consistency and locally produced motion.",
+    "ai": "I designed a hybrid production pipeline, directed AI-assisted imagery and locally produced motion, and supervised an AI agent executing an automated edit plan.",
     "3d-modelling": "I created the product studies and controlled material, lighting and animation in 3D.",
     "visual-design": "I shaped the brand concept, campaign look and art direction."
   },
@@ -266,5 +270,6 @@ window.portfolioProjects.unshift({
       "label": "Full campaign case & production breakdown",
       "url": "/portfolio/cases/orvel/"
     }
-  ]
+  ],
+  "featuredInWork": true
 });

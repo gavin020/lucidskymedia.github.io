@@ -1,9 +1,9 @@
 window.portfolioCuration = {
   "featured": [
+    "orvel",
     "porsche",
     "lor-doubleshot",
     "hyrox-padel",
-    "orvel",
     "bravilor",
     "parkbee",
     "runlike",
