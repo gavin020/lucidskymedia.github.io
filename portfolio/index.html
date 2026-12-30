@@ -34,7 +34,7 @@
   <script defer src="orvel-project.js?v=5"></script>
   <script defer src="project-curation.js?v=orvel-2"></script>
   <script defer src="portfolio-translations.js?v=film-cv-makita"></script>
-  <script defer src="studio-translations.js?v=studio-v1"></script>
+  <script defer src="studio-translations.js?v=aida-v1"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
@@ -49,6 +49,11 @@
     .hero-role-toggle { flex: 0 0 auto; color: var(--muted); font: inherit; font-size: .75rem; line-height: 1; border: 1px solid var(--line); background: transparent; padding: 0; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
     .hero-role-toggle:hover, .hero-role-toggle:focus-visible { color: var(--ink); border-color: var(--lime); }
     @media (prefers-reduced-motion: reduce) { .hero-role-item { transition: none; } }
+    .aida-case-link { display:block; margin-top:.4rem; }
+    .contact-section .aida-contact-copy { max-width: 62ch; color:#201927; margin-bottom:0; font-size:clamp(1rem,1.45vw,1.2rem); }
+    .contact-section .aida-contact-note { margin-top:1.3rem; font-size:.95rem; }
+    .contact-section .aida-contact-secondary { color:#201927; border-color:#201927; }
+    .contact-section .aida-contact-secondary:hover { color:#fff; background:#201927; }
   </style>
 </head>
 <body id="top">
@@ -108,11 +113,10 @@
           </div>
           <p class="studio-availability">Available for freelance collaborations</p>
           <h1 id="headline">I think it.<br>I pitch it.<br><span class="gradient-text">I make it.</span></h1>
-          <p class="hero-sub">I develop campaigns, films, motion, AI workflows and interactive experiences. From the first spark to the final frame.</p>
+          <p class="hero-sub">I help agencies and brands turn ambitious ideas into campaigns, films, motion and interactive experiences — from concept to delivery, with local AI and creative technology where they add value.</p>
           <div class="actions">
-            <a class="btn primary" href="#work">Explore the work</a>
-            <a class="btn outline" href="#contact">Let’s work together</a>
-            <a class="btn outline" href="#services">Explore capabilities</a>
+            <a class="btn primary" href="#contact">Discuss your project</a>
+            <a class="btn outline" href="#work">Explore selected work</a>
             <a class="btn outline" id="showreel-link" href="#project/showreel">Showreel</a>
             <a class="btn outline" id="profile-cv-link" href="#cv" hidden>View relevant CV</a>
           </div>
@@ -139,24 +143,13 @@
         <a class="about-text-link" href="#recognition-heading">Selected project awards ↗</a>
       </div>
     </section>
-    <section class="section" id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="sec-head"><h2 id="services-heading">Creative capabilities<span class="gradient-text">.</span></h2><p>Five connected disciplines, from the first concept to production and interactive innovation.</p></div>
-        <div class="capability-grid"><a class="capability-card" href="/portfolio/services/creative-direction/"><img src="/portfolio/ProjectsVisuals/media-____Dela_oneindig_aandacht/Dela_Keyvisual_Thumbnail_001.png" alt="" width="2864" height="1306" loading="lazy" decoding="async"><div><h3>Creative Direction &amp; Campaigns</h3><p>Concepts, art direction, pitches and campaign storytelling.</p><span class="capability-skills">Concepts · Strategy · Art direction</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
-<a class="capability-card" href="/portfolio/services/ai-production/"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><div><h3>AI Films &amp; Creative Technology</h3><p>AI-assisted film, visual development, compositing and integrated workflows.</p><span class="capability-skills">AI film · Workflow design · Visual R&amp;D</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
-<a class="capability-card" href="/portfolio/services/motion-design/"><img src="/portfolio/ProjectsVisuals/media-____TCS_Amsterdam_2026/enhanced_images/TCS_Amsterdam_thumbnail_001.webp" alt="" width="1600" height="1031" loading="lazy" decoding="async"><div><h3>Motion &amp; Visual Development</h3><p>Brand motion, 2D/3D animation, illustration and visual effects.</p><span class="capability-skills">2D / 3D · Motion · VFX</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
-<a class="capability-card" href="/portfolio/services/film-production/"><img src="/portfolio/ProjectsVisuals/media-____Lor/LOR_Espresso_Visual_01.png" alt="" width="2530" height="1420" loading="lazy" decoding="async"><div><h3>Film &amp; Content Production</h3><p>Directing, camera, editing and content for multiple formats.</p><span class="capability-skills">Direction · Camera · Editing</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
-<a class="capability-card" href="/portfolio/services/game-interactive/"><img src="/portfolio/ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_Refugee_Thumbnail_001.png" alt="" width="2114" height="1078" loading="lazy" decoding="async"><div><h3>Game Design &amp; Interactive Experiences</h3><p>Game mechanics, immersive storytelling, interactive prototypes and meaningful engagement.</p><span class="capability-skills">Gaming · Gamification · Interactive</span><span class="capability-link" aria-hidden="true">↗</span></div></a></div>
-        <div class="actions"><a class="btn outline" href="services/">All services</a><a class="btn outline" href="for/">Portfolios by audience</a></div>
-      </div>
-    </section>
     <section class="section work-section" id="work" aria-labelledby="work-heading" tabindex="-1">
       <div class="container">
         <div class="sec-head">
           <h2 id="work-heading">Ideas made <span class="serif gradient-text">real.</span></h2>
           <div class="work-intro">
-            <p>Explore campaigns, film and motion, or step into my own worlds.</p>
-            <a class="about-text-link" href="cases/">Browse the complete archive ↗</a>
+            <p>See how I take an idea from concept to campaign, film or immersive experience.</p>
+            <a class="about-text-link" href="cases/">Browse the complete archive ↗</a><a class="about-text-link aida-case-link" href="cases/orvel/">Explore ORVÉL — local AI production ↗</a>
           </div>
         </div>
 
@@ -202,7 +195,17 @@
     </section>
 
 
-    <section class="section studio-home" id="studio" aria-labelledby="studio-heading"><div class="container"><div class="sec-head"><h2 id="studio-heading">GK / LAB<span class="gradient-text">.</span></h2><p>My independent studio for original projects, creative technology and ongoing research.</p></div><div class="studio-home-grid"><a class="studio-tile" href="studio/#ai-workflows"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><span>AI &amp; workflows <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#tools"><img src="/portfolio/ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or%20Link_to_Gif/GK%20Motion%20Tool%20-%20Key%20Visual.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Tools &amp; prototypes <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#interactive"><img src="/portfolio/ProjectsVisuals/media-____Perihelion/Perihelion_Photography_001.JPG" alt="" width="1600" height="1200" loading="lazy" decoding="async"><span>Interactive &amp; WebGL <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#games"><img src="/portfolio/ProjectsVisuals/media-____Samurais_Oath/Samurai_Oath_Scene_Teaser_Karah_003.png" alt="" width="1106" height="476" loading="lazy" decoding="async"><span>Games &amp; original IP <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#visual"><img src="/portfolio/ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_StarrySun_Sketch_002.webp" alt="" width="1250" height="938" loading="lazy" decoding="async"><span>Visual development <span aria-hidden="true">↗</span></span></a></div><div class="actions"><a class="btn primary" href="studio/">Enter the studio</a><a class="btn outline" href="ai/">Explore the AI workflow</a></div></div></section>
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="sec-head"><h2 id="services-heading">Creative capabilities<span class="gradient-text">.</span></h2><p>Creative direction, production and technology — one partner from the first pitch to the final delivery.</p></div>
+        <div class="capability-grid"><a class="capability-card" href="/portfolio/services/creative-direction/"><img src="/portfolio/ProjectsVisuals/media-____Dela_oneindig_aandacht/Dela_Keyvisual_Thumbnail_001.png" alt="" width="2864" height="1306" loading="lazy" decoding="async"><div><h3>Creative Direction &amp; Campaigns</h3><p>Concepts, art direction, pitches and campaign storytelling.</p><span class="capability-skills">Concepts · Strategy · Art direction</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
+<a class="capability-card" href="/portfolio/services/ai-production/"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><div><h3>AI Films &amp; Creative Technology</h3><p>Local AI video, human-led creative direction, 3D product visualisation and automated editing workflows.</p><span class="capability-skills">AI film · Workflow design · Visual R&amp;D</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
+<a class="capability-card" href="/portfolio/services/motion-design/"><img src="/portfolio/ProjectsVisuals/media-____TCS_Amsterdam_2026/enhanced_images/TCS_Amsterdam_thumbnail_001.webp" alt="" width="1600" height="1031" loading="lazy" decoding="async"><div><h3>Motion &amp; Visual Development</h3><p>Brand motion, 2D/3D animation, illustration and visual effects.</p><span class="capability-skills">2D / 3D · Motion · VFX</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
+<a class="capability-card" href="/portfolio/services/film-production/"><img src="/portfolio/ProjectsVisuals/media-____Lor/LOR_Espresso_Visual_01.png" alt="" width="2530" height="1420" loading="lazy" decoding="async"><div><h3>Film &amp; Content Production</h3><p>Directing, camera, editing and content for multiple formats.</p><span class="capability-skills">Direction · Camera · Editing</span><span class="capability-link" aria-hidden="true">↗</span></div></a>
+<a class="capability-card" href="/portfolio/services/game-interactive/"><img src="/portfolio/ProjectsVisuals/media-____Run_Like_A_Refugee/Run_Like_A_Refugee_Thumbnail_001.png" alt="" width="2114" height="1078" loading="lazy" decoding="async"><div><h3>Game Design &amp; Interactive Experiences</h3><p>Game mechanics, immersive storytelling, interactive prototypes and meaningful engagement.</p><span class="capability-skills">Gaming · Gamification · Interactive</span><span class="capability-link" aria-hidden="true">↗</span></div></a></div>
+        <div class="actions"><a class="btn primary" href="#contact">Discuss your project</a><a class="btn outline" href="services/">All services</a><a class="btn outline" href="for/">Portfolios by audience</a></div>
+      </div>
+    </section>
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
         <figure class="about-monogram" aria-hidden="true">
@@ -215,7 +218,7 @@
           <p>I’ve been drawing since I could hold a pencil. I still sketch when I need to work out how a scene moves, what a character feels, or where somebody might go next. Studying Game Design &amp; Development at HKU added a question I still use in my work. What can someone actually do inside this story?</p>
           <p>Street culture, dance, illustration and gaming still shape how I work. I can lead a pitch, draw the storyboard, build a prototype or take a film through the edit. I bring the same curiosity to new tools, from interactive technology to creative AI.</p>
           <div class="actions">
-            <a class="btn primary" href="#work">Explore the work</a>
+            <a class="btn primary" href="#contact">Discuss your project</a>
             <a class="btn outline" href="#cv">Download a CV</a>
             <a class="btn outline" href="https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/">LinkedIn</a>
           </div>
@@ -268,6 +271,8 @@
         </div>
       </div>
     </section>
+    <section class="section studio-home" id="studio" aria-labelledby="studio-heading"><div class="container"><div class="sec-head"><h2 id="studio-heading">GK / LAB<span class="gradient-text">.</span></h2><p>My independent studio for original projects, creative technology and ongoing research.</p></div><div class="studio-home-grid"><a class="studio-tile" href="studio/#ai-workflows"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><span>AI &amp; workflows <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#tools"><img src="/portfolio/ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or%20Link_to_Gif/GK%20Motion%20Tool%20-%20Key%20Visual.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Tools &amp; prototypes <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#interactive"><img src="/portfolio/ProjectsVisuals/media-____Perihelion/Perihelion_Photography_001.JPG" alt="" width="1600" height="1200" loading="lazy" decoding="async"><span>Interactive &amp; WebGL <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#games"><img src="/portfolio/ProjectsVisuals/media-____Samurais_Oath/Samurai_Oath_Scene_Teaser_Karah_003.png" alt="" width="1106" height="476" loading="lazy" decoding="async"><span>Games &amp; original IP <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#visual"><img src="/portfolio/ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_StarrySun_Sketch_002.webp" alt="" width="1250" height="938" loading="lazy" decoding="async"><span>Visual development <span aria-hidden="true">↗</span></span></a></div><div class="actions"><a class="btn primary" href="studio/">Enter the studio</a><a class="btn outline" href="ai/">Explore the AI workflow</a></div></div></section>
+
     <section class="section cv-section" id="cv" aria-labelledby="cv-heading">
       <div class="container">
         <div class="sec-head">
@@ -365,8 +370,10 @@
 
   <section class="contact-section" id="contact">
     <div class="container">
-      <h2>Have a brief, a pitch,<br> or a <span class="serif">big idea?</span></h2>
-      <a class="btn primary" href="mailto:Gavin.kempenaar@gmail.com">Let’s talk</a>
+      <h2>What can we make together?</h2>
+      <p class="aida-contact-copy">Tell me what you’re working on: a campaign, a film, a motion identity or an interactive experience. A brief, rough idea or timeline is enough to start.</p>
+      <div class="actions"><a class="btn primary" href="mailto:Gavin.Kempenaar@gmail.com?subject=New%20creative%20project">Email Gavin</a><a class="btn outline aida-contact-secondary" href="https://www.linkedin.com/in/gavin-kempenaar-1b9b1513/">Start a conversation on LinkedIn</a></div>
+      <p class="aida-contact-copy aida-contact-note">Available for freelance projects, creative partnerships and selected in-house roles.</p>
     </div>
   </section>
   <footer class="container footer">
