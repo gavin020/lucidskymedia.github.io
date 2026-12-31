@@ -70,3 +70,35 @@ if (window.portfolioI18n) { Object.assign(window.portfolioI18n.nl.interface, {
   "Enter the studio": "Entra al estudio",
   "I’m Gavin Kempenaar, an independent Creative Director and Creative Technologist based near Amsterdam. I help agencies and brand teams develop and pitch ideas, lead creative work and carry it through to production.": "Soy Gavin Kempenaar, director creativo independiente y tecnólogo creativo cerca de Ámsterdam. Ayudo a agencias y marcas a desarrollar y presentar ideas, dirigir el trabajo creativo y llevarlo a producción."
 }); }
+
+// AIDA homepage copy, keeping the portfolio language switch intact.
+if (window.portfolioI18n) {
+  Object.assign(window.portfolioI18n.nl.interface, {
+  "I help agencies and brands turn ambitious ideas into campaigns, films, motion and interactive experiences — from concept to delivery, with local AI and creative technology where they add value.": "Ik help bureaus en merken ambitieuze ideeën om te zetten in campagnes, films, motion en interactieve experiences — van concept tot oplevering, met lokale AI en creatieve technologie waar ze meerwaarde bieden.",
+  "Discuss your project": "Bespreek je project",
+  "Explore selected work": "Bekijk geselecteerd werk",
+  "See how I take an idea from concept to campaign, film or immersive experience.": "Ontdek hoe ik een idee vertaal naar een campagne, film of immersieve experience.",
+  "Creative direction, production and technology — one partner from the first pitch to the final delivery.": "Creative direction, productie en technologie — één partner van de eerste pitch tot de uiteindelijke oplevering.",
+  "Local AI video, human-led creative direction, 3D product visualisation and automated editing workflows.": "Lokale AI-video, menselijke creative direction, 3D-productvisualisatie en geautomatiseerde montageworkflows.",
+  "Explore ORVÉL — local AI production ↗": "Bekijk ORVÉL — lokale AI-productie ↗",
+  "Tell me what you’re working on: a campaign, a film, a motion identity or an interactive experience. A brief, rough idea or timeline is enough to start.": "Vertel me waar je aan werkt: een campagne, film, motion identity of interactieve experience. Een briefing, eerste idee of planning is genoeg om te beginnen.",
+  "Email Gavin": "Mail Gavin",
+  "Start a conversation on LinkedIn": "Start een gesprek op LinkedIn",
+  "Available for freelance projects, creative partnerships and selected in-house roles.": "Beschikbaar voor freelance projecten, creatieve samenwerkingen en geselecteerde in-house functies.",
+  "What can we make together?": "Wat kunnen we samen maken?"
+});
+  Object.assign(window.portfolioI18n.es.interface, {
+  "I help agencies and brands turn ambitious ideas into campaigns, films, motion and interactive experiences — from concept to delivery, with local AI and creative technology where they add value.": "Ayudo a agencias y marcas a convertir ideas ambiciosas en campañas, películas, motion y experiencias interactivas, del concepto a la entrega, con IA local y tecnología creativa cuando aportan valor.",
+  "Discuss your project": "Hablemos de tu proyecto",
+  "Explore selected work": "Explora proyectos seleccionados",
+  "See how I take an idea from concept to campaign, film or immersive experience.": "Descubre cómo llevo una idea del concepto a una campaña, película o experiencia inmersiva.",
+  "Creative direction, production and technology — one partner from the first pitch to the final delivery.": "Dirección creativa, producción y tecnología: un solo colaborador desde la primera presentación hasta la entrega final.",
+  "Local AI video, human-led creative direction, 3D product visualisation and automated editing workflows.": "Vídeo con IA local, dirección creativa humana, visualización 3D de producto y flujos de edición automatizados.",
+  "Explore ORVÉL — local AI production ↗": "Explora ORVÉL — producción local con IA ↗",
+  "Tell me what you’re working on: a campaign, a film, a motion identity or an interactive experience. A brief, rough idea or timeline is enough to start.": "Cuéntame en qué trabajas: una campaña, película, identidad animada o experiencia interactiva. Basta con un briefing, una idea inicial o un calendario para empezar.",
+  "Email Gavin": "Escribe a Gavin",
+  "Start a conversation on LinkedIn": "Inicia una conversación en LinkedIn",
+  "Available for freelance projects, creative partnerships and selected in-house roles.": "Disponible para proyectos freelance, colaboraciones creativas y puestos internos seleccionados.",
+  "What can we make together?": "¿Qué podemos crear juntos?"
+});
+}
