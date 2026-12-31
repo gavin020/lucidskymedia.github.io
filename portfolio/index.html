@@ -34,11 +34,12 @@
   <script defer src="orvel-project.js?v=6-gallery-qc"></script>
   <script defer src="project-curation.js?v=orvel-2"></script>
   <script defer src="portfolio-translations.js?v=film-cv-makita"></script>
-  <script defer src="studio-translations.js?v=aida-v1"></script>
+  <script defer src="studio-translations.js?v=work-first-1"></script>
   <script defer src="project-visibility.js?v=20261211b"></script>
   <script defer src="youtube-gif-maker/delivery-config.js?v=20261213a"></script>
   <script defer src="project-delivery.js?v=20261213a"></script>
-  <script defer src="portfolio.js?v=orvel-2"></script>
+  <script defer src="sketchbook-thumbnails.js?v=1"></script>
+  <script defer src="portfolio.js?v=work-first-1"></script>
   <style>
     .hero-identity-line { margin: 0; }
     .hero-role-cycle { display: flex; align-items: center; gap: .55rem; margin-top: .35rem; }
@@ -54,6 +55,22 @@
     .contact-section .aida-contact-note { margin-top:1.3rem; font-size:.95rem; }
     .contact-section .aida-contact-secondary { color:#201927; border-color:#201927; }
     .contact-section .aida-contact-secondary:hover { color:#fff; background:#201927; }
+    /* Work-first layout: selected projects stay close to the introduction. */
+    #homepage .hero .studio-hero-wrap { padding-block: clamp(1.2rem, 3vw, 3rem); }
+    #homepage #work { padding-block: clamp(1.5rem, 3vw, 3rem); }
+    #homepage #work .sec-head { margin-bottom: clamp(.85rem, 1.8vw, 1.5rem); }
+    #homepage #work .work-filter-drawer { padding: .3rem 0; margin-bottom: 1.15rem; }
+    .work-filter-drawer > summary { cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; min-height:44px; list-style:none; color:var(--ink); font-weight:650; }
+    .work-filter-drawer > summary::-webkit-details-marker { display:none; }
+    .work-filter-drawer > summary::before { content:'+'; color:var(--hour-accent,var(--violet)); font-size:1.3rem; line-height:1; }
+    .work-filter-drawer[open] > summary::before { content:'−'; }
+    .work-filter-drawer > summary > #project-count { margin-left:auto; color:var(--muted); font-size:.85rem; font-weight:400; }
+    .work-filter-drawer[open] > .discipline-filters { margin-top:.75rem; }
+    #homepage .studio-credibility { border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      #homepage #work .work-intro { margin-top:.5rem; }
+      #homepage .hero .studio-hero-wrap { gap:.8rem; }
+    }
   </style>
 </head>
 <body id="top">
@@ -136,13 +153,6 @@
       </div>
     </section>
 
-    <section class="studio-credibility" aria-labelledby="brands-heading">
-      <div class="container">
-        <h2 id="brands-heading">Brands I’ve contributed work to</h2>
-        <!-- commercial brands --><ul class="commercial-brand-list"><li><a href="/portfolio/cases/porsche/">Porsche</a></li><li><a href="/portfolio/cases/mcdonalds/">McDonald’s</a></li><li><a href="/portfolio/cases/heineken-case/">Heineken</a></li><li><a href="/portfolio/cases/adidas-nitrocharge/">adidas</a></li><li><a href="/portfolio/cases/puma-footlocker/">PUMA</a></li><li><a href="/portfolio/cases/puma-footlocker/">Foot Locker</a></li><li><a href="/portfolio/cases/redbull-powerflakes/">Red Bull</a></li><li><a href="/portfolio/cases/lor-doubleshot/">L’OR</a></li><li><a href="/portfolio/cases/miele/">Miele</a></li><li><a href="/portfolio/cases/secret-beauty-case/">ICI PARIS XL</a></li><li><a href="/portfolio/cases/unicef/">UNICEF</a></li><li><a href="/portfolio/cases/dela/">DELA</a></li><li><a href="/portfolio/cases/parkbee/">ParkBee</a></li><li><a href="/portfolio/cases/postnl/">PostNL</a></li><li><a href="/portfolio/cases/kia/">Kia</a></li><li><a href="/portfolio/cases/rumor-has-it/">Samsung</a></li></ul><!-- end commercial brands -->
-        <a class="about-text-link" href="#recognition-heading">Selected project awards ↗</a>
-      </div>
-    </section>
     <section class="section work-section" id="work" aria-labelledby="work-heading" tabindex="-1">
       <div class="container">
         <div class="sec-head">
@@ -153,7 +163,8 @@
           </div>
         </div>
 
-        <div class="work-controls">
+        <details class="work-controls work-filter-drawer" id="work-filter-drawer">
+          <summary><span>Search &amp; filter projects</span><span id="project-count" role="status"></span></summary>
           <div id="discipline-filters" class="discipline-filters" role="group" aria-label="Filter by discipline"></div>
           <div class="work-fields">
             <label>Search projects<input type="search" id="project-search" placeholder="Project or client"></label>
@@ -167,12 +178,11 @@
             </select></label>
           </div>
           <div class="work-results">
-            <p id="project-count" role="status"></p>
             <label class="profile-picker">Portfolio focus<select id="portfolio-focus"></select></label>
             <button type="button" class="reset-button" id="filter-reset" hidden>Clear filters</button>
             <button type="button" class="settings-trigger" id="project-settings-open" data-project-settings hidden>Projectinstellingen</button>
           </div>
-        </div>
+        </details>
 
         <p id="empty-results" hidden>No projects match these filters.</p>
         <section class="collection" id="commercial-work" aria-labelledby="commercial-heading">
@@ -194,6 +204,14 @@
       </div>
     </section>
 
+
+    <section class="studio-credibility" aria-labelledby="brands-heading">
+      <div class="container">
+        <h2 id="brands-heading">Brands I’ve contributed work to</h2>
+        <!-- commercial brands --><ul class="commercial-brand-list"><li><a href="/portfolio/cases/porsche/">Porsche</a></li><li><a href="/portfolio/cases/mcdonalds/">McDonald’s</a></li><li><a href="/portfolio/cases/heineken-case/">Heineken</a></li><li><a href="/portfolio/cases/adidas-nitrocharge/">adidas</a></li><li><a href="/portfolio/cases/puma-footlocker/">PUMA</a></li><li><a href="/portfolio/cases/puma-footlocker/">Foot Locker</a></li><li><a href="/portfolio/cases/redbull-powerflakes/">Red Bull</a></li><li><a href="/portfolio/cases/lor-doubleshot/">L’OR</a></li><li><a href="/portfolio/cases/miele/">Miele</a></li><li><a href="/portfolio/cases/secret-beauty-case/">ICI PARIS XL</a></li><li><a href="/portfolio/cases/unicef/">UNICEF</a></li><li><a href="/portfolio/cases/dela/">DELA</a></li><li><a href="/portfolio/cases/parkbee/">ParkBee</a></li><li><a href="/portfolio/cases/postnl/">PostNL</a></li><li><a href="/portfolio/cases/kia/">Kia</a></li><li><a href="/portfolio/cases/rumor-has-it/">Samsung</a></li></ul><!-- end commercial brands -->
+        <a class="about-text-link" href="#recognition-heading">Selected project awards ↗</a>
+      </div>
+    </section>
 
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
@@ -237,7 +255,7 @@
           <h3 id="practice-heading">How an idea takes shape</h3>
           <div class="about-examples">
             <a class="about-example" href="#project/sketches">
-              <img src="ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_StarrySun_Sketch_002.webp?art=20261213e" alt="" loading="lazy" decoding="async">
+              <img data-sketchbook-thumbnail src="ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_illustration_Sketch_001.webp?art=20261213e" alt="" loading="lazy" decoding="async">
               <div><h4>Draw it</h4><p>My sketchbook is where I work through characters, compositions and stories.</p><span>Sketchbook ↗</span></div>
             </a>
             <a class="about-example" href="#project/runlike">
@@ -271,7 +289,7 @@
         </div>
       </div>
     </section>
-    <section class="section studio-home" id="studio" aria-labelledby="studio-heading"><div class="container"><div class="sec-head"><h2 id="studio-heading">GK / LAB<span class="gradient-text">.</span></h2><p>My independent studio for original projects, creative technology and ongoing research.</p></div><div class="studio-home-grid"><a class="studio-tile" href="studio/#ai-workflows"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><span>AI &amp; workflows <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#tools"><img src="/portfolio/ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or%20Link_to_Gif/GK%20Motion%20Tool%20-%20Key%20Visual.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Tools &amp; prototypes <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#interactive"><img src="/portfolio/ProjectsVisuals/media-____Perihelion/Perihelion_Photography_001.JPG" alt="" width="1600" height="1200" loading="lazy" decoding="async"><span>Interactive &amp; WebGL <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#games"><img src="/portfolio/ProjectsVisuals/media-____Samurais_Oath/Samurai_Oath_Scene_Teaser_Karah_003.png" alt="" width="1106" height="476" loading="lazy" decoding="async"><span>Games &amp; original IP <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#visual"><img src="/portfolio/ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_StarrySun_Sketch_002.webp" alt="" width="1250" height="938" loading="lazy" decoding="async"><span>Visual development <span aria-hidden="true">↗</span></span></a></div><div class="actions"><a class="btn primary" href="studio/">Enter the studio</a><a class="btn outline" href="ai/">Explore the AI workflow</a></div></div></section>
+    <section class="section studio-home" id="studio" aria-labelledby="studio-heading"><div class="container"><div class="sec-head"><h2 id="studio-heading">GK / LAB<span class="gradient-text">.</span></h2><p>My independent studio for original projects, creative technology and ongoing research.</p></div><div class="studio-home-grid"><a class="studio-tile" href="studio/#ai-workflows"><img src="/portfolio/ProjectsVisuals/media-____Tree11_Gorilla_padel/enhanced_images/TREE11_Gorilla_Padel_VideoFrameVisual_001.webp" alt="" width="1600" height="899" loading="lazy" decoding="async"><span>AI &amp; workflows <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#tools"><img src="/portfolio/ProjectsVisuals/media-_____GK_MotionTool_Any_Vide_or%20Link_to_Gif/GK%20Motion%20Tool%20-%20Key%20Visual.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><span>Tools &amp; prototypes <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#interactive"><img src="/portfolio/ProjectsVisuals/media-____Perihelion/Perihelion_Photography_001.JPG" alt="" width="1600" height="1200" loading="lazy" decoding="async"><span>Interactive &amp; WebGL <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#games"><img src="/portfolio/ProjectsVisuals/media-____Samurais_Oath/Samurai_Oath_Scene_Teaser_Karah_003.png" alt="" width="1106" height="476" loading="lazy" decoding="async"><span>Games &amp; original IP <span aria-hidden="true">↗</span></span></a><a class="studio-tile" href="studio/#visual"><img data-sketchbook-thumbnail src="/portfolio/ProjectsVisuals/media-______SKETCHES/enhanced_images/Woman_illustration_Sketch_001.webp" alt="" width="1244" height="1250" loading="lazy" decoding="async"><span>Visual development <span aria-hidden="true">↗</span></span></a></div><div class="actions"><a class="btn primary" href="studio/">Enter the studio</a><a class="btn outline" href="ai/">Explore the AI workflow</a></div></div></section>
 
     <section class="section cv-section" id="cv" aria-labelledby="cv-heading">
       <div class="container">

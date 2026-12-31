@@ -1,5 +1,6 @@
 'use strict';
 if (window.portfolioI18n) { Object.assign(window.portfolioI18n.nl.interface, {
+  "Search & filter projects": "Zoek en filter projecten",
   "Studio": "Studio",
   "AI production workflow": "AI-productieworkflow",
   "Gavin Kempenaar · Independent Creative Director & Creative Technologist": "Gavin Kempenaar · Onafhankelijk Creative Director & Creative Technologist",
@@ -35,6 +36,7 @@ if (window.portfolioI18n) { Object.assign(window.portfolioI18n.nl.interface, {
   "Enter the studio": "Ontdek de studio",
   "I’m Gavin Kempenaar, an independent Creative Director and Creative Technologist based near Amsterdam. I help agencies and brand teams develop and pitch ideas, lead creative work and carry it through to production.": "Ik ben Gavin Kempenaar, onafhankelijk Creative Director en Creative Technologist in de regio Amsterdam. Ik help bureaus en merken ideeën ontwikkelen en pitchen, geef creatieve leiding en begeleid het werk tot de productie."
 }); Object.assign(window.portfolioI18n.es.interface, {
+  "Search & filter projects": "Buscar y filtrar proyectos",
   "Studio": "Estudio",
   "AI production workflow": "Flujo de producción con IA",
   "Gavin Kempenaar · Independent Creative Director & Creative Technologist": "Gavin Kempenaar · Director creativo independiente y tecnólogo creativo",

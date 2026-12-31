@@ -590,6 +590,8 @@ function renderProjects() {
     : format(visible.length === 1 ? '{count} project' : '{count} projects', { count: visible.length });
   empty.hidden = visible.length > 0;
   reset.hidden = !query.length && !selectedDiscipline && !role.value && !skill.value && !ratingFilter.value && sort.value === 'featured';
+  const drawer = document.querySelector('#work-filter-drawer');
+  if (drawer && !reset.hidden) drawer.open = true;
 }
 
 function cancelProjectAnimations() {
