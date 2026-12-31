@@ -77,16 +77,9 @@ window.portfolioProjects.unshift({
       ]
     },
     {
-      "heading": "The campaign — eight moments",
-      "text": "Celebrate yourself. Jewellery becomes part of the stories we tell about ourselves: a morning ritual, a small victory, a chance to express our individuality.",
+      "heading": "The campaign — selected lifestyle moments",
+      "text": "Celebrate Yourself brings jewellery into everyday stories of personal expression, individuality and quiet confidence.",
       "images": [
-        {
-          "path": "ProjectsVisuals/media-____ORVEL_Case/01-morning-ritual.webp",
-          "label": "Morning ritual",
-          "width": 1400,
-          "height": 788,
-          "wide": false
-        },
         {
           "path": "ProjectsVisuals/media-____ORVEL_Case/02-little-win.webp",
           "label": "A little win",
@@ -109,13 +102,6 @@ window.portfolioProjects.unshift({
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/media-____ORVEL_Case/05-just-because.webp",
-          "label": "Just because",
-          "width": 1400,
-          "height": 788,
-          "wide": false
-        },
-        {
           "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
           "label": "Her own rhythm",
           "width": 1400,
@@ -123,15 +109,35 @@ window.portfolioProjects.unshift({
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/media-____ORVEL_Case/07-a-moment-for-me.webp",
-          "label": "A moment for me",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/08-together-individually.webp",
+          "label": "Together, individually",
+          "width": 1400,
+          "height": 788,
+          "wide": false
+        }
+      ]
+    },
+    {
+      "heading": "Jewellery in focus — macro beauty studies",
+      "text": "Intimate beauty close-ups highlight the shape, colour and finish of each jewellery piece. The new studies bring the product to the foreground.",
+      "images": [
+        {
+          "path": "ProjectsVisuals/media-____ORVEL_Case/macro-gold-hoop.webp",
+          "label": "Golden Details",
           "width": 1400,
           "height": 788,
           "wide": false
         },
         {
-          "path": "ProjectsVisuals/media-____ORVEL_Case/08-together-individually.webp",
-          "label": "Together, individually",
+          "path": "ProjectsVisuals/media-____ORVEL_Case/macro-silver-hoop.webp",
+          "label": "Silver Reflections",
+          "width": 1400,
+          "height": 788,
+          "wide": false
+        },
+        {
+          "path": "ProjectsVisuals/media-____ORVEL_Case/macro-gold-pendant.webp",
+          "label": "Intimate Luxury",
           "width": 1400,
           "height": 788,
           "wide": false
