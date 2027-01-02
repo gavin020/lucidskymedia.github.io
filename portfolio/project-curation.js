@@ -1,5 +1,6 @@
 window.portfolioCuration = {
   "featured": [
+    "nevana",
     "orvel",
     "porsche",
     "lor-doubleshot",
@@ -17,6 +18,7 @@ window.portfolioCuration = {
     "marathon"
   ],
   "projects": {
+    "nevana": { "rating": 5 },
     "heineken-case": { "rating": 5 },
     "adidas-nitrocharge": { "rating": 5 },
     "porsche": { "rating": 5 },

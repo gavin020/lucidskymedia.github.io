@@ -155,7 +155,7 @@ const profileName = new URLSearchParams(location.search).get('profile');
 const profile = Object.hasOwn(profiles, profileName) ? profiles[profileName] : null;
 
 const creativeTech = new Set([
-  'orvel',
+  'nevana', 'orvel',
   'smint-wordsmint', 'runlike', 'perihelion', 'porsche', 'sparta', 'kia', 'korra',
   'heineken-case', 'adidas-nitrocharge', 'moviematch', 'gk-motion-tool', 'hyrox-padel', 'ai-sketches', 'puma-footlocker', 'rumor-has-it',
 ]);
