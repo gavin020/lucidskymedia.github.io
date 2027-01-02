@@ -36,12 +36,73 @@
     "height": 810
   }
 ];
+  const copy = {
+  "en": [
+    "I’m Gavin Kempenaar. I wrote Samurai’s Oath and drew its characters long before I could see them move. The same man once saved Karah and Katsagura. Today they face each other in his dojo.",
+    "From my sketchbooks to the screen",
+    "I went back to my old pencil drawings to make this teaser. I use AI to explore how my characters fight and bring the islands I drew to life. My dream is to turn this story into an anime series. This teaser is my way of asking if you’d like to see more.",
+    "Would you watch episode one?",
+    "Which moment stayed with you? Your feedback will help me decide whether to make the pilot.",
+    "Share teaser",
+    "Leave feedback",
+    "Open email draft",
+    "Your message is private. Send it from your email app to Gavin.Kempenaar@gmail.com.",
+    "Link copied",
+    "Copy this link",
+    "Original sketches",
+    "Play teaser",
+    "Created by"
+  ],
+  "nl": [
+    "Ik ben Gavin Kempenaar. Ik schreef Samurai’s Oath en tekende de personages lang voordat ik ze kon laten bewegen. Ooit redde dezelfde man het leven van Karah en Katsagura. Vandaag staan ze tegenover elkaar in zijn dojo.",
+    "Van mijn schetsboek naar het scherm",
+    "Voor deze teaser ben ik teruggegaan naar mijn oude potloodtekeningen. Met AI onderzoek ik hoe mijn personages vechten en breng ik de eilanden die ik tekende tot leven. Mijn droom is om hier een animeserie van te maken. Met deze teaser wil ik ontdekken of jullie verder willen kijken.",
+    "Zou jij de eerste aflevering kijken?",
+    "Welk moment blijft je bij? Je reactie helpt me beslissen of ik de pilot ga maken.",
+    "Deel de teaser",
+    "Laat een reactie achter",
+    "Open conceptmail",
+    "Je reactie is privé. Verstuur hem vanuit je mailapp naar Gavin.Kempenaar@gmail.com.",
+    "Link gekopieerd",
+    "Kopieer deze link",
+    "Originele schetsen",
+    "Bekijk teaser",
+    "Gemaakt door"
+  ],
+  "es": [
+    "Soy Gavin Kempenaar. Escribí Samurai’s Oath y dibujé a sus personajes mucho antes de verlos en movimiento. Un mismo hombre salvó a Karah y a Katsagura. Hoy se enfrentan en su dojo.",
+    "De mis bocetos a la pantalla",
+    "Para este avance volví a mis antiguos dibujos a lápiz. Con ayuda de la IA exploro los movimientos de los personajes y doy vida a las islas que dibujé. Sueño con convertir esta historia en una serie de anime y quiero saber si te gustaría ver más.",
+    "¿Verías el primer episodio?",
+    "¿Qué momento recuerdas mejor? Tu opinión me ayudará a decidir si produzco el piloto.",
+    "Compartir avance",
+    "Deja tu opinión",
+    "Abrir borrador",
+    "Tu mensaje es privado. Envíalo desde tu correo a Gavin.Kempenaar@gmail.com.",
+    "Enlace copiado",
+    "Copia este enlace",
+    "Bocetos originales",
+    "Ver avance",
+    "Creado por"
+  ]
+};
+  const lang = new URLSearchParams(location.search).get('lang');
+  const c = ['nl','es'].includes(lang) ? copy[lang] : copy.en;
   const project = window.portfolioProjects?.find(p => p.id === 'samurai');
   if (project) {
+    project.summary = c[0];
+    project.details = [{heading:c[1], text:c[2]}];
     project.cover = stills[0];
     project.gallery.unshift(...stills.slice(1));
     project.teaserElement = 'oath-teaser';
   }
+  customElements.define('oath-sketches', class extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      this.attachShadow({mode:'open'}).innerHTML = `<style>:host{display:block;width:100%;margin:24px auto}div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:800px}img{width:100%;height:auto;border-radius:8px}a{color:inherit;text-decoration:none;font:14px/1.6 system-ui}</style>
+      <h3>${c[11]}</h3><div>${['Karah','Hakara'].map(n=>{const src='/portfolio/cases/samurai/'+n.toLowerCase()+'-pencil.webp';return '<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" loading="lazy" alt="'+n+'"> '+n+'</a>'}).join('')}</div>`;
+    }
+  });
   customElements.define('oath-teaser', class extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) return;
@@ -58,7 +119,30 @@
         button:hover b{background:#000}
         footer{display:flex;flex-wrap:wrap;justify-content:space-between;margin:12px 0 20px;gap:8px;font:14px/1.5 system-ui}
         a{color:inherit;text-underline-offset:3px}
-      </style><div class="stage"><button type="button" aria-label="Play Samurai’s Oath teaser"><img alt="" src="/portfolio/cases/samurai/duel.webp"><b>▶  Play teaser</b></button></div><footer><span>Created by Gavin Kempenaar</span><a href="https://youtu.be/${id}" target="_blank" rel="noopener">YouTube ↗</a></footer>`;
+      </style><div class="stage"><button type="button" aria-label="${c[12]} · Samurai’s Oath"><img alt="" src="/portfolio/cases/samurai/duel.webp"><b>▶  ${c[12]}</b></button></div><footer><span>${c[13]} Gavin Kempenaar</span><a href="https://youtu.be/${id}" target="_blank" rel="noopener">YouTube ↗</a></footer>
+      <style>
+      .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+      button.action{position:static;inset:auto;width:auto;height:auto;color:inherit;background:transparent;border:1px solid currentColor;border-radius:25px;padding:10px 16px;font:600 14px system-ui}
+      button.action:hover{opacity:.75}button.action:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+      form{font:16px/1.45 system-ui;max-width:620px;padding:10px 0 24px}textarea{display:block;box-sizing:border-box;width:100%;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;border-radius:8px;padding:12px;margin:12px 0}small{display:block;margin:10px 0;overflow-wrap:anywhere}
+      </style><div class="tools"><button class="action share" type="button">${c[5]}</button><button type="button" class="action react" aria-expanded="false" aria-controls="reply">${c[6]}</button><span role="status"></span></div>
+      <form hidden id="reply"><strong>${c[3]}</strong><label><small>${c[4]}</small><textarea name="message" rows="4" maxlength="850" required></textarea></label><small>${c[8]}</small><button class="action" type="submit">${c[7]}</button></form>`;
+      const url = ['nl','es'].includes(lang) ? 'https://gavinkempenaar.com/portfolio/?lang='+lang+'#project/samurai' : 'https://gavinkempenaar.com/portfolio/cases/samurai/';
+      root.querySelector('.share').onclick = async () => {
+        if (navigator.share) try {await navigator.share({title:'Samurai’s Oath',url}); return} catch(e){if(e.name==='AbortError')return}
+        try {await navigator.clipboard.writeText(url);root.querySelector('[role=status]').textContent=c[9]} catch {window.prompt(c[10],url)}
+      };
+      const form = root.querySelector('form');
+      root.querySelector('.react').onclick = e => {
+        form.hidden = !form.hidden;
+        e.currentTarget.setAttribute('aria-expanded',String(!form.hidden));
+        if(!form.hidden)form.elements.message.focus();
+      };
+      form.onsubmit = e => {
+        e.preventDefault();
+        const msg = form.elements.message.value.trim();
+        if(msg)location.href = 'mailto:Gavin.Kempenaar@gmail.com?subject=Samurai%27s%20Oath%20%2F%20Teaser%20'+(versions.indexOf(id)+1)+'&body='+encodeURIComponent(msg);
+      };
       root.querySelector('button').onclick = () => {
         const player = document.createElement('iframe');
         player.title = 'Samurai’s Oath — Teaser';

@@ -1833,6 +1833,7 @@ function buildCase(project, state) {
       notes.append(section);
     });
     overview.append(notes);
+    if (project.teaserElement === 'oath-teaser') overview.append(element('oath-sketches'));
   }
   if (project.projectLinks?.length) {
     const references = element('div', 'case-project-links');
