@@ -1783,7 +1783,9 @@ function buildCase(project, state) {
   const openingVideo = !comingSoon && project.videos.find(item =>
     !sectionVideoIds.has(youtubeId(item)) && !item.externalOnly && item.endSeconds === undefined);
   const hasLocalVideo = !comingSoon && localPortfolio && project.localOpeningVideo && !project.videos.some(item => item.endSeconds !== undefined);
-  if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
+  if (!comingSoon && project.teaserElement) {
+    content.append(element(project.teaserElement, 'opening-media'));
+  } else if (openingVideo && (supportsYouTubeEmbed || !hasLocalVideo)) {
     casePreview = motionStage(openingVideo, project.cover || mainImage, { showreel: project.id === 'showreel' });
     content.append(casePreview.node);
   } else if (hasLocalVideo) {
