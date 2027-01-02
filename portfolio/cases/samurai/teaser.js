@@ -12,6 +12,12 @@
   const end = 61;
   const stills = [
   {
+    "path": "cases/samurai/enma.webp",
+    "label": "Enma on the battlefield",
+    "width": 1440,
+    "height": 810
+  },
+  {
     "path": "cases/samurai/duel.webp",
     "label": "Karah and Katsagura in the qualification duel",
     "width": 1440,
@@ -32,6 +38,12 @@
   {
     "path": "cases/samurai/hakara.webp",
     "label": "Master Hakara and young Katsagura above the clouds",
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "path": "cases/samurai/sky.webp",
+    "label": "The islands of Alem",
     "width": 1440,
     "height": 810
   }
@@ -92,8 +104,8 @@
   if (project) {
     project.summary = c[0];
     project.details = [{heading:c[1], text:c[2]}];
-    project.cover = stills[0];
-    project.gallery.unshift(...stills.slice(1));
+    project.cover = {...stills[1], thumbnailPosition:"50% 50%"};
+    project.gallery.unshift(...stills);
     project.teaserElement = 'oath-teaser';
   }
   customElements.define('oath-sketches', class extends HTMLElement {
@@ -119,7 +131,7 @@
         button:hover b{background:#000}
         footer{display:flex;flex-wrap:wrap;justify-content:space-between;margin:12px 0 20px;gap:8px;font:14px/1.5 system-ui}
         a{color:inherit;text-underline-offset:3px}
-      </style><div class="stage"><button type="button" aria-label="${c[12]} · Samurai’s Oath"><img alt="" src="/portfolio/cases/samurai/duel.webp"><b>▶  ${c[12]}</b></button></div><footer><span>${c[13]} Gavin Kempenaar</span><a href="https://youtu.be/${id}" target="_blank" rel="noopener">YouTube ↗</a></footer>
+      </style><p style="font:500 clamp(17px,1.5vw,22px)/1.35 system-ui;margin:0 0 16px">${["Two rivals. One master. What would you swear to the man who saved your life?","Twee rivalen. Eén meester. Wat zou jij de man beloven die je leven heeft gered?","Dos rivales. Un maestro. ¿Qué le prometerías al hombre que te salvó la vida?"][lang==='nl'?1:lang==='es'?2:0]}</p><div class="stage"><button type="button" aria-label="${c[12]} · Samurai’s Oath"><img alt="" src="/portfolio/cases/samurai/duel.webp"><b>▶  ${c[12]}</b></button></div><footer><span>${c[13]} Gavin Kempenaar</span><a href="https://youtu.be/${id}" target="_blank" rel="noopener">YouTube ↗</a></footer>
       <style>
       .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
       button.action{position:static;inset:auto;width:auto;height:auto;color:inherit;background:transparent;border:1px solid currentColor;border-radius:25px;padding:10px 16px;font:600 14px system-ui}
