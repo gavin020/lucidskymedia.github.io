@@ -4,8 +4,8 @@ const availableLanguages = new Set(['en', 'nl', 'es']);
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
 const language = availableLanguages.has(requestedLanguage) ? requestedLanguage : 'en';
 const locale = window.portfolioI18n?.[language] || {};
-const interfaceText = { ...(locale.interface || {}), ...({ nl: { 'Selected Work': 'Uitgelicht werk', 'Independent campaign': 'Onafhankelijke campagne' }, es: { 'Selected Work': 'Trabajos destacados', 'Independent campaign': 'Campaña independiente' } }[language] || {}) };
-const catalogText = locale.catalog || {};
+const interfaceText = { ...(locale.interface || {}), ...({ nl: { 'Selected Work': 'Uitgelicht werk', 'Independent campaign': 'Onafhankelijke campagne', 'Original animated IP': 'Eigen animatie-IP' }, es: { 'Selected Work': 'Trabajos destacados', 'Independent campaign': 'Campaña independiente', 'Original animated IP': 'IP original de animación' } }[language] || {}) };
+const catalogText = { ...(locale.catalog || {}), ...({ nl: { 'I use AI-assisted animation to bring my original drawings, characters and fight choreography to life.': 'Ik gebruik AI-ondersteunde animatie om mijn oorspronkelijke tekeningen, personages en gevechtschoreografie tot leven te brengen.' }, es: { 'I use AI-assisted animation to bring my original drawings, characters and fight choreography to life.': 'Utilizo animación asistida por IA para dar vida a mis dibujos originales, personajes y coreografías de combate.' } }[language] || {}) };
 
 function tr(value) {
   return interfaceText[value] ?? value;
@@ -165,16 +165,45 @@ const publishedCuration = window.portfolioCuration || {};
 const localCuration = localPortfolio ? readPortfolioData('project-curation', {}) : {};
 const curation = {
   featured: publishedCuration.featured || [],
+  featuredRotation: publishedCuration.featuredRotation || [],
   projects: { ...publishedCuration.projects, ...localCuration.projects },
   sketches: localCuration.sketches || publishedCuration.sketches || [],
   created: [...new Map([...(publishedCuration.created || []), ...(localCuration.created || [])].map(item => [item.id, item])).values()],
 };
-const featuredOrder = new Map(curation.featured.map((id, index) => [id, index]));
+function resolveFeaturedOrder(base, groups) {
+  const order = [...base];
+  if (!groups.length) return order;
+  let cycle = Math.floor(Math.random() * 10000);
+  try {
+    const key = 'gk-featured-work-cycle-v1';
+    const previous = sessionStorage.getItem(key);
+    const parsed = Number(previous);
+    if (previous !== null && Number.isSafeInteger(parsed) && parsed >= 0) cycle = (parsed + 1) % 120000;
+    sessionStorage.setItem(key, String(cycle));
+  } catch {
+    // Random first visit remains available when session storage is disabled.
+  }
+  groups.forEach((group, offset) => {
+    const pool = group.filter(id => order.includes(id));
+    if (pool.length < 2) return;
+    const anchor = order.indexOf(group[0]);
+    if (anchor < 0) return;
+    const chosen = order.indexOf(pool[(cycle + offset) % pool.length]);
+    if (chosen < 0 || chosen === anchor) return;
+    [order[anchor], order[chosen]] = [order[chosen], order[anchor]];
+  });
+  return order;
+}
+const featuredOrder = new Map(resolveFeaturedOrder(curation.featured, profile ? [] : curation.featuredRotation).map((id, index) => [id, index]));
 const curatedOrder = new Map(Object.keys(curation.projects).map((id, index) => [id, index]));
 const projectRows = window.portfolioProjects.concat(curation.created.filter(item => !window.portfolioProjects.some(project => project.id === item.id)));
 const projects = [...new Map(projectRows.map(project => {
   const config = curation.projects[project.id];
-  const localized = language === 'en' ? { ...project } : localizedProject(project);
+  const source = { ...project };
+  if (config?.featuredInWork === true) source.featuredInWork = true;
+  if (config?.cardLabel) source.cardLabel = config.cardLabel;
+  if (config?.skills) source.skills = { ...source.skills, ...config.skills };
+  const localized = language === 'en' ? source : localizedProject(source);
   if (config?.disciplines) localized.disciplines = config.disciplines.filter(code => Object.hasOwn(disciplines, code));
   localized.rating = Number(config?.rating) || 0;
   return [localized.id, localized];
