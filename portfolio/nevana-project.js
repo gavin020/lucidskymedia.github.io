@@ -4,6 +4,7 @@ window.portfolioProjects.unshift({
   "title": "NEVANA — Many Cultures. One Language.",
   "collection": "personal",
   "status": "International AI-driven jewellery campaign",
+  "cardLabel": "International campaign",
   "disciplines": [
     "CD",
     "AD",

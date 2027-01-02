@@ -1,9 +1,10 @@
-/* Independent campaign case — public assets only. */
+/* Research-driven campaign case — public assets only. */
 window.portfolioProjects.unshift({
   "id": "orvel",
   "title": "ORVÉL — Celebrate Yourself",
   "collection": "personal",
-  "status": "Independent AI-driven campaign",
+  "status": "Research-driven AI campaign",
+  "cardLabel": "AI production research",
   "disciplines": [
     "CD",
     "AD",
@@ -12,7 +13,7 @@ window.portfolioProjects.unshift({
     "AN",
     "ED"
   ],
-  "summary": "ORVÉL is a fictional jewellery brand developed as an independent creative and technological exploration. Celebrate Yourself is built around a human insight: jewellery is not just about how we look, but how we express ourselves. This AI-driven campaign demonstrates an end-to-end hybrid production workflow, from visual development and locally generated motion to 3D product visualization and an AI-executed edit, all under my creative direction.",
+  "summary": "ORVÉL — Celebrate Yourself is a research-led jewellery campaign exploring how a brand can integrate AI into its creative production. The central question is how to develop premium, human-centred campaign imagery and a scalable production process that supports future brand content. Built around the insight that jewellery is not just about how we look, but how we express ourselves, the campaign demonstrates an end-to-end hybrid workflow: visual development, locally generated motion, 3D product visualization and AI-assisted editing, all under my creative direction.",
   "cover": {
     "path": "ProjectsVisuals/media-____ORVEL_Case/06-her-own-rhythm.webp",
     "label": "Her own rhythm",
@@ -43,12 +44,12 @@ window.portfolioProjects.unshift({
   ],
   "details": [
     {
-      "heading": "The concept",
+      "heading": "The research question & creative concept",
       "text": "Celebrate Yourself brings self-expression to life through diverse personalities, intimate everyday moments, cinematic lifestyle imagery and premium jewellery visualizations."
     },
     {
       "heading": "Beyond the campaign",
-      "text": "The ambition goes beyond a single film: to design a flexible production system where lifestyle imagery, character and jewellery replacement, procedural 3D, motion generation and reusable workflows can support multiple creative variations."
+      "text": "The research explores how a jewellery brand could move beyond a single film by designing a flexible production system where lifestyle imagery, character and jewellery replacement, procedural 3D, motion generation and reusable workflows can support multiple creative variations."
     },
     {
       "heading": "Local AI production",
@@ -56,14 +57,14 @@ window.portfolioProjects.unshift({
     },
     {
       "heading": "AI agents & human creative direction",
-      "text": "I designed and directed AI-agent collaboration across the creative production process. An edit plan guided the automated assembly of the campaign film, while my creative decisions, feedback and quality control remained central. These workflows are a proof of concept for human-led, AI-powered creative production."
+      "text": "I designed and directed AI-agent collaboration across the creative production process. An edit plan guided the automated assembly of the campaign film, while my creative decisions, feedback and quality control remained central. The workflows demonstrate how human-led, AI-powered creative production can support future brand campaigns."
     },
     {
       "heading": "AI-directed editing & automated production",
       "text": "I developed the campaign's editorial plan and directed an AI production agent to assemble the film from the generated footage and 3D product renders. The agent executed the edit through an automated workflow, following my shot selection, pacing and creative feedback. I supervised and reviewed the output; the campaign combines AI-driven production with human creative direction and traditional 3D tools."
     },
     {
-      "heading": "From experiment to service",
+      "heading": "From research to production",
       "text": "I combine over 15 years of creative experience with generative AI, motion design, 3D visualization and creative technology to develop tailored production workflows for brands and agencies. The objective: high-quality campaigns, product visualization and scalable creative variations with greater creative control. Creative direction meets creative engineering."
     }
   ],

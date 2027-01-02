@@ -344,7 +344,7 @@ function createCard(project) {
   node.querySelector('h4').textContent = project.title;
   const caption = node.querySelector('.card-copy p');
   const labels = disciplineNames(project).slice(0, 3);
-  if (project.featuredInWork && project.collection === 'personal') labels.unshift(tr('Independent campaign'));
+  if (project.featuredInWork && project.collection === 'personal') labels.unshift(tr(project.cardLabel || 'Independent campaign'));
   if (project.skills?.ai) labels.push(tr(projectSkills.ai));
   for (const key of project.cardSkills || []) labels.push(tr(projectSkills[key]));
   caption.textContent = labels.join(' · ');
